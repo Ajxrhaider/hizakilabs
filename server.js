@@ -1,131 +1,74 @@
-/**
- * Backend Server for Hizaki Labs
- * Firebase Firestore Integration for form submissions
- * IMPORTANT: Keep serviceAccountKey.json private - add to .gitignore
- */
-
+/** HTTP API and local site server. Contact submissions require configured Firestore. */
 import express from 'express';
 import admin from 'firebase-admin';
-import cors from 'cors';
-import dotenv from 'dotenv';
+import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-dotenv.config();
+const root = path.dirname(fileURLToPath(import.meta.url));
 
-// Initialize Express app
-const app = express();
-const port = process.env.PORT || 3000;
+// Export an app factory so requests can be tested without opening a production listener.
+export function createApp({ store = null } = {}) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+  app.use('/api', express.json({ limit: '16kb', strict: true }));
+  app.get('/api/health', (req, res) => res.json({ status: 'ok', contactStorage: store ? 'configured' : 'unavailable' }));
+  app.post('/api/submit-form', async (req, res) => {
+    const limits = { name: [2, 100], email: [3, 254], subject: [3, 200], message: [10, 5000] };
+    const input = {};
+    for (const [key, [min, max]] of Object.entries(limits)) {
+      if (typeof req.body?.[key] !== 'string') return res.status(400).json({ success: false, message: `Invalid ${key}.` });
+      input[key] = req.body[key].trim();
+      if (input[key].length < min || input[key].length > max) return res.status(400).json({ success: false, message: `Invalid ${key} length.` });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return res.status(400).json({ success: false, message: 'Invalid email format.' });
+    input.email = input.email.toLowerCase();
+    if (!store) return res.status(503).json({ success: false, message: 'Contact storage is unavailable. Please use another contact method.' });
+    try {
+      await store(input);
+      return res.status(201).json({ success: true, message: 'Your message has been received.' });
+    } catch (error) {
+      console.error('Contact storage failed:', error.message);
+      return res.status(503).json({ success: false, message: 'Could not save your message. Please try again later.' });
+    }
+  });
+  // Never report delivery for the old endpoint: no mail provider is configured here.
+  app.post('/api/send-email', (req, res) => res.status(501).json({ success: false, message: 'Email delivery is not configured.' }));
+  app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found.' }));
+  // Only public assets are served; repository files, credentials and archives stay private.
+  app.use((req, res, next) => {
+    const safe = /^\/(?:index\.html|style\.css|script\.js|main\.css|main\.js|robots\.txt|sitemap\.xml|site\.webmanifest|(?:privacy-policy|terms-of-service|legal-notice|track|wait|cook|home)\.html|(?:images|styles|js|outnow|outofpucket|uv-oc)\/[a-zA-Z0-9_./% -]+)$/i;
+    if (req.path === '/') return res.sendFile(path.join(root, 'index.html'));
+    if (!safe.test(req.path) || req.path.split('/').some(part => part.startsWith('.'))) return res.sendStatus(404);
+    return next();
+  }, express.static(root, { dotfiles: 'deny', index: 'index.html', fallthrough: false }));
+  app.use((err, req, res, next) => {
+    if (err.status && err.status < 500) return res.status(err.status).json({ success: false, message: 'Invalid request.' });
+    console.error('Server error:', err.message);
+    return res.status(500).json({ success: false, message: 'Internal server error.' });
+  });
+  return app;
+}
 
-// Enable CORS
-app.use(cors({
-  origin: process.env.ALLOWED_ORIGINS?.split(',') || '*',
-  methods: ['GET', 'POST', 'OPTIONS'],
-  credentials: true
-}));
-
-app.use(express.json());
-app.use(express.static('public'));
-
-// Firebase initialization
-let db = null;
-
-if (!process.env.FIREBASE_PROJECT_ID) {
-  console.warn('⚠️  WARNING: Firebase credentials not configured. Skipping Firebase init.');
-} else {
+function firebaseStore() {
+  const { FIREBASE_PROJECT_ID: projectId, FIREBASE_CLIENT_EMAIL: clientEmail, FIREBASE_PRIVATE_KEY: privateKey } = process.env;
+  if (!projectId || !clientEmail || !privateKey) return null;
   try {
-    const serviceAccount = {
-      type: process.env.FIREBASE_TYPE,
-      project_id: process.env.FIREBASE_PROJECT_ID,
-      private_key_id: process.env.FIREBASE_PRIVATE_KEY_ID,
-      private_key: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-      client_email: process.env.FIREBASE_CLIENT_EMAIL,
-      client_id: process.env.FIREBASE_CLIENT_ID,
-      auth_uri: process.env.FIREBASE_AUTH_URI,
-      token_uri: process.env.FIREBASE_TOKEN_URI,
-      auth_provider_x509_cert_url: process.env.FIREBASE_AUTH_PROVIDER_X509_CERT_URL,
-      client_x509_cert_url: process.env.FIREBASE_CLIENT_X509_CERT_URL,
-    };
-
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount)
-    });
-
-    db = admin.firestore();
-    console.log('✅ Firebase Admin SDK initialized');
+    const firebase = admin.initializeApp({ credential: admin.credential.cert({ projectId, clientEmail, privateKey: privateKey.replace(/\\n/g, '\n') }) });
+    const db = firebase.firestore();
+    return input => db.collection('form_submissions').add({ ...input, timestamp: admin.firestore.FieldValue.serverTimestamp() });
   } catch (error) {
-    console.error('❌ Firebase initialization failed:', error);
+    console.error('Firebase initialization failed:', error.message);
+    return null;
   }
 }
 
-// Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
-});
-
-// Form submission endpoint
-app.post('/api/submit-form', async (req, res) => {
-  try {
-    const { name, email, subject, message } = req.body;
-
-    if (!name || !email || !subject || !message) {
-      return res.status(400).json({ success: false, message: 'Missing required fields' });
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return res.status(400).json({ success: false, message: 'Invalid email format' });
-    }
-
-    if (db) {
-      const docRef = await db.collection('form_submissions').add({
-        name: name.trim(),
-        email: email.toLowerCase().trim(),
-        subject: subject.trim(),
-        message: message.trim(),
-        timestamp: admin.firestore.FieldValue.serverTimestamp(),
-        ip: req.ip,
-        userAgent: req.get('user-agent')
-      });
-
-      console.log(`✅ Form submitted successfully (ID: ${docRef.id})`);
-      return res.status(200).json({ success: true, message: 'Thank you! Your message has been received.', submissionId: docRef.id });
-    }
-
-    console.log('📝 Form submitted (Firebase not configured)', { name, email, subject });
-    res.status(200).json({ success: true, message: 'Thank you! Your message has been received.', submissionId: 'logged' });
-
-  } catch (error) {
-    console.error('❌ Form submission error:', error);
-    res.status(500).json({ success: false, message: 'An error occurred. Please try again later.' });
-  }
-});
-
-app.post('/api/send-email', async (req, res) => {
-  try {
-    const { name, email, subject, message } = req.body;
-
-    if (!name || !email || !subject || !message) {
-      return res.status(400).json({ success: false, message: 'Missing required fields' });
-    }
-
-    console.log(`📧 Email from ${email}: ${subject}`);
-
-    res.status(200).json({ success: true, message: 'Email sent successfully' });
-  } catch (error) {
-    console.error('❌ Email sending error:', error);
-    res.status(500).json({ success: false, message: 'Failed to send email' });
-  }
-});
-
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: 'Not found', path: req.path });
-});
-
-app.use((err, req, res, next) => {
-  console.error('🔥 Server error:', err);
-  res.status(500).json({ success: false, message: 'Internal server error' });
-});
-
-app.listen(port, () => {
-  console.log(`🚀 Hizaki Labs Backend running on http://localhost:${port}`);
-  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const port = Number(process.env.PORT || 3000);
+  createApp({ store: firebaseStore() }).listen(port, '0.0.0.0', () => console.log(`Hizaki Labs listening on port ${port}`));
+}

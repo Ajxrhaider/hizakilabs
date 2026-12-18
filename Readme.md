@@ -29,3 +29,7 @@ Change colors: You can easily change the primary color scheme by modifying the T
 Add new sections: You can copy and paste an existing section block from index.html and customize the content to create a new part of the page.
 
 Update content: You can easily change the text, images, and links within the index.html file to reflect your specific content.
+
+## Local server and contact delivery
+
+Use Node.js 24.12 or newer: run `npm ci`, then `npm start`. Run the regression suite with `npm test`. The root site uses its existing Formspree contact form; the separate `/api/submit-form` endpoint stores submissions in Firestore only when `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` are configured. It returns an error instead of pretending to save messages when storage is unavailable. `/api/send-email` is not implemented and returns 501. The API is same-origin by default; deploy behind a reverse proxy with TLS and rate limiting before exposing it publicly. The included Pages workflow deploys static files only; it does not run the API.

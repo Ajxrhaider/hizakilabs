@@ -1,0 +1,41 @@
+/** Regression checks for contact delivery and public-file boundaries. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../server.js';
+
+async function withServer(store, run) {
+  const server = createApp({ store }).listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  try { await run(`http://127.0.0.1:${server.address().port}`); }
+  finally { await new Promise(resolve => server.close(resolve)); }
+}
+const valid = { name: 'Test User', email: 'TEST@example.com', subject: 'Hello', message: 'A valid message for you.' };
+const post = (base, body, endpoint = '/api/submit-form') => fetch(base + endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+test('serves website but not repository and private files', () => withServer(null, async base => {
+  assert.equal((await fetch(base + '/')).status, 200);
+  for (const file of ['/server.js', '/serviceAccountKey.json', '/.env', '/memory-live/2026-12-18-hizakilabs-memory.md', '/package.json']) assert.equal((await fetch(base + file)).status, 404);
+}));
+
+test('rejects invalid submissions and never claims unsaved messages were delivered', () => withServer(null, async base => {
+  assert.equal((await post(base, { ...valid, name: '  ' })).status, 400);
+  assert.equal((await post(base, { ...valid, message: {} })).status, 400);
+  assert.equal((await post(base, { ...valid, email: 'wrong' })).status, 400);
+  assert.equal((await post(base, valid)).status, 503);
+  assert.equal((await post(base, valid, '/api/send-email')).status, 501);
+}));
+
+test('stores normalized submissions and handles storage failures', async () => {
+  let saved;
+  await withServer(async value => { saved = value; }, async base => {
+    assert.equal((await post(base, valid)).status, 201);
+    assert.equal(saved.email, 'test@example.com');
+  });
+  await withServer(async () => { throw new Error('test failure'); }, async base => assert.equal((await post(base, valid)).status, 503));
+});
+
+test('limits JSON request size and handles malformed JSON', () => withServer(null, async base => {
+  const malformed = await fetch(base + '/api/submit-form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{' });
+  assert.equal(malformed.status, 400);
+  assert.equal((await post(base, { ...valid, message: 'x'.repeat(20000) })).status, 413);
+}));
