@@ -44,3 +44,6 @@ coverage/
 # Cache
 .cache/
 dist/
+# Private conversation logs
+memory-live/
+!package-lock.json

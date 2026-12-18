@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const offsetPosition = elementPosition - headerOffset - 20;
         window.scrollTo({
           top: offsetPosition,
-          behavior: 'smooth'
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
         if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
           toggleMobileMenu();
@@ -78,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
       errorElement.textContent = `${field.name} must be at least ${field.minLength} characters.`;
       isValid = false;
     }
+    field.setAttribute('aria-invalid', String(!isValid));
     if (!isValid) errorElement.classList.remove('hidden');
     return isValid;
   };
@@ -99,7 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const errorElement = document.getElementById(`${field.id}-error`);
         if (errorElement && !validateField(field, errorElement)) isFormValid = false;
       });
-      if (!isFormValid) return;
+      if (!isFormValid) {
+        contactForm.querySelector('[aria-invalid="true"]')?.focus();
+        return;
+      }
 
       const submitButton = contactForm.querySelector('button[type="submit"]');
       if (submitButton) {
@@ -129,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
           submitButton.disabled = false;
           submitButton.innerHTML = 'Send Message <i class="fas fa-paper-plane ml-2"></i>';
         }
-        setTimeout(() => formMessage.classList.add('hidden'), 5000);
+        // Keep feedback visible until the next submission, including for screen readers.
       }
     });
   }
@@ -159,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const hideAdModal = () => {
     if (!adModalOverlay) return;
+    try { sessionStorage.setItem('announcement-dismissed', '1'); } catch {}
     if (adModalContent) {
       adModalContent.classList.remove('translate-y-0');
       adModalContent.classList.add('translate-y-4');
@@ -188,7 +193,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape' && !adModalOverlay.classList.contains('hidden')) hideAdModal();
     });
   }
-  setTimeout(showAdModal, 2000);
+  // Avoid interrupting a visitor who has already dismissed the announcement.
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('announcement-dismissed') === '1'; } catch {}
+  if (!dismissed) setTimeout(showAdModal, 2000);
 
   // Preview Modal
   const previewModal = document.getElementById('preview-modal');

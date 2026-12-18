@@ -1,0 +1,15 @@
+# GitHub Pages must not publish development files or private archives.
+exclude:
+  - memory-live
+  - node_modules
+  - server.js
+  - package.json
+  - package-lock.json
+  - serviceAccountKey.json
+  - .env
+  - .env.example
+  - tests
+  - Ceal
+  - "UNdervolt - Overclock"
+  - "UNdervolt - Overclock.zip"
+  - Samples.rar
