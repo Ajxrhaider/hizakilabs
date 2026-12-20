@@ -55,6 +55,14 @@ try {
       assert.equal(await page.evaluate(() => document.activeElement.id), 'mobile-menu-button');
     }
     assert.deepEqual(errors, []);
+    // Check legal-page navigation and first-party module loading on every viewport.
+    for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
+      await page.goto(`${origin}/${legal}`, { waitUntil: 'load' });
+      assert.equal(await page.locator('header nav a[href="index.html#portfolio"]').isVisible(), true);
+      assert.equal(await page.locator('#currentYear').textContent(), String(new Date().getFullYear()));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${legal} overflows at ${viewport.width}px`);
+      assert.deepEqual(errors, []);
+    }
     await browser.close();
     browser = undefined;
     console.log(`Browser smoke passed at ${viewport.width}x${viewport.height}`);
@@ -67,6 +75,11 @@ try {
   assert.equal(await offline.locator('.work-fallback a').first().isVisible(), true);
   assert.equal(await offline.locator('.work-toolbar').isVisible(), false);
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
+    await offline.goto(`${origin}/${legal}`, { waitUntil: 'load' });
+    assert.equal(await offline.locator('header nav a[href="index.html#portfolio"]').isVisible(), true);
+    assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
   console.log('Browser smoke passed with JavaScript disabled');
 } finally {
   await browser?.close();
