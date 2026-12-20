@@ -63,3 +63,49 @@
 section[id], #work-index {scroll-margin-top: 6rem}
 .work-reset {color:#e5e7eb;background:transparent;border:1px solid #64748b;border-radius:999px;font-size:.75rem;min-height:2.75rem;padding:.65rem .9rem;cursor:pointer}
 .work-reset:hover {border-color:#a5b4fc;background:#334155}
+
+/* A consistent editorial system for the sections beyond the hero. */
+.section-intro {display:grid;grid-template-columns:1fr minmax(15rem, .55fr);column-gap:3rem;align-items:end;margin-bottom:3.5rem;color:var(--brand-background)}
+.section-intro__eyebrow {grid-column:1/-1;font-size:.7rem;font-weight:800;letter-spacing:.18em;color:var(--brand-primary-dark);margin-bottom:1.5rem}
+.section-intro h2 {font:700 clamp(3rem,5.5vw,5.5rem)/.98 'Space Grotesk',sans-serif;letter-spacing:-.06em;max-width:12ch}
+.section-intro h2 em {font-style:normal;color:var(--brand-primary-dark)}
+.section-intro>p:last-child {font-size:1rem;line-height:1.75;color:#475569;max-width:22rem}
+#services {background:#f1f3f9}
+#services .grid {gap:1px;background:#cbd5e1;border:1px solid #cbd5e1}
+#services article {position:relative;border-radius:0;box-shadow:none;padding:2.2rem;min-height:22rem;overflow:hidden;transform:none}
+#services article::before {content:'01 / TECHNOLOGY';display:block;color:var(--brand-primary-dark);font-size:.65rem;font-weight:800;letter-spacing:.15em;margin-bottom:3rem}
+#services article:nth-child(2)::before {content:'02 / CREATIVE'}
+#services article:nth-child(3)::before {content:'03 / FUTURE VENTURES'}
+#services article>div:first-child {text-align:left;font-size:2rem;margin-bottom:1.5rem}
+#services article h3 {text-align:left;font:700 1.7rem/1.1 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin-bottom:1.6rem}
+#services article:hover {background:#eef2ff;box-shadow:none;transform:none}
+#projects {background:var(--brand-background)}
+.section-intro--light {color:white}
+.section-intro--light .section-intro__eyebrow,.section-intro--light h2 em {color:#a5b4fc}
+.section-intro--light>p:last-child {color:#cbd5e1}
+#projects .grid {gap:1rem}
+#projects .grid>div {text-align:left;align-items:flex-start;min-height:18rem;padding:2rem;border:1px solid #475569;border-radius:.25rem;box-shadow:none;background:linear-gradient(145deg,#253354,#111b30);position:relative;overflow:hidden}
+#projects .grid>div::before {content:'';position:absolute;right:-3rem;top:-4rem;width:11rem;height:11rem;border:1px solid rgba(165,180,252,.25);border-radius:50%;box-shadow:0 0 0 1.5rem rgba(99,102,241,.04),0 0 0 3rem rgba(99,102,241,.04);pointer-events:none}
+#projects .grid>div:nth-child(2n) {background:linear-gradient(145deg,#1d3d42,#14243a)}
+#projects .grid>div h3 {position:relative;color:#fff;font:700 1.5rem/1.15 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin-bottom:.8rem}
+#projects .grid>div p {position:relative;color:#cbd5e1;line-height:1.65}
+#projects .grid>div>i,#projects .grid>div>div:first-child {position:relative;color:#a5b4fc;font-size:2rem;margin-bottom:2rem}
+#projects .grid>div a {position:relative;background:transparent;color:white;border:1px solid #a5b4fc;border-radius:0;font-size:.8rem;padding:.8rem 1rem}
+#projects .grid>div a:hover {background:#4f46e5}
+#projects a:focus-visible,#services a:focus-visible {outline:3px solid #a5b4fc;outline-offset:3px}
+#about {background:#eef2ff}
+#about .container {align-items:stretch}
+.studio-about-art {min-height:32rem;padding:3rem;background:linear-gradient(180deg,rgba(15,23,42,.12),rgba(15,23,42,.72)),url('../images/studio-signal.webp') center/cover no-repeat;position:relative}
+.studio-about-art img {align-self:end;width:5rem;height:5rem;border:2px solid #a5b4fc;box-shadow:none}
+.studio-about-kicker {font-size:.7rem;font-weight:800;letter-spacing:.18em;color:var(--brand-primary-dark);margin-bottom:1.4rem}
+#about .md\:w-1\/2:last-child {text-align:left}
+#about h2 {text-align:left;font-size:clamp(2.8rem,4.5vw,4.5rem);line-height:1;letter-spacing:-.06em;margin-bottom:2.5rem}
+#about h2 span {left:0;transform:none}
+#about p:not(.studio-about-kicker) {font-size:1rem;line-height:1.8}
+#contact {background:linear-gradient(135deg,#fff 55%,#eef2ff)}
+#contact>div>div {border:1px solid #c7d2fe;box-shadow:0 20px 60px rgba(49,46,129,.08)}
+#socials {background:#e8edfa}
+#socials a {display:grid;place-items:center;width:5rem;height:5rem;border:1px solid #c7d2fe;background:#fff;border-radius:50%;font-size:2rem}
+@media(max-width:767px){.section-intro {grid-template-columns:1fr;gap:1.3rem}.section-intro__eyebrow {margin-bottom:0}#services article {min-height:0}#services article::before {margin-bottom:2rem}.studio-about-art {min-height:22rem}#about .md\:w-1\/2:last-child {text-align:left}}
+@media(prefers-reduced-motion:reduce){#services article,#projects .grid>div,#socials a {transition:none;transform:none}}
+.mobile-menu-icon {font-size:1.6rem;line-height:1}
