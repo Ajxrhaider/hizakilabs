@@ -61,6 +61,8 @@ export function createApp({ store = null } = {}) {
   // Only public assets are served; repository files, credentials and archives stay private.
   app.use((req, res, next) => {
     const safe = /^\/(?:index\.html|style\.css|script\.js|main\.css|main\.js|robots\.txt|sitemap\.xml|site\.webmanifest|(?:privacy-policy|terms-of-service|legal-notice|track|wait|cook|home)\.html|(?:images|styles|js|outnow|outofpucket|uv-oc)\/[a-zA-Z0-9_./% -]+)$/i;
+    // Static documents are read-only: never serve HTML for an accidental POST.
+    if (!['GET', 'HEAD'].includes(req.method)) return res.sendStatus(405);
     if (req.path === '/') return res.sendFile(path.join(root, 'index.html'));
     if (!safe.test(req.path) || req.path.split('/').some(part => part.startsWith('.'))) return res.sendStatus(404);
     return next();

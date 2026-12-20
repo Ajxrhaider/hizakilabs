@@ -59,3 +59,11 @@ test('rejects embedded control characters without storing the submission', () =>
 test('accepts normal multiline messages', () => withServer(async () => {}, async base => {
   assert.equal((await post(base, { ...valid, message: 'First line\nSecond line\tend' })).status, 201);
 }));
+
+test('static pages allow GET and HEAD but not write methods', () => withServer(null, async base => {
+  for (const path of ['/', '/privacy-policy.html', '/styles/components.css']) {
+    assert.equal((await fetch(base + path, { method: 'HEAD' })).status, 200);
+    assert.equal((await fetch(base + path, { method: 'POST' })).status, 405);
+  }
+  assert.equal((await fetch(base + '/api/health')).status, 200);
+}));

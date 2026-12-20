@@ -4,7 +4,7 @@ The public site is static HTML, CSS and JavaScript. GitHub Pages publishes it; t
 
 ## Develop and test
 
-Use Node.js 24.12 or newer:
+Use Node.js 24.15 or newer:
 
 ```sh
 npm ci
@@ -34,3 +34,5 @@ The homepage uses its existing Formspree form. The separate `/api/submit-form` e
 [Voix ERP](https://github.com/Ajxrhaider/voix-erp) is a separate React/Express/SQLite application. Its production setup needs a persistent database, private secrets, administrator provisioning, TLS, backups and access-control verification. Its sample configuration enables a test-data reset in development; explicitly disable that on any real-data instance. Do not connect a production CRM until its deployment and security boundaries have been reviewed and tested. See `docs/upgrade-plan.md` for the current audit and outstanding work.
 
 The optional contact API applies a per-process limit of 20 requests per 15 minutes per peer address, including invalid attempts. It is not a distributed limiter and does not trust forwarded client addresses; a reverse proxy may cause visitors to share one bucket. Configure a correctly scoped shared limiter at the proxy before public deployment. The browser form posts directly to Formspree and is not covered by this API limiter. If the form request times out, delivery is uncertain and visitors are advised to check before retrying.
+
+The legal pages keep their navigation available at narrow widths and without JavaScript. The optional server permits only GET and HEAD for public static pages. Tailwind remains on v3 because v4 requires a separate build/configuration migration.

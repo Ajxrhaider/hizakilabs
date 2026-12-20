@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24.12.0"
+    "node": ">=24.15.0"
   },
   "scripts": {
     "start": "node server.js",
@@ -14,15 +14,15 @@
     "build:catalog": "node scripts/build-catalog-fallback.js"
   },
   "dependencies": {
-    "dotenv": "latest",
-    "express": "latest",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
-    "firebase-admin": "latest"
+    "firebase-admin": "^14.7.0"
   },
   "devDependencies": {
-    "@sparticuz/chromium": "^143.0.4",
-    "jsdom": "^26.1.0",
-    "playwright-core": "^1.57.0",
+    "@sparticuz/chromium": "^158.0.1",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^3.4.17"
   }
 }
