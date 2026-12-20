@@ -44,3 +44,17 @@
 @media(max-width:560px){.studio-announcement .container{align-items:flex-start;flex-direction:column}.studio-announcement p span{display:block}}
 
 .work-fallback {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;margin-top:1.5rem}.work-fallback a {display:block;overflow-wrap:anywhere;padding:1rem;border:1px solid #64748b;text-decoration:underline;text-underline-offset:.2em}
+
+/* Editorial feature: imagery is decorative, with the copy retained as HTML. */
+.studio-manifesto {color:#fff;background:linear-gradient(90deg,rgba(15,23,42,.98),rgba(15,23,42,.8) 52%,rgba(15,23,42,.62)),url('../images/studio-worlds.webp') center/cover no-repeat}
+.studio-manifesto__inner {min-height:36rem;display:grid;grid-template-columns:1fr minmax(17rem, .7fr);gap:4rem;align-items:end;padding-top:7rem;padding-bottom:7rem}
+.studio-manifesto__eyebrow {color:#a5b4fc;font-size:.7rem;font-weight:800;letter-spacing:.18em}
+.studio-manifesto h2 {font:700 clamp(3.2rem,7vw,6rem)/.98 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:1.7rem 0;max-width:9ch}
+.studio-manifesto h2 em {font-style:normal;color:#a5b4fc}
+.studio-manifesto__copy>p:not(.studio-manifesto__eyebrow) {max-width:30rem;color:#e2e8f0;line-height:1.75;font-size:1.05rem}
+.studio-manifesto__copy>a {display:inline-flex;gap:2rem;align-items:center;margin-top:2rem;padding-bottom:.6rem;border-bottom:1px solid var(--brand-accent);font-weight:700}
+.studio-manifesto__index {border-top:1px solid #94a3b8}
+.studio-manifesto__index a {display:grid;grid-template-columns:3rem 1fr auto;gap:1rem;align-items:center;border-bottom:1px solid #94a3b8;padding:1.5rem 0;font:700 1.1rem 'Space Grotesk',sans-serif}
+.studio-manifesto__index a span:first-child {font:700 .7rem Inter,sans-serif;color:#a5b4fc}
+.studio-manifesto a:focus-visible {outline:3px solid #a5b4fc;outline-offset:4px}
+@media(max-width:700px){.studio-manifesto__inner {grid-template-columns:1fr;gap:3rem;padding-top:5rem;padding-bottom:5rem}.studio-manifesto {background-position:60% center}}
