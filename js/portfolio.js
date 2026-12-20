@@ -6,6 +6,7 @@ const search = document.querySelector('#project-search');
 const count = document.querySelector('#project-count');
 const filters = [...document.querySelectorAll('[data-range]')];
 const views = [...document.querySelectorAll('[data-view]')];
+const reset = document.querySelector('#project-reset');
 let range = 'all';
 
 function render() {
@@ -52,6 +53,13 @@ function render() {
 if (grid && search && count) {
   document.querySelector('.work-toolbar').hidden = false;
   search.addEventListener('input', render);
+  reset?.addEventListener('click', () => {
+    search.value = '';
+    range = 'all';
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.range === 'all')));
+    render();
+    search.focus();
+  });
   filters.forEach(button => button.addEventListener('click', () => {
     range = button.dataset.range;
     filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));

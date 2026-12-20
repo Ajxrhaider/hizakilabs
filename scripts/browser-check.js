@@ -30,8 +30,11 @@ try {
     await page.locator('[data-range="a-m"]').click();
     assert.equal(await page.locator('#project-grid .work-card').count(), 0);
     assert.match(await page.locator('#project-count').textContent(), /0 projects/);
-    await page.locator('[data-range="all"]').click();
-    await page.locator('#project-search').fill('');
+    await page.locator('#project-reset').click();
+    assert.equal(await page.locator('#project-search').inputValue(), '');
+    assert.equal(await page.locator('[data-range="all"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#project-grid .work-card').count(), 28);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'project-search');
     await page.locator('[data-view="list"]').click();
     assert.equal(await page.locator('[data-view="list"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#project-grid').evaluate(el => el.classList.contains('work-grid--list')), true);
@@ -43,6 +46,7 @@ try {
       assert.equal(await open.getAttribute('aria-expanded'), 'true');
       await page.locator('#mobile-menu a[href="#services"]').click();
       assert.equal(await open.getAttribute('aria-expanded'), 'false');
+      assert.equal(new URL(page.url()).hash, '#services');
       assert.equal(await page.locator('body').evaluate(el => el.classList.contains('overflow-hidden')), false);
       await open.click();
       await page.keyboard.press('Escape');

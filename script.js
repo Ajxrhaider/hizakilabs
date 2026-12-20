@@ -32,34 +32,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const desktop = window.matchMedia('(min-width: 768px)');
     desktop.addEventListener?.('change', event => { if (event.matches) setMobileMenu(false); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-        setMobileMenu(false, true);
+      if (mobileMenu.classList.contains('hidden')) return;
+      if (e.key === 'Escape') setMobileMenu(false, true);
+      if (e.key === 'Tab') {
+        // Keep keyboard navigation inside the full-screen menu until it closes.
+        const focusable = [...mobileMenu.querySelectorAll('a[href], button:not([disabled])')];
+        const first = focusable[0], last = focusable.at(-1);
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
   }
 
-  // Smooth Scrolling
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if (!targetId || targetId === '#') return;
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        const header = document.querySelector('header');
-        const headerOffset = header ? header.offsetHeight : 0;
-        const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = elementPosition - headerOffset - 20;
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-        });
-        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-          setMobileMenu(false);
-        }
-      }
-    });
-  });
+  // Let native fragment navigation preserve history and keyboard focus behavior.
+  // CSS supplies the sticky-header offset and respects reduced motion.
 
   // Form Validation & Submission
   const contactForm = document.getElementById('contact-form');
@@ -136,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (error) {
         formMessage.textContent = error.name === 'AbortError'
           ? 'The request timed out. Your message may have been sent; please check before trying again.'
-          : 'An error occurred. Please try again or use the direct contact details below.';
+          : 'The request could not be confirmed. Your message may have been sent; check before trying again or use the direct contact details below.';
         formMessage.classList.remove('hidden', 'text-green-600');
         formMessage.classList.add('text-red-600');
       } finally {

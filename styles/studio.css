@@ -58,3 +58,8 @@
 .studio-manifesto__index a span:first-child {font:700 .7rem Inter,sans-serif;color:#a5b4fc}
 .studio-manifesto a:focus-visible {outline:3px solid #a5b4fc;outline-offset:4px}
 @media(max-width:700px){.studio-manifesto__inner {grid-template-columns:1fr;gap:3rem;padding-top:5rem;padding-bottom:5rem}.studio-manifesto {background-position:60% center}}
+
+/* Native anchor navigation keeps browser history; leave room for the sticky header. */
+section[id], #work-index {scroll-margin-top: 6rem}
+.work-reset {color:#e5e7eb;background:transparent;border:1px solid #64748b;border-radius:999px;font-size:.75rem;min-height:2.75rem;padding:.65rem .9rem;cursor:pointer}
+.work-reset:hover {border-color:#a5b4fc;background:#334155}

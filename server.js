@@ -37,6 +37,10 @@ export function createApp({ store = null } = {}) {
     for (const [key, [min, max]] of Object.entries(limits)) {
       if (typeof req.body?.[key] !== 'string') return res.status(400).json({ success: false, message: `Invalid ${key}.` });
       input[key] = req.body[key].trim();
+      // Reject control bytes that can corrupt downstream logs or stored records;
+      // messages may contain normal line breaks and tabs.
+      const controls = key === 'message' ? /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/ : /[\x00-\x1f\x7f]/;
+      if (controls.test(input[key])) return res.status(400).json({ success: false, message: `Invalid ${key}.` });
       if (input[key].length < min || input[key].length > max) return res.status(400).json({ success: false, message: `Invalid ${key} length.` });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return res.status(400).json({ success: false, message: 'Invalid email format.' });

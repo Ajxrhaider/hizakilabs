@@ -72,7 +72,7 @@ test('contact prevents duplicate pending submissions and reports errors', async 
   assert.equal(form.querySelector('button[type="submit"]').disabled, true);
   finish({ ok: false });
   await new Promise(resolve => setImmediate(resolve));
-  assert.match(doc.querySelector('#form-message').textContent, /error/i);
+  assert.match(doc.querySelector('#form-message').textContent, /may have been sent/i);
   assert.equal(form.querySelector('button[type="submit"]').disabled, false);
   dom.window.close();
 });
@@ -93,5 +93,18 @@ test('contact timeout warns delivery is uncertain and re-enables submission', as
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.match(doc.querySelector('#form-message').textContent, /may have been sent/);
   assert.equal(form.querySelector('button[type="submit"]').disabled, false);
+  dom.window.close();
+});
+
+ test('mobile menu wraps keyboard focus', () => {
+  const dom = page(), doc = dom.window.document;
+  doc.querySelector('#mobile-menu-button').click();
+  const menu = doc.querySelector('#mobile-menu');
+  const items = [...menu.querySelectorAll('a[href], button:not([disabled])')];
+  items[0].focus();
+  doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+  assert.equal(doc.activeElement, items.at(-1));
+  doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+  assert.equal(doc.activeElement, items[0]);
   dom.window.close();
 });
