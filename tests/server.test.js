@@ -50,3 +50,12 @@ test('rejects unsupported content types and limits repeated contact submissions'
   assert.equal(limited.status, 429);
   assert.ok(limited.headers.get('retry-after'));
 }));
+
+test('rejects embedded control characters without storing the submission', () => withServer(async () => { throw new Error('must not store'); }, async base => {
+  assert.equal((await post(base, { ...valid, subject: 'Hello\u0000world' })).status, 400);
+  assert.equal((await post(base, { ...valid, message: 'Valid text\u0001bad character' })).status, 400);
+}));
+
+test('accepts normal multiline messages', () => withServer(async () => {}, async base => {
+  assert.equal((await post(base, { ...valid, message: 'First line\nSecond line\tend' })).status, 201);
+}));
