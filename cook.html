@@ -1,225 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore content from Hizaki Labs, including the Parody Radio podcast, gaming and tech YouTube channels, and original music.">
-    <meta name="keywords" content="Hizaki Labs, Promotions, Content, YouTube, Spotify, Podcast, Music, Parody Radio, John Hizaki, Asura.j">
-    <meta name="author" content="Inimfon Abasi Ekpenyong">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="color-scheme" content="light dark">
-    <meta name="msapplication-TileColor" content="#ffffff">
-
-    <title>Content & Promotions | Hizaki Labs</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/focus@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/mask@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/persist@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/trap@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/window@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/scroll@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/tooltip@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/notifications@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/clipboard@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/scrollspy@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/dragula@3.x.x/dist/cdn.min.js" defer></script>
-    <script src="https://unpkg.com/@alpinejs/codemirror@3.x.x/dist/cdn.min.js" defer></script>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                        'space-grotesk': ['Space Grotesk', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
-
-    <style>
-        .section-title {
-            position: relative;
-        }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            background-color: #6366F1; /* Indigo-500 */
-            left: 50%;
-            border-radius: 2px;
-        }
-    </style>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <link rel="icon" type="image/svg+xml" href="images/icon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/icon.png">
-    <link rel="manifest" href="site.webmanifest">
-    <link rel="mask-icon" href="images/icon.svg" color="#5bbad5">
-
-    <link rel="stylesheet" href="main.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Hizaki Labs music, podcasts and video channels.">
+  <meta name="theme-color" content="#6366f1"><title>Content &amp; Creations | Hizaki Labs</title>
+  <link rel="icon" href="images/icon.svg"><link rel="stylesheet" href="styles/editorial.css">
 </head>
-<body class="antialiased font-inter bg-white text-gray-800 scroll-smooth">
-
-    <header class="bg-white shadow-sm py-4 sticky top-0 z-50 backdrop-blur-md bg-opacity-80">
-        <div class="container mx-auto px-4 flex justify-between items-center">
-            <a href="index.html#home" class="text-3xl font-bold text-indigo-700 rounded-md p-2 hover:text-indigo-900 transition-colors font-space-grotesk">Hizaki Labs</a>
-            <nav class="hidden md:flex space-x-6">
-                <a href="index.html#home" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">Home</a>
-                <a href="index.html#services" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">Services</a>
-                <a href="index.html#portfolio" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">Portfolio</a>
-                <a href="index.html#about" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">About</a>
-                <a href="index.html#contact" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">Contact</a>
-                <a href="index.html#socials" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">Socials</a>
-            </nav>
-            <button id="mobile-menu-button" aria-label="Open mobile menu" class="md:hidden text-gray-600 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md p-2">
-                <i class="fas fa-bars text-2xl"></i>
-            </button>
-        </div>
-    </header>
-
-    <div id="mobile-menu" class="fixed inset-0 bg-white bg-opacity-95 z-40 hidden md:hidden transition-transform duration-300 transform -translate-y-full">
-        <div class="flex justify-end p-6">
-            <button id="close-mobile-menu-button" aria-label="Close mobile menu" class="text-gray-800 text-3xl hover:text-indigo-700">×</button>
-        </div>
-        <nav class="flex flex-col items-center justify-center h-full text-2xl space-y-8">
-            <a href="index.html#home" class="text-gray-800 hover:text-indigo-700 transition-colors">Home</a>
-            <a href="index.html#services" class="text-gray-800 hover:text-indigo-700 transition-colors">Services</a>
-            <a href="index.html#portfolio" class="text-gray-800 hover:text-indigo-700 transition-colors">Portfolio</a>
-            <a href="index.html#about" class="text-gray-800 hover:text-indigo-700 transition-colors">About</a>
-            <a href="index.html#contact" class="text-gray-800 hover:text-indigo-700 transition-colors">Contact</a>
-            <a href="index.html#socials" class="text-gray-800 hover:text-indigo-700 transition-colors">Socials</a>
-        </nav>
-    </div>
-
-    <main id="main" role="main">
-        <section id="home" class="bg-gray-800 text-white py-20 md:py-32 text-center rounded-b-lg shadow-lg" style="background-image: linear-gradient(rgba(31, 41, 55, 0.8), rgba(31, 41, 55, 0.8)), url('images/Hizaki Labs.png'); background-size: cover; background-position: center;">
-            <div class="container mx-auto px-4">
-                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-up font-space-grotesk">
-                    Content & Creations
-                </h1>
-                <p class="text-lg md:text-xl opacity-90">Explore my creative projects and media</p>
-            </div>
-        </section>
-
-        <div class="container mx-auto px-4 py-20">
-            <!-- Podcast Section -->
-            <section class="mb-20">
-                <h2 class="text-3xl font-bold mb-12 pb-4 border-b-2 border-primary">
-                    <i class="fas fa-microphone mr-3 text-primary"></i>Podcast
-                </h2>
-                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex flex-col md:flex-row items-center gap-8">
-                        <div class="text-6xl text-green-500 flex-shrink-0">
-                            <i class="fab fa-spotify"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Parody Radio</h3>
-                            <p class="text-gray-600 mb-4">Tune in for insights, discussions, and entertainment on various topics.</p>
-                            <a href="https://open.spotify.com/show/5kWl29kyLskkNsVgwmkfQ0" target="_blank" rel="noopener noreferrer"
-                               class="inline-block bg-green-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-green-600 transition-colors">
-                                Listen on Spotify
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- YouTube Channels Section -->
-            <section class="mb-20">
-                <h2 class="text-3xl font-bold mb-12 pb-4 border-b-2 border-primary">
-                    <i class="fab fa-youtube mr-3 text-primary"></i>YouTube Channels
-                </h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow text-center">
-                        <div class="text-6xl text-red-600 mb-4">
-                            <i class="fab fa-youtube"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Gaming Channel</h3>
-                        <p class="text-gray-600 mb-4">Gaming adventures, reviews, and gameplay videos.</p>
-                        <a href="https://www.youtube.com/@Ajxrhaider" target="_blank" rel="noopener noreferrer"
-                           class="inline-block bg-red-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors">
-                            Watch Now
-                        </a>
-                    </div>
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow text-center">
-                        <div class="text-6xl text-red-600 mb-4">
-                            <i class="fab fa-youtube"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Tech/Coding Channel</h3>
-                        <p class="text-gray-600 mb-4">Coding tutorials, challenges, and tech discussions.</p>
-                        <a href="https://www.youtube.com/@Asura.j" target="_blank" rel="noopener noreferrer"
-                           class="inline-block bg-red-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors">
-                            Watch Now
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Music Section -->
-            <section>
-                <h2 class="text-3xl font-bold mb-12 pb-4 border-b-2 border-primary">
-                    <i class="fas fa-music mr-3 text-primary"></i>Original Music
-                </h2>
-                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex flex-col md:flex-row items-center gap-8">
-                        <div class="text-6xl text-green-500 flex-shrink-0">
-                            <i class="fab fa-spotify"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <h3 class="text-2xl font-bold text-gray-800 mb-2">High-Speed Electronic</h3>
-                            <p class="text-gray-600 mb-4">Juke and Makina-fueled beats. The sound of frenetic, retro-futuristic FPS combat energy.</p>
-                            <a href="https://open.spotify.com/artist/3k6Cy1fgDhQtNqc8AmayGD" target="_blank" rel="noopener noreferrer"
-                               class="inline-block bg-green-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-green-600 transition-colors">
-                                Stream on Spotify
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <footer class="bg-gray-800 text-white py-10 rounded-t-lg shadow-inner">
-        <div class="container mx-auto px-4 text-center">
-            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
-                <div class="mb-4 md:mb-0">
-                    <h3 class="text-2xl font-bold text-indigo-300 font-space-grotesk">Hizaki Labs</h3>
-                    <p class="text-gray-400 text-sm mt-1">Innovation & Expertise</p>
-                </div>
-                <nav class="flex flex-wrap justify-center gap-4 text-gray-300" aria-label="Footer navigation">
-                    <a href="#home" class="hover:text-white transition-colors">Home</a>
-                    <a href="#services" class="hover:text-white transition-colors">Services</a>
-                    <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
-                    <a href="#about" class="hover:text-white transition-colors">About</a>
-                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
-                </nav>
-                <nav class="flex flex-wrap justify-center md:justify-end gap-4 text-gray-300" aria-label="Legal navigation">
-                    <a href="legal-notice.html" class="hover:text-white transition-colors">Legal</a>
-                    <a href="privacy-policy.html" class="hover:text-white transition-colors">Privacy</a>
-                    <a href="terms-of-service.html" class="hover:text-white transition-colors">Terms</a>
-                </nav>
-            </div>
-            <div class="border-t border-gray-700 pt-6 text-gray-400 text-sm">
-                © <span id="current-year"></span> Hizaki Labs. All rights reserved.
-            </div>
-        </div>
-    </footer>
-
-    <script src="main.js"></script>
-    <script src="script.js"></script>
-  </body>
-</html>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap"><a class="brand" href="index.html">Hizaki Labs</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html#services">Services</a><a href="index.html#portfolio">Projects</a><a href="cook.html" aria-current="page">Content</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></div></header>
+  <main id="main">
+    <section class="page-hero"><div class="wrap"><p class="eyebrow">HIZAKI LABS / CONTENT &amp; CREATIONS</p><h1>Ideas with <em>volume.</em></h1><p>Podcasts, music and videos from across the Hizaki Labs universe. Pick a channel and explore.</p><div class="hero-links"><a class="button" href="#channels">Explore channels <span aria-hidden="true">↓</span></a><a class="button button--outline" href="index.html#portfolio">Explore projects <span aria-hidden="true">↗</span></a></div></div></section>
+    <section id="channels" class="section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">01 / LISTEN, WATCH, DISCOVER</p><h2>More from<br>the studio.</h2></div><p>Different interests, one creative space. Find the conversations, games and sounds that interest you.</p></div>
+      <div class="cards">
+        <article class="card card--feature"><p class="eyebrow">PODCAST / SPOTIFY</p><h3>Parody Radio</h3><p>Tune in for insights, discussions, and entertainment on various topics.</p><a class="button" href="https://open.spotify.com/show/5kWl29kyLskkNsVgwmkfQ0" target="_blank" rel="noopener noreferrer">Listen on Spotify <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></article>
+        <article class="card"><p class="eyebrow">VIDEO / GAMING</p><h3>Gaming channel</h3><p>Gaming adventures, reviews, and gameplay videos.</p><a class="button" href="https://www.youtube.com/@Ajxrhaider" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></article>
+        <article class="card"><p class="eyebrow">VIDEO / TECHNOLOGY</p><h3>Tech &amp; coding</h3><p>Explore videos about technology, coding and creative work.</p><a class="button" href="https://www.youtube.com/@Asura.j" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></article>
+        <article class="card card--feature"><p class="eyebrow">MUSIC / ELECTRONIC</p><h3>Sound in motion.</h3><p>Discover original electronic music and releases from John Hizaki.</p><a class="button" href="https://open.spotify.com/artist/3k6Cy1fgDhQtNqc8AmayGD" target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a></article>
+      </div></div></section>
+    <section class="section"><div class="wrap callout"><p class="eyebrow" style="color:#4f46e5">02 / CREATE TOGETHER</p><h2>Have an idea?</h2><p>Whether it starts with a question, a project, or a collaboration, let’s start a conversation.</p><a class="button" href="index.html#contact">Get in touch ↗</a></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><div><strong>Hizaki Labs</strong><br>Technology / creativity / games</div><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="index.html#portfolio">Portfolio</a><a href="legal-notice.html">Legal</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a></nav></div></footer>
+</body></html>
