@@ -218,12 +218,12 @@
         <section id="portfolio" class="py-20 md:py-32 bg-white">
             <div class="container mx-auto px-4">
                 <h2 class="text-4xl font-bold text-center mb-16 font-space-grotesk relative pb-6">
-                    <a href="cook.html" class="hover:text-primary transition-colors">My Content & Portfolio</a>
+                    Portfolio &amp; selected work
                     <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded"></span>
                 </h2>
                 <!-- The catalog is enhanced from one data source; existing content remains below. -->
-                <div id="work-index" class="work-index" aria-labelledby="work-title">
-                    <div class="work-heading"><div><p class="work-kicker">THE HIZAKI LABS UNIVERSE / 01</p><h3 id="work-title">Explore the work<span>.</span></h3></div><p>Independent ideas, digital tools and experiments — all in one place.</p></div>
+                <div id="projects" class="work-index" aria-labelledby="work-title">
+                    <div class="work-heading"><div><p class="work-kicker">01 / SELECTED WORK</p><h3 id="work-title">Ideas out in the world<span>.</span></h3></div><p>Independent ideas, digital tools and experiments — all in one place.</p></div>
                     <div class="work-toolbar" hidden>
                         <label class="work-search"><span>Search projects</span><input id="project-search" type="search" placeholder="Search by project or domain" autocomplete="off"></label>
                         <fieldset class="work-filters"><legend>Browse by name</legend><button type="button" data-range="all" aria-pressed="true">All projects</button><button type="button" data-range="a-m" aria-pressed="false">A–M</button><button type="button" data-range="n-z" aria-pressed="false">N–Z</button></fieldset>
@@ -233,40 +233,79 @@
                     <p id="project-count" class="work-count" role="status" aria-live="polite"></p>
                     <div id="project-grid" class="work-grid"></div>
                     <noscript>
-                        <p>Search and filters require JavaScript. Browse the project links below instead.</p>
+                        <p>Search and filters require JavaScript. Browse the project cards below instead.</p>
                         <!-- catalog-fallback:start -->
-                    <ul class="work-fallback">
-                        <li><a href="https://why.hizakilabs.com/" target="_blank" rel="noopener noreferrer">why.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://gcc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">gcc.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://ccai.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ccai.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://co.hizakilabs.com/" target="_blank" rel="noopener noreferrer">co.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://cover.hizakilabs.com/" target="_blank" rel="noopener noreferrer">cover.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://ec.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ec.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://reword.hizakilabs.com/" target="_blank" rel="noopener noreferrer">reword.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://ea.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ea.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://fc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">fc.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://if.hizakilabs.com/" target="_blank" rel="noopener noreferrer">if.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://jb.hizakilabs.com/" target="_blank" rel="noopener noreferrer">jb.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://logic.hizakilabs.com/" target="_blank" rel="noopener noreferrer">logic.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://mp.hizakilabs.com/" target="_blank" rel="noopener noreferrer">mp.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://meals.hizakilabs.com/" target="_blank" rel="noopener noreferrer">meals.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://os.hizakilabs.com/" target="_blank" rel="noopener noreferrer">os.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://pastt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">pastt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://ri.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ri.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://rw.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rw.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://resumeaudit.hizakilabs.com/" target="_blank" rel="noopener noreferrer">resumeaudit.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://rgt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rgt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://rpt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rpt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://s17s.hizakilabs.com/" target="_blank" rel="noopener noreferrer">s17s.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://sr.hizakilabs.com/" target="_blank" rel="noopener noreferrer">sr.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://te.hizakilabs.com/" target="_blank" rel="noopener noreferrer">te.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://th.hizakilabs.com/" target="_blank" rel="noopener noreferrer">th.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://tk.hizakilabs.com/" target="_blank" rel="noopener noreferrer">tk.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://wt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">wt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://xg.hizakilabs.com/" target="_blank" rel="noopener noreferrer">xg.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-                    </ul>
+                    <div class="work-grid work-fallback">
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>Legit BBQ presents: Brick Breaker</h4><p>A fun and quirky take on the popular brick breaker game.</p><div class="work-card__links"><a href="https://bb.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a> <a href="https://github.com/Ajxrhaider/Brick-Breaker" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>Skillpath Virtual Guide</h4><p>An AI chatbot correspondent for Skillpath International Academy.</p><div class="work-card__links"><a href="https://svg.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a> <a href="https://github.com/Ajxrhaider/SVG" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>CBT Autotest Solution</h4><p>A repository for computer-based test autotesting software.</p><div class="work-card__links"><a href="https://github.com/Ajxrhaider/Autotest-Solutions" target="_blank" rel="noopener noreferrer">View repository ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>Trauma Engine</h4><p>A hopeful, open-source game engine.</p><div class="work-card__links"><a href="https://github.com/Ajxrhaider/trauma-engine" target="_blank" rel="noopener noreferrer">View repository ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>WHY</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://why.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>GCC</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://gcc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>CCAI</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://ccai.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>CO</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://co.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>COVER</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://cover.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>EC</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://ec.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>REWORD</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://reword.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>EA</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://ea.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>FC</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://fc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>IF</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://if.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>JB</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://jb.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>LOGIC</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://logic.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>MP</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://mp.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>MEALS</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://meals.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>OS</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://os.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>PASTT</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://pastt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>RI</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://ri.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>RW</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://rw.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>Resume Auditor</h4><p>Audits professional documents against job descriptions.</p><div class="work-card__links"><a href="https://resumeaudit.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>RGT</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://rgt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>RPT</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://rpt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>S17S</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://s17s.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>SR</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://sr.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>TE</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://te.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>TH</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://th.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>TK</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://tk.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>WT</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://wt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>XG</h4><p>Project details are awaiting verification.</p><div class="work-card__links"><a href="https://xg.hizakilabs.com/" target="_blank" rel="noopener noreferrer">View project ↗<span class="sr-only"> (opens in a new tab)</span></a></div></article>
+                    </div>
                     <!-- catalog-fallback:end -->
                     </noscript>
+                </div>
+                <div class="repository-directory">
+                    <h3>Explore the repositories</h3>
+                    <p>Browse the GitHub projects shared by Hizaki Labs. Domain-to-repository matches are not yet confirmed for every project.</p>
+                    <a href="https://github.com/Ajxrhaider" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a>
+                    <!-- repositories:start -->
+                    <ul class="repository-list">
+                        <li><a href="https://github.com/Ajxrhaider/Brick-Breaker" target="_blank" rel="noopener noreferrer">Brick-Breaker ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/emoji-alchemist" target="_blank" rel="noopener noreferrer">emoji-alchemist ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/the-gatekeeper" target="_blank" rel="noopener noreferrer">the-gatekeeper ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/replicant-interrogation" target="_blank" rel="noopener noreferrer">replicant-interrogation ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/xeno-guesser" target="_blank" rel="noopener noreferrer">xeno-guesser ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/trivia-knights" target="_blank" rel="noopener noreferrer">trivia-knights ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/murder-paradox" target="_blank" rel="noopener noreferrer">murder-paradox ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/salem-17-survival" target="_blank" rel="noopener noreferrer">salem-17-survival ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/rouge-text" target="_blank" rel="noopener noreferrer">rouge-text ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/test-engine" target="_blank" rel="noopener noreferrer">test-engine ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/edge-case" target="_blank" rel="noopener noreferrer">edge-case ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/repo-wrap" target="_blank" rel="noopener noreferrer">repo-wrap ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/counter-offer" target="_blank" rel="noopener noreferrer">counter-offer ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/stoic-reframer" target="_blank" rel="noopener noreferrer">stoic-reframer ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/interview-forge" target="_blank" rel="noopener noreferrer">interview-forge ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/why-tho" target="_blank" rel="noopener noreferrer">why-tho ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/past-tense" target="_blank" rel="noopener noreferrer">past-tense ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/rpg-tutor" target="_blank" rel="noopener noreferrer">rpg-tutor ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/but-why" target="_blank" rel="noopener noreferrer">but-why ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/logic-gate" target="_blank" rel="noopener noreferrer">logic-gate ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/email-polite-ifier" target="_blank" rel="noopener noreferrer">email-polite-ifier ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/infinite-flashcards" target="_blank" rel="noopener noreferrer">infinite-flashcards ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/commit-craft" target="_blank" rel="noopener noreferrer">commit-craft ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/cover-letter-ghostwriter" target="_blank" rel="noopener noreferrer">cover-letter-ghostwriter ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/jargon-buster" target="_blank" rel="noopener noreferrer">jargon-buster ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/Ajxrhaider/Roast" target="_blank" rel="noopener noreferrer">Roast ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    </ul>
+                    <!-- repositories:end -->
                 </div>
                 <h3 class="work-more-title">More from the studio</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -299,106 +338,6 @@
                         <p class="text-gray-600 mb-4">High-speed Electronic fueled by Juke and Makina. This is the sound of a frenetic, retro-futuristic FPS—pure, focused combat energy.</p>
                         <a href="https://open.spotify.com/artist/3k6Cy1fgDhQtNqc8AmayGD?si=b1Hr_N5xSfq28WBL1MWsOw" target="_blank" rel="noopener" class="bg-green-500 text-white px-6 py-3 rounded-full hover:bg-green-600 transition-colors font-medium">Listen Now</a>
                     </div>
-                </div>
-            </div>
-        </section>
-
-                <!-- ===== PROJECTS SECTION ===== -->
-        <section id="projects" class="py-20 md:py-32 bg-gray-100">
-            <div class="container mx-auto px-4">
-                <div class="section-intro section-intro--light">
-                    <p class="section-intro__eyebrow">02 / SELECTED WORK</p>
-                    <h2>Ideas out in <em>the world.</em></h2>
-                    <p>A selection of games, tools, experiments and open-source projects.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Project 1 -->
-                    <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col text-center">
-                        <i class="fas fa-gamepad text-indigo-600 text-5xl mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Legit BBQ presents: Brick Breaker</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">A fun and quirky take on the popular brick breaker game.</p>
-                        <a 
-                            href="https://bb.hizakilabs.com" 
-                            target="_blank" 
-                            rel="noopener" 
-                            class="mt-auto bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition-colors font-medium"
-                            aria-label="View Brick Breaker Project"
-                        >
-                            View Project
-                        </a>
-                    </div>
-                    <!-- Project 2 -->
-                    <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col text-center">
-                        <i class="fas fa-robot text-indigo-600 text-5xl mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Skillpath Virtual Guide</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">An AI chatbot correspondent for Skillpath International Academy.</p>
-                        <a 
-                            href="https://svg.hizakilabs.com" 
-                            target="_blank" 
-                            rel="noopener" 
-                            class="mt-auto bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition-colors font-medium"
-                            aria-label="View Skillpath Guide Project"
-                        >
-                            View Project
-                        </a>
-                    </div>
-                    <!-- Project 3 -->
-                    <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col text-center">
-                        <i class="fas fa-tasks text-indigo-600 text-5xl mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">CBT Autotest Solution</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">A repository for a CBT (Computer-Based Test) autotesting software solution.</p>
-                        <a 
-                            href="https://github.com/Ajxrhaider/Autotest-Solutions" target="_blank" 
-                            rel="noopener" 
-                            class="mt-auto bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition-colors font-medium"
-                            aria-label="View CBT Autotest Repository"
-                        >
-                            View Repository
-                        </a>
-                    </div>
-                    <!-- Project 4 -->
-                    <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col text-center">
-                        <i class="fas fa-code-branch text-indigo-600 text-5xl mb-4"></i> 
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Trauma Engine</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">A hopeful, open source Game Engine</p>
-                        <a 
-                            href="https://github.com/Ajxrhaider/trauma-engine" target="_blank" 
-                            rel="noopener" 
-                            class="mt-auto bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition-colors font-medium"
-                            aria-label="View Trauma Engine Repository"
-                        >
-                            View Repository 
-                        </a>
-                    </div>
-                    <!-- Project 5 - Resume Auditor -->
-                    <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col text-center">
-                        <div class="text-indigo-600 text-5xl mb-4">
-                            <i class="fas fa-microchip"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2 font-space-grotesk">Resume Auditor</h3>
-                        <p class="text-gray-600 mb-6 flex-grow">
-                            A high-precision intelligence engine that audits professional documents against specific JDs using Gemini 3.0 Flash.
-                        </p>
-                        <a 
-                            href="https://www.resumeaudit.hizakilabs.com/" 
-                            target="_blank" 
-                            rel="noopener" 
-                            class="mt-auto bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition-colors font-medium"
-                            aria-label="View Resume Auditor Project"
-                        >
-                            View Project
-                        </a>
-                    </div>
-                    <!-- Project 6 - Your Next Project -->
-                    <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center justify-center text-center">
-                        <div class="text-indigo-600 text-5xl mb-4"><i class="fas fa-code"></i></div>
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Your Next Project</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">Coming Soon.</p>
-                        <a href="#contact" class="mt-auto bg-gray-700 text-white px-6 py-3 rounded-full hover:bg-gray-800 transition-colors font-medium">
-                            Get in Touch
-                        </a>
-                    </div>
-                    
                 </div>
             </div>
         </section>

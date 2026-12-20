@@ -63,7 +63,9 @@ test('accepts normal multiline messages', () => withServer(async () => {}, async
 test('static pages allow GET and HEAD but not write methods', () => withServer(null, async base => {
   for (const path of ['/', '/privacy-policy.html', '/styles/components.css']) {
     assert.equal((await fetch(base + path, { method: 'HEAD' })).status, 200);
-    assert.equal((await fetch(base + path, { method: 'POST' })).status, 405);
+    const denied = await fetch(base + path, { method: 'POST' });
+    assert.equal(denied.status, 405);
+    assert.equal(denied.headers.get('allow'), 'GET, HEAD');
   }
   assert.equal((await fetch(base + '/api/health')).status, 200);
 }));

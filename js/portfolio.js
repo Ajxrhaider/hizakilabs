@@ -1,4 +1,4 @@
-/** Progressive catalog interactions: no remote image or metadata dependencies. */
+/** Progressive enhancement for the shared portfolio/selected-work catalog. */
 import { projects, filterProjects } from './projects.js';
 
 const grid = document.querySelector('#project-grid');
@@ -8,6 +8,16 @@ const filters = [...document.querySelectorAll('[data-range]')];
 const views = [...document.querySelectorAll('[data-view]')];
 const reset = document.querySelector('#project-reset');
 let range = 'all';
+
+function externalLink(url, label, accessibleLabel) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = label;
+  link.setAttribute('aria-label', `${accessibleLabel} (opens in a new tab)`);
+  return link;
+}
 
 function render() {
   const matches = filterProjects(projects, search.value, range);
@@ -20,33 +30,29 @@ function render() {
     grid.append(empty);
     return;
   }
-  matches.forEach((project, index) => {
+  matches.forEach(project => {
     const card = document.createElement('article');
     card.className = 'work-card';
-    const number = document.createElement('span');
-    number.className = 'work-card__number';
-    number.textContent = String(index + 1).padStart(2, '0');
     const label = document.createElement('span');
     label.className = 'work-card__label';
-    label.textContent = 'HIZAKI LABS PROJECT';
+    label.textContent = 'HIZAKI LABS / PROJECT';
     const title = document.createElement('h4');
     title.textContent = project.title;
-    const address = document.createElement('p');
-    address.textContent = `${project.slug}.hizakilabs.com`;
-    const link = document.createElement('a');
-    link.href = project.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `Visit ${project.slug}.hizakilabs.com (opens in a new tab)`);
-    link.textContent = 'Visit project ↗';
+    const description = document.createElement('p');
+    description.textContent = project.description || 'Project details are awaiting verification.';
     const details = document.createElement('details');
     details.className = 'work-card__details';
     const summary = document.createElement('summary');
     summary.textContent = 'Project details';
-    const note = document.createElement('p');
-    note.textContent = 'Project name and description are awaiting verification. Open the project to learn more.';
-    details.append(summary, note);
-    card.append(number, label, title, address, details, link);
+    const address = document.createElement('p');
+    address.textContent = project.url;
+    details.append(summary, address);
+    const links = document.createElement('div');
+    links.className = 'work-card__links';
+    const isRepository = project.url.startsWith('https://github.com/');
+    links.append(externalLink(project.url, isRepository ? 'View repository ↗' : 'View project ↗', `View ${project.title}`));
+    if (project.repository) links.append(externalLink(project.repository, 'GitHub ↗', `View ${project.title} on GitHub`));
+    card.append(label, title, description, details, links);
     grid.append(card);
   });
 }

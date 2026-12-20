@@ -23,7 +23,7 @@ npm run build:catalog
 npm run build:css
 ```
 
-Commit `index.html` and `styles/tailwind.css` when their generated content changes. CI regenerates both and checks for drift. The homepage uses a checked-in Tailwind 3 stylesheet, so its layout is not dependent on the Tailwind CDN. Fonts, icons and some other pages still use external resources. Serve the site over HTTP rather than opening `index.html` directly: browser module security may prevent the catalog loading from a `file:` URL. Project titles and descriptions are domain labels pending verification, not verified metadata.
+Commit `index.html` and `styles/tailwind.css` when their generated content changes. CI regenerates both and checks for drift. The homepage uses a checked-in Tailwind 3 stylesheet, so its layout is not dependent on the Tailwind CDN. Fonts, icons and some other pages still use external resources. Serve the site over HTTP rather than opening `index.html` directly: browser module security may prevent the catalog loading from a `file:` URL. The portfolio and selected works share one catalog; domain-only project labels and most domain-to-repository associations remain unverified. Supplied repositories are listed separately until matches are confirmed.
 
 ## Contact and deployment
 
