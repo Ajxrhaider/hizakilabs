@@ -50,6 +50,7 @@ function render() {
   });
 }
 if (grid && search && count) {
+  document.querySelector('.work-toolbar').hidden = false;
   search.addEventListener('input', render);
   filters.forEach(button => button.addEventListener('click', () => {
     range = button.dataset.range;

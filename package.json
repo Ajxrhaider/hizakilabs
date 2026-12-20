@@ -14,5 +14,8 @@
     "dotenv": "latest",
     "express": "latest",
     "firebase-admin": "latest"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
   }
 }

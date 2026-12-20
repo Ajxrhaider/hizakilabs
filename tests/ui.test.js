@@ -1,0 +1,78 @@
+/** DOM-level checks for navigation and contact behavior; layout requires a real browser. */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { JSDOM } from 'jsdom';
+
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const script = await readFile(new URL('../script.js', import.meta.url), 'utf8');
+function page() {
+  const dom = new JSDOM(html, { url: 'https://example.test/', runScripts: 'outside-only' });
+  dom.window.matchMedia = () => ({ matches: false, addEventListener() {} });
+  dom.window.scrollTo = () => {};
+  dom.window.eval(script);
+  dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+  return dom;
+}
+
+test('mobile menu opens, closes on navigation and restores focus on Escape', () => {
+  const dom = page(), doc = dom.window.document;
+  const button = doc.querySelector('#mobile-menu-button');
+  const menu = doc.querySelector('#mobile-menu');
+  button.click();
+  assert.equal(button.getAttribute('aria-expanded'), 'true');
+  assert.equal(doc.activeElement.id, 'close-mobile-menu-button');
+  menu.querySelector('a[href="#services"]').click();
+  assert.equal(button.getAttribute('aria-expanded'), 'false');
+  assert.ok(menu.classList.contains('hidden'));
+  assert.ok(!doc.body.classList.contains('overflow-hidden'));
+  button.click();
+  doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(doc.activeElement, button);
+  assert.equal(menu.getAttribute('aria-hidden'), 'true');
+  dom.window.close();
+});
+
+test('contact rejects invalid email without a request and submits valid values once', async () => {
+  const dom = page(), doc = dom.window.document;
+  let calls = 0;
+  dom.window.fetch = async () => { calls++; return { ok: true }; };
+  const form = doc.querySelector('#contact-form');
+  doc.querySelector('#name').value = 'Test User';
+  doc.querySelector('#email').value = 'address@somewhere.test';
+  doc.querySelector('#subject').value = 'Hello';
+  doc.querySelector('#message').value = 'A longer valid message';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(calls, 1);
+  assert.match(doc.querySelector('#form-message').textContent, /successfully/i);
+  doc.querySelector('#name').value = 'Test User';
+  doc.querySelector('#email').value = 'bad email@example.com';
+  doc.querySelector('#subject').value = 'Hello';
+  doc.querySelector('#message').value = 'A longer valid message';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  assert.equal(calls, 1);
+  assert.equal(doc.querySelector('#email').getAttribute('aria-invalid'), 'true');
+  assert.ok(doc.querySelector('#form-message').classList.contains('hidden'));
+  dom.window.close();
+});
+
+test('contact prevents duplicate pending submissions and reports errors', async () => {
+  const dom = page(), doc = dom.window.document;
+  let calls = 0, finish;
+  dom.window.fetch = () => { calls++; return new Promise(resolve => { finish = resolve; }); };
+  doc.querySelector('#name').value = 'Test User';
+  doc.querySelector('#email').value = 'user@example.com';
+  doc.querySelector('#subject').value = 'Hello';
+  doc.querySelector('#message').value = 'A longer valid message';
+  const form = doc.querySelector('#contact-form');
+  const submit = () => form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  submit(); submit();
+  assert.equal(calls, 1);
+  assert.equal(form.querySelector('button[type="submit"]').disabled, true);
+  finish({ ok: false });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(doc.querySelector('#form-message').textContent, /error/i);
+  assert.equal(form.querySelector('button[type="submit"]').disabled, false);
+  dom.window.close();
+});

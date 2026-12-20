@@ -114,47 +114,6 @@
             </button>
         </div>
     </header>
-    <!-- ================= AD MODAL ================= -->
-    <div id="ad-modal-overlay" aria-hidden="true" class="hidden fixed inset-0 z-[100] bg-gray-900 bg-opacity-75 p-4 transition-opacity duration-300 opacity-0" role="dialog" aria-modal="true" aria-labelledby="ad-title">
-        <div id="ad-modal-content" class="bg-white rounded-xl shadow-2xl w-full max-w-md sm:max-w-lg min-w-[280px] max-h-[85vh] overflow-auto transform transition-transform duration-300 translate-y-4">
-            
-            <div class="relative p-6 md:p-8">
-                <button 
-                    id="close-ad-modal" 
-                    aria-label="Close advertisement"
-                    class="absolute top-3 right-3 text-gray-500 hover:text-gray-900 transition-colors bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-                    <i class="fas fa-times text-lg"></i>
-                </button>
-
-                <div class="text-center">
-                    <div class="text-indigo-600 text-6xl mb-4">
-                        <i class="fas fa-compact-disc"></i>
-                    </div>
-
-                    <h2 id="ad-title" class="text-3xl font-bold text-gray-800 font-space-grotesk mb-2">
-                        UNdervolt - Overclock
-                    </h2>
-
-                    <p class="text-lg font-semibold text-green-600 mb-6">
-                        <i class="fas fa-check-circle mr-2"></i> OUT NOW & Available on all platforms!
-                    </p>
-
-                    <a href="outnow/index.html" target="_blank" rel="noopener" class="inline-block w-full bg-indigo-600 text-white font-semibold py-3 rounded-full shadow-lg hover:bg-indigo-700 transition-colors transform hover:scale-[1.02] duration-300">
-                        Stream Now <i class="fas fa-headphones-alt ml-2"></i>
-                    </a>
-                </div>
-                
-            
-            </div>
-            
-            <div class="bg-gray-50 text-center p-3 rounded-b-xl">
-                <p class="text-xs text-gray-500">
-                    Advertisement will appear on every page load.
-                </p>
-            </div>
-        </div>
-    </div>
     <!-- ================= MOBILE MENU ================= -->
     <div id="mobile-menu" aria-hidden="true" class="fixed inset-0 bg-white bg-opacity-95 z-40 hidden md:hidden transition-transform duration-300 transform -translate-y-full">
         <div class="flex justify-end p-6">
@@ -186,6 +145,10 @@
             </div>
             <div class="studio-hero__footer container"><span>TECHNOLOGY / CREATIVE / GAMES</span><a href="#services">SCROLL TO EXPLORE ↓</a></div>
         </section>
+
+        <aside class="studio-announcement" aria-label="Music release">
+            <div class="container"><p><strong>UNdervolt – Overclock</strong> <span>· Music from John Hizaki</span></p><a href="outnow/index.html">Explore the release <span aria-hidden="true">↗</span></a></div>
+        </aside>
 
         <!-- ===== SERVICES SECTION ===== -->
         <section id="services" class="py-20 md:py-32 bg-gray-100">
@@ -275,7 +238,7 @@
                 <!-- The catalog is enhanced from one data source; existing content remains below. -->
                 <div id="work-index" class="work-index" aria-labelledby="work-title">
                     <div class="work-heading"><div><p class="work-kicker">THE HIZAKI LABS UNIVERSE / 01</p><h3 id="work-title">Explore the work<span>.</span></h3></div><p>Independent ideas, digital tools and experiments — all in one place.</p></div>
-                    <div class="work-toolbar">
+                    <div class="work-toolbar" hidden>
                         <label class="work-search"><span>Search projects</span><input id="project-search" type="search" placeholder="Search by project or domain" autocomplete="off"></label>
                         <fieldset class="work-filters"><legend>Browse by name</legend><button type="button" data-range="all" aria-pressed="true">All projects</button><button type="button" data-range="a-m" aria-pressed="false">A–M</button><button type="button" data-range="n-z" aria-pressed="false">N–Z</button></fieldset>
                         <div class="work-view" role="group" aria-label="Display layout"><button type="button" data-view="grid" aria-pressed="true">Grid</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
