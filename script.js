@@ -118,11 +118,14 @@ document.addEventListener('DOMContentLoaded', () => {
         submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
       }
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
         const formData = new FormData(contactForm);
         const response = await fetch(contactForm.action, {
           method: 'POST',
           body: formData,
+          signal: controller.signal,
           headers: { 'Accept': 'application/json' }
         });
         if (!response.ok) throw new Error('Submission failed');
@@ -131,11 +134,13 @@ document.addEventListener('DOMContentLoaded', () => {
         formMessage.classList.add('text-green-600');
         contactForm.reset();
       } catch (error) {
-        console.error('Form error:', error);
-        formMessage.textContent = 'An error occurred. Please try again.';
+        formMessage.textContent = error.name === 'AbortError'
+          ? 'The request timed out. Your message may have been sent; please check before trying again.'
+          : 'An error occurred. Please try again or use the direct contact details below.';
         formMessage.classList.remove('hidden', 'text-green-600');
         formMessage.classList.add('text-red-600');
       } finally {
+        clearTimeout(timeout);
         submitting = false;
         if (submitButton) {
           submitButton.disabled = false;

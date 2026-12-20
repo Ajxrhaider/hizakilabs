@@ -76,3 +76,22 @@ test('contact prevents duplicate pending submissions and reports errors', async 
   assert.equal(form.querySelector('button[type="submit"]').disabled, false);
   dom.window.close();
 });
+
+test('contact timeout warns delivery is uncertain and re-enables submission', async () => {
+  const dom = page(), { document: doc } = dom.window;
+  const realSetTimeout = dom.window.setTimeout.bind(dom.window);
+  dom.window.setTimeout = (fn, delay, ...args) => realSetTimeout(fn, delay === 15000 ? 0 : delay, ...args);
+  dom.window.fetch = (_url, { signal }) => new Promise((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(new dom.window.DOMException('Aborted', 'AbortError')));
+  });
+  doc.querySelector('#name').value = 'Test User';
+  doc.querySelector('#email').value = 'user@example.com';
+  doc.querySelector('#subject').value = 'Hello';
+  doc.querySelector('#message').value = 'A longer valid message';
+  const form = doc.querySelector('#contact-form');
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.match(doc.querySelector('#form-message').textContent, /may have been sent/);
+  assert.equal(form.querySelector('button[type="submit"]').disabled, false);
+  dom.window.close();
+});

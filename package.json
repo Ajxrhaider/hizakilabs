@@ -16,6 +16,7 @@
   "dependencies": {
     "dotenv": "latest",
     "express": "latest",
+    "express-rate-limit": "^8.7.6",
     "firebase-admin": "latest"
   },
   "devDependencies": {
