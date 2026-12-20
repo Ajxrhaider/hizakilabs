@@ -1,15 +1,25 @@
-/** Regenerate the no-JavaScript link list from the canonical project data. */
+/** Generate accessible no-JS project cards and the supplied repository directory. */
 import { readFile, writeFile } from 'node:fs/promises';
-import { projects } from '../js/projects.js';
+import { projects, repositoryNames } from '../js/projects.js';
 const path = new URL('../index.html', import.meta.url);
-const html = await readFile(path, 'utf8');
-const start = '<!-- catalog-fallback:start -->';
-const end = '<!-- catalog-fallback:end -->';
-if (!html.includes(start) || !html.includes(end)) throw new Error('Catalog fallback markers missing');
-const list = projects.map(({ slug, url }) => {
-  // Restrict generated attributes to the catalog's known HTTPS domain.
-  if (!/^[a-z0-9-]+$/.test(slug) || url !== `https://${slug}.hizakilabs.com/`) throw new Error(`Invalid project URL: ${url}`);
-  return `                        <li><a href="${url}" target="_blank" rel="noopener noreferrer">${slug}.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>`;
+let html = await readFile(path, 'utf8');
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+function replaceBlock(start, end, content) {
+  const from = html.indexOf(start), to = html.indexOf(end);
+  if (from < 0 || to < from) throw new Error(`Missing markers: ${start}`);
+  html = html.slice(0, from) + `${start}\n${content}\n                    ${end}` + html.slice(to + end.length);
+}
+const cards = projects.map(project => {
+  const url = new URL(project.url);
+  if (url.protocol !== 'https:' || !(/^[a-z0-9-]+\.hizakilabs\.com$/.test(url.hostname) || url.hostname === 'github.com')) throw new Error(`Invalid URL: ${project.url}`);
+  if (project.repository && !/^https:\/\/github\.com\/Ajxrhaider\/[A-Za-z0-9-]+$/.test(project.repository)) throw new Error(`Invalid repository URL: ${project.repository}`);
+  const repo = project.repository ? ` <a href="${escape(project.repository)}" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>` : '';
+  return `                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>${escape(project.title)}</h4><p>${escape(project.description || 'Project details are awaiting verification.')}</p><div class="work-card__links"><a href="${escape(project.url)}" target="_blank" rel="noopener noreferrer">${url.hostname === 'github.com' ? 'View repository' : 'View project'} ↗<span class="sr-only"> (opens in a new tab)</span></a>${repo}</div></article>`;
 }).join('\n');
-const fallback = `${start}\n                    <ul class="work-fallback">\n${list}\n                    </ul>\n                    ${end}`;
-await writeFile(path, html.slice(0, html.indexOf(start)) + fallback + html.slice(html.indexOf(end) + end.length));
+replaceBlock('<!-- catalog-fallback:start -->', '<!-- catalog-fallback:end -->', `                    <div class="work-grid work-fallback">\n${cards}\n                    </div>`);
+const repos = repositoryNames.map(name => {
+  if (!/^[A-Za-z0-9-]+$/.test(name)) throw new Error(`Invalid repository: ${name}`);
+  return `                        <li><a href="https://github.com/Ajxrhaider/${name}" target="_blank" rel="noopener noreferrer">${name} ↗<span class="sr-only"> (opens in a new tab)</span></a></li>`;
+}).join('\n');
+replaceBlock('<!-- repositories:start -->', '<!-- repositories:end -->', `                    <ul class="repository-list">\n${repos}\n                    </ul>`);
+await writeFile(path, html);

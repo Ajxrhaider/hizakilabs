@@ -22,8 +22,11 @@ try {
     await page.locator('#project-grid .work-card').first().waitFor();
     assert.equal(await page.locator('.studio-manifesto__index a').count(), 3);
     assert.equal(await page.locator('#manifesto-title').isVisible(), true);
-    assert.equal(await page.locator('#project-grid .work-card').count(), 28);
-    assert.equal(await page.locator('#project-count').textContent(), '28 projects shown');
+    assert.equal(await page.locator('#project-grid .work-card').count(), 32);
+    assert.equal(await page.locator('#project-count').textContent(), '32 projects shown');
+    assert.equal(await page.locator('.repository-list a').count(), 26);
+    assert.equal(await page.locator('#about img').getAttribute('src'), 'images/icon.png');
+    assert.equal(await page.locator('#projects .work-card').filter({ hasText: 'Brick Breaker' }).count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `horizontal overflow at ${viewport.width}px`);
     await page.locator('#project-search').fill('resumeaudit');
     assert.equal(await page.locator('#project-grid .work-card').count(), 1);
@@ -33,7 +36,7 @@ try {
     await page.locator('#project-reset').click();
     assert.equal(await page.locator('#project-search').inputValue(), '');
     assert.equal(await page.locator('[data-range="all"]').getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('#project-grid .work-card').count(), 28);
+    assert.equal(await page.locator('#project-grid .work-card').count(), 32);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'project-search');
     await page.locator('[data-view="list"]').click();
     assert.equal(await page.locator('[data-view="list"]').getAttribute('aria-pressed'), 'true');
@@ -71,8 +74,8 @@ try {
   const offline = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   await offline.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
   await offline.goto(origin, { waitUntil: 'load' });
-  assert.equal(await offline.locator('.work-fallback a').count(), 28);
-  assert.equal(await offline.locator('.work-fallback a').first().isVisible(), true);
+  assert.equal(await offline.locator('.work-fallback .work-card').count(), 32);
+  assert.equal(await offline.locator('.work-fallback .work-card a').first().isVisible(), true);
   assert.equal(await offline.locator('.work-toolbar').isVisible(), false);
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {

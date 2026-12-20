@@ -1,17 +1,22 @@
-/** Catalog regression tests prevent omissions, duplicates and unsafe link drift. */
+/** Catalog tests cover the unified selection, original domains and supplied repositories. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { projects, filterProjects } from '../js/projects.js';
+import { projects, filterProjects, repositoryNames } from '../js/projects.js';
 
-test('contains the 28 requested unique HTTPS project URLs', () => {
-  const expected = 'why gcc ccai co cover ec reword ea fc if jb logic mp meals os pastt ri rw resumeaudit rgt rpt s17s sr te th tk wt xg'.split(' ').map(slug => `https://${slug}.hizakilabs.com/`).sort();
-  assert.deepEqual(projects.map(project => project.url).sort(), expected);
-  assert.equal(new Set(projects.map(project => project.url)).size, 28);
-  assert.ok(projects.every(project => project.verified === false));
+test('retains original domains and includes all real selected works exactly once', () => {
+  const expected = 'why gcc ccai co cover ec reword ea fc if jb logic mp meals os pastt ri rw resumeaudit rgt rpt s17s sr te th tk wt xg'.split(' ').map(slug => `https://${slug}.hizakilabs.com/`);
+  for (const url of expected) assert.ok(projects.some(project => project.url === url), url);
+  for (const slug of ['bb', 'svg', 'autotest', 'trauma', 'resumeaudit']) assert.equal(projects.filter(project => project.slug === slug).length, 1);
+  assert.equal(new Set(projects.map(project => project.url)).size, 32);
+  assert.equal(projects.find(project => project.slug === 'bb').repository, 'https://github.com/Ajxrhaider/Brick-Breaker');
+  assert.ok(repositoryNames.includes('why-tho'));
+  assert.equal(repositoryNames.length, 26);
+  assert.equal(new Set(repositoryNames).size, 26);
 });
 test('search and alphabetical filters combine correctly', () => {
-  assert.equal(filterProjects(projects, '', 'all').length, 28);
+  assert.equal(filterProjects(projects, '', 'all').length, 32);
   assert.deepEqual(filterProjects(projects, 'resumeaudit', 'n-z').map(item => item.slug), ['resumeaudit']);
   assert.equal(filterProjects(projects, 'resumeaudit', 'a-m').length, 0);
+  assert.deepEqual(filterProjects(projects, 'brick breaker', 'a-m').map(item => item.slug), ['bb']);
   assert.equal(filterProjects(projects, 'not-a-project', 'all').length, 0);
 });
