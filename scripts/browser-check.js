@@ -20,6 +20,8 @@ try {
     await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
     await page.goto(origin, { waitUntil: 'load' });
     await page.locator('#project-grid .work-card').first().waitFor();
+    assert.equal(await page.locator('.studio-manifesto__index a').count(), 3);
+    assert.equal(await page.locator('#manifesto-title').isVisible(), true);
     assert.equal(await page.locator('#project-grid .work-card').count(), 28);
     assert.equal(await page.locator('#project-count').textContent(), '28 projects shown');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `horizontal overflow at ${viewport.width}px`);
