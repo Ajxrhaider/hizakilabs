@@ -78,7 +78,7 @@
             </nav>
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-button" aria-label="Open mobile menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-gray-600 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md p-2">
-                <i class="fas fa-bars text-2xl"></i>
+                <span aria-hidden="true" class="mobile-menu-icon">☰</span>
             </button>
         </div>
     </header>
@@ -138,10 +138,11 @@
         <!-- ===== SERVICES SECTION ===== -->
         <section id="services" class="py-20 md:py-32 bg-gray-100">
             <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-center mb-16 font-space-grotesk relative pb-6">
-                    Our Services
-                    <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded"></span>
-                </h2>
+                <div class="section-intro">
+                    <p class="section-intro__eyebrow">01 / WHAT WE DO</p>
+                    <h2>Curiosity, <em>in practice.</em></h2>
+                    <p>From the practical to the imaginative, explore the disciplines that shape Hizaki Labs.</p>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Tech Solutions -->
                    <article class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2 duration-300">
@@ -305,10 +306,11 @@
                 <!-- ===== PROJECTS SECTION ===== -->
         <section id="projects" class="py-20 md:py-32 bg-gray-100">
             <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-center mb-16 font-space-grotesk relative pb-6">
-                    Featured Projects
-                    <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded"></span>
-                </h2>
+                <div class="section-intro section-intro--light">
+                    <p class="section-intro__eyebrow">02 / SELECTED WORK</p>
+                    <h2>Ideas out in <em>the world.</em></h2>
+                    <p>A selection of games, tools, experiments and open-source projects.</p>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Project 1 -->
                     <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col text-center">
@@ -382,7 +384,7 @@
                             target="_blank" 
                             rel="noopener" 
                             class="mt-auto bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition-colors font-medium"
-                            aria-label="View Skillpath Guide Project"
+                            aria-label="View Resume Auditor Project"
                         >
                             View Project
                         </a>
@@ -404,10 +406,11 @@
         <!-- ===== ABOUT SECTION ===== -->
         <section id="about" class="py-16 md:py-24 bg-gray-50">
             <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
-                <div class="md:w-1/2 flex justify-center">
-                    <img src="images/icon.png" onerror="this.onerror=null;this.src='https://placehold.co/400x400/e5e7eb/4f46e5?text=HL';" alt="Hizaki Labs circular logo with indigo border" class="rounded-full shadow-lg border-4 border-indigo-300 w-64 h-64 md:w-80 md:h-80 object-cover">
+                <div class="studio-about-art md:w-1/2 flex justify-center">
+                    <img src="images/icon.png" alt="Hizaki Labs circular logo with indigo border" class="rounded-full shadow-lg border-4 border-indigo-300 w-64 h-64 md:w-80 md:h-80 object-cover">
                 </div>
                 <div class="md:w-1/2 text-center md:text-left">
+                    <p class="studio-about-kicker">03 / THE STUDIO</p>
                     <h2 class="text-4xl font-bold text-center mb-16 font-space-grotesk relative pb-6">
                     About Hizaki Labs
                     <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded"></span>

@@ -135,7 +135,7 @@ input[type="text"]:focus-visible, input[type="email"]:focus-visible, input[type=
 }
 
 /* Fallbacks for Tailwind */
-.hidden { display: none !important; }
+.hidden:not(.md\:flex) { display: none !important; }
 .flex { display: flex !important; }
 .overflow-hidden { overflow: hidden !important; }
 .translate-y-4 { transform: translateY(1rem) !important; }
