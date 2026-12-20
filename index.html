@@ -8,12 +8,16 @@
     <meta name="keywords" content="Hizaki Labs, Tech Solutions, Creative Production, Content Creation, IT Services, Web Design, Video Editing, Music Production, Game Development, AI Development, PC Building">
     <meta name="author" content="John Hizaki">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#6366f1">
+    <meta property="og:title" content="Hizaki Labs — Ideas into experiences">
+    <meta property="og:description" content="Explore technology, creative work and projects from Hizaki Labs.">
+    <meta property="og:type" content="website">
     <meta name="color-scheme" content="light dark">
     <meta name="msapplication-TileColor" content="#ffffff">
 
     <!-- Site interactions run without a client framework. -->
     <script src="script.js" defer></script>
+    <script type="module" src="js/portfolio.js"></script>
 
     <!-- Tailwind CSS CDN & Config -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -83,6 +87,7 @@
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/studio.css">
 </head>
 <body class="antialiased font-inter text-gray-800 scroll-smooth">
 
@@ -168,23 +173,18 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main id="main" role="main">
         <!-- ===== HERO SECTION ===== -->
-        <section id="home" class="bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-20 md:py-32 text-center rounded-b-lg shadow-lg">
-            <div class="container mx-auto px-4">
-                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-up font-space-grotesk">
-                    Hizaki Labs: Where Innovation Meets Expertise
-                </h1>
-                <p class="text-lg md:text-xl mb-10 max-w-3xl mx-auto opacity-90 animate-fade-in">
-                    Your trusted partner for comprehensive tech solutions, creative production, and engaging content.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-                    <a href="#services" class="bg-white text-indigo-700 hover:bg-indigo-100 px-8 py-4 rounded-full font-semibold text-lg shadow-lg transform hover:scale-105 transition-all duration-300">
-                        Explore Services
-                    </a>
-                    <a href="#contact" class="border-2 border-white text-white hover:bg-white hover:text-indigo-700 px-8 py-4 rounded-full font-semibold text-lg shadow-lg transform hover:scale-105 transition-all duration-300">
-                        Get in Touch
-                    </a>
+        <section id="home" class="studio-hero" aria-labelledby="hero-title">
+            <div class="studio-hero__image" aria-hidden="true"></div>
+            <div class="studio-hero__content container">
+                <p class="studio-eyebrow"><span></span> INDEPENDENT STUDIO · ABUJA &amp; BEYOND</p>
+                <h1 id="hero-title">Ideas into<br><em>experiences.</em></h1>
+                <p class="studio-hero__intro">Technology, creativity and games — built with curiosity and made to move people forward.</p>
+                <div class="studio-actions">
+                    <a class="studio-button studio-button--light" href="#work-index">Explore our work <span aria-hidden="true">↗</span></a>
+                    <a class="studio-button studio-button--outline" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
                 </div>
             </div>
+            <div class="studio-hero__footer container"><span>TECHNOLOGY / CREATIVE / GAMES</span><a href="#services">SCROLL TO EXPLORE ↓</a></div>
         </section>
 
         <!-- ===== SERVICES SECTION ===== -->
@@ -272,6 +272,19 @@
                     <a href="cook.html" class="hover:text-primary transition-colors">My Content & Portfolio</a>
                     <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded"></span>
                 </h2>
+                <!-- The catalog is enhanced from one data source; existing content remains below. -->
+                <div id="work-index" class="work-index" aria-labelledby="work-title">
+                    <div class="work-heading"><div><p class="work-kicker">THE HIZAKI LABS UNIVERSE / 01</p><h3 id="work-title">Explore the work<span>.</span></h3></div><p>Independent ideas, digital tools and experiments — all in one place.</p></div>
+                    <div class="work-toolbar">
+                        <label class="work-search"><span>Search projects</span><input id="project-search" type="search" placeholder="Search by project or domain" autocomplete="off"></label>
+                        <fieldset class="work-filters"><legend>Browse by name</legend><button type="button" data-range="all" aria-pressed="true">All projects</button><button type="button" data-range="a-m" aria-pressed="false">A–M</button><button type="button" data-range="n-z" aria-pressed="false">N–Z</button></fieldset>
+                        <div class="work-view" role="group" aria-label="Display layout"><button type="button" data-view="grid" aria-pressed="true">Grid</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
+                    </div>
+                    <p id="project-count" class="work-count" role="status" aria-live="polite"></p>
+                    <div id="project-grid" class="work-grid"></div>
+                    <noscript><p>JavaScript is required for the searchable project catalog. The project links are available in <a href="js/projects.js">the catalog file</a>.</p></noscript>
+                </div>
+                <h3 class="work-more-title">More from the studio</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Spotify Podcast -->
                     <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center">

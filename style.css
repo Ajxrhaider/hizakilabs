@@ -1,4 +1,13 @@
+/* Shared palette extracted from the existing Hizaki Labs theme. */
 :root {
+  --brand-primary: #6366f1;
+  --brand-primary-dark: #4f46e5;
+  --brand-accent: #10b981;
+  --brand-secondary: #e5e7eb;
+  --brand-background: #0f172a;
+  --brand-surface: #ffffff;
+  --brand-text: #334155;
+  --brand-border: #e5e7eb;
   --primary-color: #6366f1;
   --secondary-color: #e5e7eb;
   --dark-bg: #0f172a;

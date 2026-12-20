@@ -1,0 +1,7 @@
+# Website upgrade audit and plan
+
+- **Current architecture:** static HTML, Tailwind CDN and vanilla JavaScript, served by GitHub Pages; optional Node/Express contact API backed by Firestore. No application build is currently required. Existing URLs and static hosting should remain intact.
+- **Brand tokens:** indigo `#6366f1`, dark indigo `#4f46e5`, emerald `#10b981`, secondary `#e5e7eb`, white surface, slate text/background (`#334155`, `#0f172a`, `#1e293b`). Centralize these before layout changes.
+- **Approach:** enhance the current site in place rather than introducing a framework and deployment migration for a searchable portfolio. Keep content and interactions separate and progressive; test the catalog and server delivery.
+- **Constraints:** external sites cannot be fetched from this environment, so project names and classifications cannot be verified. Use domain names as honest labels and flag metadata for follow-up. Voix ERP is a separate React/Express/SQLite application with authentication, role-scoped modules, customers, subscriptions, queries, deployments and accounting. Integrating it requires careful security, deployment and data isolation review; do not expose a public unauthenticated imitation or claim integration is complete.
+- **Existing bottlenecks:** CDN-dependent styling, no UI automation, unverified external links, a separate unintegrated API and an interruptive timed announcement. Further work: authenticated ERP integration, full cross-page accessibility and mobile review, dependency/CI review and a production asset pipeline.
