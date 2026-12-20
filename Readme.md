@@ -1,35 +1,34 @@
-Hizaki Labs Website
-This is a simple, modern landing page for a tech and creative company, built with a focus on clean design and responsive behavior. The website is composed of three main files that work together to create the full user experience.
+# Hizaki Labs website
 
-File Structure
-index.html: This is the core of the website. It contains the main HTML structure, including all the content sections (Home, Services, Portfolio, etc.). This file also links to the necessary CSS and JavaScript files. It's the file you will open in a browser to view the website.
+The public site is static HTML, CSS and JavaScript. GitHub Pages publishes it; the optional Node/Express server serves the same pages and a separate contact API. Voix ERP is **not integrated** into this repository.
 
-main.css: While the website primarily uses Tailwind CSS for utility-first styling, this file contains custom CSS rules for unique elements or global styles. This includes the background image, font definitions (@font-face), and the styling for specific components like the "section title" divider.
+## Develop and test
 
-main.js: This file adds interactive functionality to the site. It includes scripts for:
+Use Node.js 24.12 or newer:
 
-Current Year: Automatically updates the copyright year in the footer.
+```sh
+npm ci
+npm start                  # http://localhost:3000
+npm test                   # server, catalog and DOM tests
+npm run test:browser       # Chromium responsive and no-JavaScript smoke tests
+npm audit
+```
 
-Mobile Menu: Toggles the mobile navigation menu on and off.
+The browser suite uses the Linux Chromium binary bundled by `@sparticuz/chromium`; Linux systems need its standard shared libraries, including NSS and NSPR. It blocks third-party requests and does not verify external links, Formspree delivery, screen readers or every page.
 
-Smooth Scrolling: Provides a smooth scrolling animation when you click on navigation links that point to a section on the same page.
+The project catalog lives in `js/projects.js`. After editing its entries, regenerate the static no-JavaScript fallback and CSS:
 
-How to Use the Website
-Open the file: The easiest way to view the website is to simply open the index.html file directly in your web browser.
+```sh
+npm run build:catalog
+npm run build:css
+```
 
-Make edits: You can edit the content by modifying the index.html file in a text editor.
+Commit `index.html` and `styles/tailwind.css` when their generated content changes. CI regenerates both and checks for drift. The homepage uses a checked-in Tailwind 3 stylesheet, so its layout is not dependent on the Tailwind CDN. Fonts, icons and some other pages still use external resources. Serve the site over HTTP rather than opening `index.html` directly: browser module security may prevent the catalog loading from a `file:` URL. Project titles and descriptions are domain labels pending verification, not verified metadata.
 
-Customize styling: You can change the appearance of elements by adding or changing the Tailwind CSS classes within the index.html file. For more specific or custom styling, you would add new rules to the main.css file.
+## Contact and deployment
 
-Add new functionality: For new features, such as contact form validation or dynamic content loading, you would add new JavaScript code to the main.js file.
+The homepage uses its existing Formspree form. The separate `/api/submit-form` endpoint stores submissions in Firestore only when `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` are configured; see `.env.example`. It returns an error when storage is unavailable. `/api/send-email` is not implemented and returns 501. Deploy the API behind a reverse proxy with TLS and rate limiting before exposing it publicly. GitHub Pages serves static files only and does not run the API. Never publish credentials or private archives.
 
-Customization Tips
-Change colors: You can easily change the primary color scheme by modifying the Tailwind classes. For example, change bg-indigo-600 to bg-emerald-600.
+## ERP integration status
 
-Add new sections: You can copy and paste an existing section block from index.html and customize the content to create a new part of the page.
-
-Update content: You can easily change the text, images, and links within the index.html file to reflect your specific content.
-
-## Local server and contact delivery
-
-Use Node.js 24.12 or newer: run `npm ci`, then `npm start`. Run the regression suite with `npm test`. The root site uses its existing Formspree contact form; the separate `/api/submit-form` endpoint stores submissions in Firestore only when `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` are configured. It returns an error instead of pretending to save messages when storage is unavailable. `/api/send-email` is not implemented and returns 501. The API is same-origin by default; deploy behind a reverse proxy with TLS and rate limiting before exposing it publicly. The included Pages workflow deploys static files only; it does not run the API.
+[Voix ERP](https://github.com/Ajxrhaider/voix-erp) is a separate React/Express/SQLite application. Its production setup needs a persistent database, private secrets, administrator provisioning, TLS, backups and access-control verification. Its sample configuration enables a test-data reset in development; explicitly disable that on any real-data instance. Do not connect a production CRM until its deployment and security boundaries have been reviewed and tested. See `docs/upgrade-plan.md` for the current audit and outstanding work.

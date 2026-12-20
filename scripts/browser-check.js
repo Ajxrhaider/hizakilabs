@@ -1,0 +1,66 @@
+/** Chromium smoke test for static hosting, responsive catalog and navigation. */
+import assert from 'node:assert/strict';
+import { chromium as playwright } from 'playwright-core';
+import chromium from '@sparticuz/chromium';
+import { createApp } from '../server.js';
+
+const server = createApp().listen(0, '127.0.0.1');
+await new Promise(resolve => server.once('listening', resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+let browser;
+try {
+  // Do not inherit the Lambda package's web-security override in our browser tests.
+  const args = chromium.args.filter(arg => !['--disable-web-security', '--allow-running-insecure-content'].includes(arg));
+  for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    browser = await playwright.launch({ args, executablePath: await chromium.executablePath(), headless: true });
+    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    // Exercise offline-resilient first-party UI without sending traffic to third parties.
+    await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+    await page.goto(origin, { waitUntil: 'load' });
+    await page.locator('#project-grid .work-card').first().waitFor();
+    assert.equal(await page.locator('#project-grid .work-card').count(), 28);
+    assert.equal(await page.locator('#project-count').textContent(), '28 projects shown');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `horizontal overflow at ${viewport.width}px`);
+    await page.locator('#project-search').fill('resumeaudit');
+    assert.equal(await page.locator('#project-grid .work-card').count(), 1);
+    await page.locator('[data-range="a-m"]').click();
+    assert.equal(await page.locator('#project-grid .work-card').count(), 0);
+    assert.match(await page.locator('#project-count').textContent(), /0 projects/);
+    await page.locator('[data-range="all"]').click();
+    await page.locator('#project-search').fill('');
+    await page.locator('[data-view="list"]').click();
+    assert.equal(await page.locator('[data-view="list"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#project-grid').evaluate(el => el.classList.contains('work-grid--list')), true);
+    await page.locator('.work-card details summary').first().click();
+    assert.equal(await page.locator('.work-card details').first().getAttribute('open'), '');
+    if (viewport.width < 768) {
+      const open = page.locator('#mobile-menu-button');
+      await open.click();
+      assert.equal(await open.getAttribute('aria-expanded'), 'true');
+      await page.locator('#mobile-menu a[href="#services"]').click();
+      assert.equal(await open.getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.locator('body').evaluate(el => el.classList.contains('overflow-hidden')), false);
+      await open.click();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'mobile-menu-button');
+    }
+    assert.deepEqual(errors, []);
+    await browser.close();
+    browser = undefined;
+    console.log(`Browser smoke passed at ${viewport.width}x${viewport.height}`);
+  }
+  browser = await playwright.launch({ args, executablePath: await chromium.executablePath(), headless: true });
+  const offline = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  await offline.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+  await offline.goto(origin, { waitUntil: 'load' });
+  assert.equal(await offline.locator('.work-fallback a').count(), 28);
+  assert.equal(await offline.locator('.work-fallback a').first().isVisible(), true);
+  assert.equal(await offline.locator('.work-toolbar').isVisible(), false);
+  assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  console.log('Browser smoke passed with JavaScript disabled');
+} finally {
+  await browser?.close();
+  await new Promise(resolve => server.close(resolve));
+}

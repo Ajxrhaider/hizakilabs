@@ -42,3 +42,5 @@
 .studio-announcement a {font-weight:700;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .work-toolbar[hidden] {display:none}
 @media(max-width:560px){.studio-announcement .container{align-items:flex-start;flex-direction:column}.studio-announcement p span{display:block}}
+
+.work-fallback {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;margin-top:1.5rem}.work-fallback a {display:block;overflow-wrap:anywhere;padding:1rem;border:1px solid #64748b;text-decoration:underline;text-underline-offset:.2em}

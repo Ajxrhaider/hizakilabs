@@ -19,40 +19,8 @@
     <script src="script.js" defer></script>
     <script type="module" src="js/portfolio.js"></script>
 
-    <!-- Tailwind CSS CDN & Config -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                        'space-grotesk': ['Space Grotesk', 'sans-serif']
-                    },
-                    colors: {
-                        primary: '#6366f1',
-                        'primary-dark': '#4f46e5',
-                        secondary: '#e5e7eb',
-                        accent: '#10b981'
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                        'slide-in': 'slideIn 0.4s ease-out'
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' }
-                        },
-                        slideIn: {
-                            '0%': { transform: 'translateX(-100%)', opacity: '0' },
-                            '100%': { transform: 'translateX(0)', opacity: '1' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Prebuilt so the static site does not depend on the Tailwind CDN at runtime. -->
+    <link rel="stylesheet" href="styles/tailwind.css">
 
     <!-- Animate.css for animations -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
@@ -245,7 +213,41 @@
                     </div>
                     <p id="project-count" class="work-count" role="status" aria-live="polite"></p>
                     <div id="project-grid" class="work-grid"></div>
-                    <noscript><p>JavaScript is required for the searchable project catalog. The project links are available in <a href="js/projects.js">the catalog file</a>.</p></noscript>
+                    <noscript>
+                        <p>Search and filters require JavaScript. Browse the project links below instead.</p>
+                        <!-- catalog-fallback:start -->
+                    <ul class="work-fallback">
+                        <li><a href="https://why.hizakilabs.com/" target="_blank" rel="noopener noreferrer">why.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://gcc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">gcc.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ccai.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ccai.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://co.hizakilabs.com/" target="_blank" rel="noopener noreferrer">co.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://cover.hizakilabs.com/" target="_blank" rel="noopener noreferrer">cover.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ec.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ec.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://reword.hizakilabs.com/" target="_blank" rel="noopener noreferrer">reword.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ea.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ea.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://fc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">fc.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://if.hizakilabs.com/" target="_blank" rel="noopener noreferrer">if.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://jb.hizakilabs.com/" target="_blank" rel="noopener noreferrer">jb.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://logic.hizakilabs.com/" target="_blank" rel="noopener noreferrer">logic.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://mp.hizakilabs.com/" target="_blank" rel="noopener noreferrer">mp.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://meals.hizakilabs.com/" target="_blank" rel="noopener noreferrer">meals.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://os.hizakilabs.com/" target="_blank" rel="noopener noreferrer">os.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://pastt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">pastt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ri.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ri.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://rw.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rw.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://resumeaudit.hizakilabs.com/" target="_blank" rel="noopener noreferrer">resumeaudit.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://rgt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rgt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://rpt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rpt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://s17s.hizakilabs.com/" target="_blank" rel="noopener noreferrer">s17s.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://sr.hizakilabs.com/" target="_blank" rel="noopener noreferrer">sr.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://te.hizakilabs.com/" target="_blank" rel="noopener noreferrer">te.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://th.hizakilabs.com/" target="_blank" rel="noopener noreferrer">th.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://tk.hizakilabs.com/" target="_blank" rel="noopener noreferrer">tk.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://wt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">wt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://xg.hizakilabs.com/" target="_blank" rel="noopener noreferrer">xg.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                    </ul>
+                    <!-- catalog-fallback:end -->
+                    </noscript>
                 </div>
                 <h3 class="work-more-title">More from the studio</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

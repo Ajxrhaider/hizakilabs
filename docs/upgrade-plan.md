@@ -9,3 +9,9 @@
 ## Interaction audit
 
 The automatic release popup previously interrupted navigation, could overlap the mobile menu and lacked complete modal focus management. It is now a persistent, non-modal release link. Mobile navigation uses explicit open/close state, restores focus when dismissed with Escape or the close button, and clears its scroll lock when the viewport switches to desktop. The contact form now validates whitespace and email correctly, clears stale feedback, prevents duplicate in-flight submissions and reports failures. DOM-level regression tests exercise these paths; they do not substitute for real browser, screen reader or live Formspree testing.
+
+## Responsive and offline smoke checks
+
+Chromium smoke tests run the homepage with third-party requests blocked at 320, 390 and 1440 pixels, covering catalog search/filter/view, details and mobile menu. A JavaScript-disabled pass checks the generated catalog links. These do not verify external project availability, Formspree, screen readers or the full site. The homepage now ships a locally generated Tailwind 3 stylesheet; fonts/icons and other pages may still rely on external resources. The no-JavaScript catalog is generated from `js/projects.js` and CI checks both generated files for drift.
+
+The upstream Voix ERP `.env.example` configures SQLite and a separately hosted frontend/API and defaults its test-data reset to enabled in development; disable that feature on real data and independently provision persistent storage, secrets, backups, TLS, and role access before any integration. No ERP connection has been enabled here.
