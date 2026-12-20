@@ -1,6 +1,7 @@
 /** HTTP API and local site server. Contact submissions require configured Firestore. */
 import express from 'express';
 import admin from 'firebase-admin';
+import { rateLimit } from 'express-rate-limit';
 import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,9 +17,21 @@ export function createApp({ store = null } = {}) {
     res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
   });
+  // Keep API responses out of shared caches. The per-instance limiter is a
+  // fallback, not a replacement for a shared edge limiter behind a proxy.
+  app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  const contactLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 20,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many requests. Please try again later.' }
+  });
+  app.use('/api/submit-form', contactLimiter);
   app.use('/api', express.json({ limit: '16kb', strict: true }));
   app.get('/api/health', (req, res) => res.json({ status: 'ok', contactStorage: store ? 'configured' : 'unavailable' }));
   app.post('/api/submit-form', async (req, res) => {
+    if (!req.is('application/json')) return res.status(415).json({ success: false, message: 'Expected application/json.' });
     const limits = { name: [2, 100], email: [3, 254], subject: [3, 200], message: [10, 5000] };
     const input = {};
     for (const [key, [min, max]] of Object.entries(limits)) {
@@ -33,7 +46,8 @@ export function createApp({ store = null } = {}) {
       await store(input);
       return res.status(201).json({ success: true, message: 'Your message has been received.' });
     } catch (error) {
-      console.error('Contact storage failed:', error.message);
+      // Do not log provider error messages, which can contain submitted data.
+      console.error('Contact storage failed');
       return res.status(503).json({ success: false, message: 'Could not save your message. Please try again later.' });
     }
   });

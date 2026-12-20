@@ -39,3 +39,14 @@ test('limits JSON request size and handles malformed JSON', () => withServer(nul
   assert.equal(malformed.status, 400);
   assert.equal((await post(base, { ...valid, message: 'x'.repeat(20000) })).status, 413);
 }));
+
+test('rejects unsupported content types and limits repeated contact submissions', () => withServer(null, async base => {
+  const badType = await fetch(base + '/api/submit-form', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '{}' });
+  assert.equal(badType.status, 415);
+  assert.equal(badType.headers.get('cache-control'), 'no-store');
+  // The invalid request also consumes a bucket slot; no request is written to Firestore here.
+  for (let i = 0; i < 19; i++) assert.equal((await post(base, valid)).status, 503);
+  const limited = await post(base, valid);
+  assert.equal(limited.status, 429);
+  assert.ok(limited.headers.get('retry-after'));
+}));

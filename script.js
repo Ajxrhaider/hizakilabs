@@ -11,26 +11,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeMobileMenuButton = document.getElementById('close-mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
 
-  const toggleMobileMenu = () => {
+  // Explicit open/close avoids reopening when a menu link bubbles after smooth scrolling.
+  const setMobileMenu = (open, restoreFocus = false) => {
     if (!mobileMenu || !mobileMenuButton) return;
-    mobileMenu.classList.toggle('hidden');
-    mobileMenu.classList.toggle('-translate-y-full');
-    document.body.classList.toggle('overflow-hidden');
-    mobileMenuButton.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
-    mobileMenu.setAttribute('aria-hidden', mobileMenu.classList.contains('hidden') ? 'true' : 'false');
+    mobileMenu.classList.toggle('hidden', !open);
+    mobileMenu.classList.toggle('-translate-y-full', !open);
+    document.body.classList.toggle('overflow-hidden', open);
+    mobileMenuButton.setAttribute('aria-expanded', String(open));
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    if (open) closeMobileMenuButton?.focus();
+    else if (restoreFocus) mobileMenuButton.focus();
   };
 
   if (mobileMenuButton && closeMobileMenuButton && mobileMenu) {
-    mobileMenuButton.addEventListener('click', toggleMobileMenu);
-    closeMobileMenuButton.addEventListener('click', toggleMobileMenu);
+    mobileMenuButton.addEventListener('click', () => setMobileMenu(true));
+    closeMobileMenuButton.addEventListener('click', () => setMobileMenu(false, true));
     mobileMenu.addEventListener('click', (event) => {
-      if (event.target.tagName === 'A' || event.target === mobileMenu) {
-        toggleMobileMenu();
-      }
+      if (event.target.closest('a') || event.target === mobileMenu) setMobileMenu(false);
     });
+    const desktop = window.matchMedia('(min-width: 768px)');
+    desktop.addEventListener?.('change', event => { if (event.matches) setMobileMenu(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-        toggleMobileMenu();
+        setMobileMenu(false, true);
       }
     });
   }
@@ -52,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
         if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-          toggleMobileMenu();
+          setMobileMenu(false);
         }
       }
     });
@@ -84,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (contactForm && formMessage) {
+    let submitting = false;
     ['input', 'textarea'].forEach(type => {
       contactForm.querySelectorAll(type).forEach(field => {
         field.addEventListener('blur', () => {
@@ -95,6 +99,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitting) return;
+      formMessage.classList.add('hidden');
       let isFormValid = true;
       contactForm.querySelectorAll('[required]').forEach(field => {
         const errorElement = document.getElementById(`${field.id}-error`);
@@ -105,17 +111,21 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      submitting = true;
       const submitButton = contactForm.querySelector('button[type="submit"]');
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
       }
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
         const formData = new FormData(contactForm);
         const response = await fetch(contactForm.action, {
           method: 'POST',
           body: formData,
+          signal: controller.signal,
           headers: { 'Accept': 'application/json' }
         });
         if (!response.ok) throw new Error('Submission failed');
@@ -124,11 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
         formMessage.classList.add('text-green-600');
         contactForm.reset();
       } catch (error) {
-        console.error('Form error:', error);
-        formMessage.textContent = 'An error occurred. Please try again.';
+        formMessage.textContent = error.name === 'AbortError'
+          ? 'The request timed out. Your message may have been sent; please check before trying again.'
+          : 'An error occurred. Please try again or use the direct contact details below.';
         formMessage.classList.remove('hidden', 'text-green-600');
         formMessage.classList.add('text-red-600');
       } finally {
+        clearTimeout(timeout);
+        submitting = false;
         if (submitButton) {
           submitButton.disabled = false;
           submitButton.innerHTML = 'Send Message <i class="fas fa-paper-plane ml-2"></i>';
@@ -137,66 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-  // Ad Modal
-  const adModalOverlay = document.getElementById('ad-modal-overlay');
-  const adModalContent = document.getElementById('ad-modal-content');
-  const closeAdModalButton = document.getElementById('close-ad-modal');
-
-  const showAdModal = () => {
-    if (!adModalOverlay || !adModalOverlay.classList.contains('hidden')) return;
-    adModalOverlay.classList.remove('hidden', 'opacity-0');
-    adModalOverlay.classList.add('flex', 'items-center', 'justify-center', 'opacity-100');
-    adModalOverlay.style.position = 'fixed';
-    adModalOverlay.style.inset = '0';
-    adModalOverlay.style.zIndex = '100';
-    adModalOverlay.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('overflow-hidden');
-    setTimeout(() => {
-      if (adModalContent) {
-        adModalContent.classList.remove('translate-y-4');
-        adModalContent.classList.add('translate-y-0');
-      }
-      if (closeAdModalButton) closeAdModalButton.focus();
-    }, 10);
-  };
-
-  const hideAdModal = () => {
-    if (!adModalOverlay) return;
-    try { sessionStorage.setItem('announcement-dismissed', '1'); } catch {}
-    if (adModalContent) {
-      adModalContent.classList.remove('translate-y-0');
-      adModalContent.classList.add('translate-y-4');
-    }
-    adModalOverlay.classList.add('opacity-0');
-    adModalOverlay.classList.remove('opacity-100');
-    setTimeout(() => {
-      adModalOverlay.classList.add('hidden');
-      adModalOverlay.classList.remove('flex', 'items-center', 'justify-center');
-      adModalOverlay.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('overflow-hidden');
-      adModalOverlay.style = '';
-    }, 300);
-  };
-
-  if (closeAdModalButton) closeAdModalButton.addEventListener('click', hideAdModal);
-  if (adModalContent) {
-    adModalContent.addEventListener('click', (e) => {
-      if (e.target.closest('a')) hideAdModal();
-    });
-  }
-  if (adModalOverlay) {
-    adModalOverlay.addEventListener('click', (e) => {
-      if (e.target === adModalOverlay) hideAdModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !adModalOverlay.classList.contains('hidden')) hideAdModal();
-    });
-  }
-  // Avoid interrupting a visitor who has already dismissed the announcement.
-  let dismissed = false;
-  try { dismissed = sessionStorage.getItem('announcement-dismissed') === '1'; } catch {}
-  if (!dismissed) setTimeout(showAdModal, 2000);
 
   // Preview Modal
   const previewModal = document.getElementById('preview-modal');

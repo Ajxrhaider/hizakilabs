@@ -8,11 +8,21 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build:css": "tailwindcss -c tailwind.config.js -i scripts/tailwind.css -o styles/tailwind.css --minify",
+    "test:browser": "node scripts/browser-check.js",
+    "build:catalog": "node scripts/build-catalog-fallback.js"
   },
   "dependencies": {
     "dotenv": "latest",
     "express": "latest",
+    "express-rate-limit": "^8.7.6",
     "firebase-admin": "latest"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^143.0.4",
+    "jsdom": "^26.1.0",
+    "playwright-core": "^1.57.0",
+    "tailwindcss": "^3.4.17"
   }
 }

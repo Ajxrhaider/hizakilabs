@@ -8,47 +8,19 @@
     <meta name="keywords" content="Hizaki Labs, Tech Solutions, Creative Production, Content Creation, IT Services, Web Design, Video Editing, Music Production, Game Development, AI Development, PC Building">
     <meta name="author" content="John Hizaki">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#6366f1">
+    <meta property="og:title" content="Hizaki Labs — Ideas into experiences">
+    <meta property="og:description" content="Explore technology, creative work and projects from Hizaki Labs.">
+    <meta property="og:type" content="website">
     <meta name="color-scheme" content="light dark">
     <meta name="msapplication-TileColor" content="#ffffff">
 
     <!-- Site interactions run without a client framework. -->
     <script src="script.js" defer></script>
+    <script type="module" src="js/portfolio.js"></script>
 
-    <!-- Tailwind CSS CDN & Config -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                        'space-grotesk': ['Space Grotesk', 'sans-serif']
-                    },
-                    colors: {
-                        primary: '#6366f1',
-                        'primary-dark': '#4f46e5',
-                        secondary: '#e5e7eb',
-                        accent: '#10b981'
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                        'slide-in': 'slideIn 0.4s ease-out'
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' }
-                        },
-                        slideIn: {
-                            '0%': { transform: 'translateX(-100%)', opacity: '0' },
-                            '100%': { transform: 'translateX(0)', opacity: '1' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Prebuilt so the static site does not depend on the Tailwind CDN at runtime. -->
+    <link rel="stylesheet" href="styles/tailwind.css">
 
     <!-- Animate.css for animations -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
@@ -83,6 +55,7 @@
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/studio.css">
 </head>
 <body class="antialiased font-inter text-gray-800 scroll-smooth">
 
@@ -109,47 +82,6 @@
             </button>
         </div>
     </header>
-    <!-- ================= AD MODAL ================= -->
-    <div id="ad-modal-overlay" aria-hidden="true" class="hidden fixed inset-0 z-[100] bg-gray-900 bg-opacity-75 p-4 transition-opacity duration-300 opacity-0" role="dialog" aria-modal="true" aria-labelledby="ad-title">
-        <div id="ad-modal-content" class="bg-white rounded-xl shadow-2xl w-full max-w-md sm:max-w-lg min-w-[280px] max-h-[85vh] overflow-auto transform transition-transform duration-300 translate-y-4">
-            
-            <div class="relative p-6 md:p-8">
-                <button 
-                    id="close-ad-modal" 
-                    aria-label="Close advertisement"
-                    class="absolute top-3 right-3 text-gray-500 hover:text-gray-900 transition-colors bg-gray-100 rounded-full w-8 h-8 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-                    <i class="fas fa-times text-lg"></i>
-                </button>
-
-                <div class="text-center">
-                    <div class="text-indigo-600 text-6xl mb-4">
-                        <i class="fas fa-compact-disc"></i>
-                    </div>
-
-                    <h2 id="ad-title" class="text-3xl font-bold text-gray-800 font-space-grotesk mb-2">
-                        UNdervolt - Overclock
-                    </h2>
-
-                    <p class="text-lg font-semibold text-green-600 mb-6">
-                        <i class="fas fa-check-circle mr-2"></i> OUT NOW & Available on all platforms!
-                    </p>
-
-                    <a href="outnow/index.html" target="_blank" rel="noopener" class="inline-block w-full bg-indigo-600 text-white font-semibold py-3 rounded-full shadow-lg hover:bg-indigo-700 transition-colors transform hover:scale-[1.02] duration-300">
-                        Stream Now <i class="fas fa-headphones-alt ml-2"></i>
-                    </a>
-                </div>
-                
-            
-            </div>
-            
-            <div class="bg-gray-50 text-center p-3 rounded-b-xl">
-                <p class="text-xs text-gray-500">
-                    Advertisement will appear on every page load.
-                </p>
-            </div>
-        </div>
-    </div>
     <!-- ================= MOBILE MENU ================= -->
     <div id="mobile-menu" aria-hidden="true" class="fixed inset-0 bg-white bg-opacity-95 z-40 hidden md:hidden transition-transform duration-300 transform -translate-y-full">
         <div class="flex justify-end p-6">
@@ -168,24 +100,23 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main id="main" role="main">
         <!-- ===== HERO SECTION ===== -->
-        <section id="home" class="bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-20 md:py-32 text-center rounded-b-lg shadow-lg">
-            <div class="container mx-auto px-4">
-                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-up font-space-grotesk">
-                    Hizaki Labs: Where Innovation Meets Expertise
-                </h1>
-                <p class="text-lg md:text-xl mb-10 max-w-3xl mx-auto opacity-90 animate-fade-in">
-                    Your trusted partner for comprehensive tech solutions, creative production, and engaging content.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-                    <a href="#services" class="bg-white text-indigo-700 hover:bg-indigo-100 px-8 py-4 rounded-full font-semibold text-lg shadow-lg transform hover:scale-105 transition-all duration-300">
-                        Explore Services
-                    </a>
-                    <a href="#contact" class="border-2 border-white text-white hover:bg-white hover:text-indigo-700 px-8 py-4 rounded-full font-semibold text-lg shadow-lg transform hover:scale-105 transition-all duration-300">
-                        Get in Touch
-                    </a>
+        <section id="home" class="studio-hero" aria-labelledby="hero-title">
+            <div class="studio-hero__image" aria-hidden="true"></div>
+            <div class="studio-hero__content container">
+                <p class="studio-eyebrow"><span></span> INDEPENDENT STUDIO · ABUJA &amp; BEYOND</p>
+                <h1 id="hero-title">Ideas into<br><em>experiences.</em></h1>
+                <p class="studio-hero__intro">Technology, creativity and games — built with curiosity and made to move people forward.</p>
+                <div class="studio-actions">
+                    <a class="studio-button studio-button--light" href="#work-index">Explore our work <span aria-hidden="true">↗</span></a>
+                    <a class="studio-button studio-button--outline" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
                 </div>
             </div>
+            <div class="studio-hero__footer container"><span>TECHNOLOGY / CREATIVE / GAMES</span><a href="#services">SCROLL TO EXPLORE ↓</a></div>
         </section>
+
+        <aside class="studio-announcement" aria-label="Music release">
+            <div class="container"><p><strong>UNdervolt – Overclock</strong> <span>· Music from John Hizaki</span></p><a href="outnow/index.html">Explore the release <span aria-hidden="true">↗</span></a></div>
+        </aside>
 
         <!-- ===== SERVICES SECTION ===== -->
         <section id="services" class="py-20 md:py-32 bg-gray-100">
@@ -272,6 +203,53 @@
                     <a href="cook.html" class="hover:text-primary transition-colors">My Content & Portfolio</a>
                     <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded"></span>
                 </h2>
+                <!-- The catalog is enhanced from one data source; existing content remains below. -->
+                <div id="work-index" class="work-index" aria-labelledby="work-title">
+                    <div class="work-heading"><div><p class="work-kicker">THE HIZAKI LABS UNIVERSE / 01</p><h3 id="work-title">Explore the work<span>.</span></h3></div><p>Independent ideas, digital tools and experiments — all in one place.</p></div>
+                    <div class="work-toolbar" hidden>
+                        <label class="work-search"><span>Search projects</span><input id="project-search" type="search" placeholder="Search by project or domain" autocomplete="off"></label>
+                        <fieldset class="work-filters"><legend>Browse by name</legend><button type="button" data-range="all" aria-pressed="true">All projects</button><button type="button" data-range="a-m" aria-pressed="false">A–M</button><button type="button" data-range="n-z" aria-pressed="false">N–Z</button></fieldset>
+                        <div class="work-view" role="group" aria-label="Display layout"><button type="button" data-view="grid" aria-pressed="true">Grid</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
+                    </div>
+                    <p id="project-count" class="work-count" role="status" aria-live="polite"></p>
+                    <div id="project-grid" class="work-grid"></div>
+                    <noscript>
+                        <p>Search and filters require JavaScript. Browse the project links below instead.</p>
+                        <!-- catalog-fallback:start -->
+                    <ul class="work-fallback">
+                        <li><a href="https://why.hizakilabs.com/" target="_blank" rel="noopener noreferrer">why.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://gcc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">gcc.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ccai.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ccai.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://co.hizakilabs.com/" target="_blank" rel="noopener noreferrer">co.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://cover.hizakilabs.com/" target="_blank" rel="noopener noreferrer">cover.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ec.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ec.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://reword.hizakilabs.com/" target="_blank" rel="noopener noreferrer">reword.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ea.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ea.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://fc.hizakilabs.com/" target="_blank" rel="noopener noreferrer">fc.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://if.hizakilabs.com/" target="_blank" rel="noopener noreferrer">if.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://jb.hizakilabs.com/" target="_blank" rel="noopener noreferrer">jb.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://logic.hizakilabs.com/" target="_blank" rel="noopener noreferrer">logic.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://mp.hizakilabs.com/" target="_blank" rel="noopener noreferrer">mp.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://meals.hizakilabs.com/" target="_blank" rel="noopener noreferrer">meals.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://os.hizakilabs.com/" target="_blank" rel="noopener noreferrer">os.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://pastt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">pastt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://ri.hizakilabs.com/" target="_blank" rel="noopener noreferrer">ri.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://rw.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rw.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://resumeaudit.hizakilabs.com/" target="_blank" rel="noopener noreferrer">resumeaudit.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://rgt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rgt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://rpt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">rpt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://s17s.hizakilabs.com/" target="_blank" rel="noopener noreferrer">s17s.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://sr.hizakilabs.com/" target="_blank" rel="noopener noreferrer">sr.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://te.hizakilabs.com/" target="_blank" rel="noopener noreferrer">te.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://th.hizakilabs.com/" target="_blank" rel="noopener noreferrer">th.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://tk.hizakilabs.com/" target="_blank" rel="noopener noreferrer">tk.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://wt.hizakilabs.com/" target="_blank" rel="noopener noreferrer">wt.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://xg.hizakilabs.com/" target="_blank" rel="noopener noreferrer">xg.hizakilabs.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+                    </ul>
+                    <!-- catalog-fallback:end -->
+                    </noscript>
+                </div>
+                <h3 class="work-more-title">More from the studio</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Spotify Podcast -->
                     <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center">

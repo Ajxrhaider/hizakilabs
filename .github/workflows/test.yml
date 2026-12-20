@@ -13,5 +13,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: npm run build:catalog && npm run build:css
+      - run: git diff --exit-code -- index.html styles/tailwind.css
       - run: npm test
+      - run: npm run test:browser
       - run: npm audit --omit=dev
