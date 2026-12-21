@@ -2,43 +2,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://www.hizakilabs.com/</loc>
-        <lastmod>2025-01-01</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://www.hizakilabs.com/cook/</loc>
-        <lastmod>2025-01-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.hizakilabs.com/track/</loc>
-        <lastmod>2025-01-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://www.hizakilabs.com/wait/</loc>
-        <lastmod>2025-01-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://www.hizakilabs.com/legal-notice/</loc>
-        <lastmod>2025-01-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
     </url>
     <url>
         <loc>https://www.hizakilabs.com/privacy-policy/</loc>
-        <lastmod>2025-01-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
     </url>
     <url>
         <loc>https://www.hizakilabs.com/terms-of-service/</loc>
-        <lastmod>2025-01-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
     </url>
@@ -46,4 +39,7 @@
     <url><loc>https://www.hizakilabs.com/studio/</loc></url>
     <url><loc>https://www.hizakilabs.com/capabilities/</loc></url>
     <url><loc>https://www.hizakilabs.com/all-projects/</loc></url>
+    <url><loc>https://www.hizakilabs.com/outnow/</loc></url>
+    <url><loc>https://www.hizakilabs.com/outofpucket/</loc></url>
+    <url><loc>https://www.hizakilabs.com/uv-oc/</loc></url>
 </urlset>

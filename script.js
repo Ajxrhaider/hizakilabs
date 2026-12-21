@@ -80,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Keep native required-field validation when JavaScript is unavailable.
     contactForm.noValidate = true;
     let submitting = false;
+    let editRevision = 0;
     ['input', 'textarea'].forEach(type => {
       contactForm.querySelectorAll(type).forEach(field => {
         field.addEventListener('blur', () => {
@@ -88,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         // Update a previously invalid field while editing, without showing errors prematurely.
         field.addEventListener('input', () => {
+          editRevision++;
           const errorElement = document.getElementById(`${field.id}-error`);
           if (errorElement && field.getAttribute('aria-invalid') === 'true') validateField(field, errorElement);
           formMessage.classList.add('hidden');
@@ -120,6 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const timeout = setTimeout(() => controller.abort(), 15000);
       try {
         const formData = new FormData(contactForm);
+        // Keep a snapshot: a successful response must not erase a newer draft.
+        const submittedRevision = editRevision;
+        const submittedValues = [...contactForm.querySelectorAll('input, textarea')].map(field => field.value);
         const response = await fetch(contactForm.action, {
           method: 'POST',
           body: formData,
@@ -127,13 +132,19 @@ document.addEventListener('DOMContentLoaded', () => {
           headers: { 'Accept': 'application/json' }
         });
         if (!response.ok) throw new Error('Submission failed');
-        formMessage.textContent = 'Your message was submitted. Thank you.';
+        const currentValues = [...contactForm.querySelectorAll('input, textarea')].map(field => field.value);
+        const hasNewDraft = editRevision !== submittedRevision || currentValues.some((value, index) => value !== submittedValues[index]);
+        formMessage.textContent = hasNewDraft
+          ? 'Your previous message was submitted. Your new edits have been kept; submit again to send them.'
+          : 'Your message was submitted. Thank you.';
         formMessage.classList.remove('hidden', 'text-red-600');
         formMessage.classList.add('text-green-600');
-        contactForm.reset();
-        // A successful reset must also clear accessibility state left by earlier validation.
-        contactForm.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
-        contactForm.querySelectorAll('[id$="-error"]').forEach(error => { error.textContent = ''; error.classList.add('hidden'); });
+        if (!hasNewDraft) {
+          contactForm.reset();
+          // A successful reset must also clear accessibility state left by earlier validation.
+          contactForm.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+          contactForm.querySelectorAll('[id$="-error"]').forEach(error => { error.textContent = ''; error.classList.add('hidden'); });
+        }
       } catch (error) {
         formMessage.textContent = error.name === 'AbortError'
           ? 'The request timed out. Your message may have been sent; please check before trying again.'
