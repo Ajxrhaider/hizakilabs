@@ -1,11 +1,10 @@
 /** React-rendered studio pages. Content is intentionally limited to known work and services. */
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import React, { useEffect, useState } from 'react';
 import { projects } from '../js/projects.js';
 const h = React.createElement;
 const links = [['Worlds', 'worlds.html'], ['Studio', 'studio.html'], ['Capabilities', 'capabilities.html']];
 const card = (label, title, text, href, action = 'Explore') => ({ label, title, text, href, action });
-const pages = {
+export const pages = {
   'worlds.html': {
     title: 'Worlds & work', number: '01', kicker: 'HIZAKI LABS / WORLDS',
     headline: ['Ideas become', 'experiences.'], intro: 'Games, tools and experiments. Explore the projects taking shape across Hizaki Labs.',
@@ -46,14 +45,17 @@ function Header({ current }) {
 function Footer() {
   return h('footer', {className:'site-footer'}, h('div', {className:'footer-top'}, h('div', null, h('p', {className:'eyebrow'}, 'HIZAKI LABS / BEYOND THE EXPECTED'), h('h2', null, 'Make room for', h('br'), 'the next idea.')), h('a', {className:'round-link', href:'index.html#contact', 'aria-label':'Contact Hizaki Labs'}, '↗')), h('div', {className:'footer-bottom'}, h('a', {href:'index.html'}, 'HIZAKI LABS'), h('nav', {'aria-label':'Footer navigation'}, h('a', {href:'index.html#portfolio'}, 'Portfolio'), h('a', {href:'privacy-policy.html'}, 'Privacy'), h('a', {href:'terms-of-service.html'}, 'Terms'), h('a', {href:'legal-notice.html'}, 'Legal')), h('span', null, 'TECHNOLOGY / CREATIVE / GAMES')));
 }
-function Page({ page, path }) {
+// Progressive enhancement: the server-rendered cards remain usable if scripts fail.
+export function Page({ page, path }) {
+  const [ready, setReady] = useState(false);
+  const [query, setQuery] = useState('');
+  useEffect(() => { setReady(true); }, []);
+  const visibleCards = path === 'worlds.html'
+    ? page.cards.filter(item => `${item.title} ${item.text} ${item.label}`.toLowerCase().includes(query.trim().toLowerCase()))
+    : page.cards;
   return h('html', {lang:'en'}, h('head', null, h('meta', {charSet:'utf-8'}), h('meta', {name:'viewport',content:'width=device-width, initial-scale=1'}), h('meta', {name:'description', content:page.intro}), h('meta', {name:'theme-color',content:'#10152a'}), h('title', null, `${page.title} | Hizaki Labs`), h('link', {rel:'icon',href:'images/John%20Hizaki.ico'}), h('link', {rel:'stylesheet',href:'styles/expansion.css'})), h('body', null,
     h('a', {className:'skip',href:'#content'}, 'Skip to content'), h(Header, {current:path}),
     h('main', {id:'content'}, h('section', {className:'hero'}, h('div', {className:'hero-orbit', 'aria-hidden':true}, h('span',null,'✳')), h('div', {className:'hero-content'}, h('p', {className:'eyebrow'}, page.kicker), h('h1', null, page.headline[0], h('br'), h('em',null,page.headline[1])), h('p', {className:'hero-intro'}, page.intro), h('a', {className:'pill pill-light',href:'#discover'}, 'Discover more', h('span',{'aria-hidden':true},'↓'))), h('div', {className:'hero-bottom'}, h('span',null,'INDEPENDENT IDEAS / OPEN WORLDS'), h('span',null,`${page.number} / 03`))),
-      h('section', {className:'content-section',id:'discover'}, h('div', {className:'section-heading'}, h('div',null,h('p',{className:'eyebrow'},`0${Number(page.number)} / DISCOVER`), h('h2',null,page.section, h('span',null,'.'))), h('p',null,page.sectionNote)), h('div',{className:'feature-grid'},page.cards.map((item,i) => h('article',{className:`feature-card feature-${i+1}`, key:item.title},h('div',{className:'card-top'},h('span',null,item.label),h('span',{'aria-hidden':true},`0${i+1}`)),h('div',{className:'card-mark','aria-hidden':true}, i === 0 ? '✳' : i === 1 ? '◌' : '↗'), h('div',{className:'card-body'},h('h3',null,item.title),h('p',null,item.text),h('a',{href:item.href,...(item.href.startsWith('https:')?{target:'_blank',rel:'noopener noreferrer','aria-label':`${item.action} ${item.title} (opens in a new tab)`}:{})},item.action)))))),
-      h('section',{className:'callout'},h('p',{className:'eyebrow'},'THE NEXT CHAPTER / HIZAKI LABS'),h('h2',null,page.callout),h('p',null,page.calloutText),h('a',{className:'pill',href:page.actionHref},page.action,h('span',{'aria-hidden':true},'↗')))), h(Footer)));
-}
-/** Build real HTML documents for Node, GitHub Pages and static deployments. */
-export function renderPages() {
-  return Object.fromEntries(Object.entries(pages).map(([path,page]) => [path, '<!doctype html>\n' + renderToStaticMarkup(h(Page,{page,path})) + '\n']));
+      h('section', {className:'content-section',id:'discover'}, h('div', {className:'section-heading'}, h('div',null,h('p',{className:'eyebrow'},`0${Number(page.number)} / DISCOVER`), h('h2',null,page.section, h('span',null,'.'))), h('p',null,page.sectionNote)), ready && path === 'worlds.html' && h('div', {className:'studio-search'}, h('label', {htmlFor:'studio-search-input'}, 'Search selected work'), h('div', {className:'studio-search-row'}, h('input', {id:'studio-search-input', type:'search', value:query, onChange: event => setQuery(event.target.value), placeholder:'Search by name or type'}), h('button', {type:'button', onClick: () => setQuery(''), disabled: !query}, 'Clear')), h('p', {role:'status', 'aria-live':'polite'}, `${visibleCards.length} of ${page.cards.length} selected projects shown`)), h('div',{className:'feature-grid'},visibleCards.map((item,i) => h('article',{className:`feature-card feature-${i+1}`, key:item.title},h('div',{className:'card-top'},h('span',null,item.label),h('span',{'aria-hidden':true},`0${i+1}`)),h('div',{className:'card-mark','aria-hidden':true}, i === 0 ? '✳' : i === 1 ? '◌' : '↗'), h('div',{className:'card-body'},h('h3',null,item.title),h('p',null,item.text),h('a',{href:item.href,...(item.href.startsWith('https:')?{target:'_blank',rel:'noopener noreferrer','aria-label':`${item.action} ${item.title} (opens in a new tab)`}:{})},item.action)))))),
+      h('section',{className:'callout'},h('p',{className:'eyebrow'},'THE NEXT CHAPTER / HIZAKI LABS'),h('h2',null,page.callout),h('p',null,page.calloutText),h('a',{className:'pill',href:page.actionHref},page.action,h('span',{'aria-hidden':true},'↗')))), h(Footer), h('script', {type:'module', src:'js/studio-app.js'})));
 }

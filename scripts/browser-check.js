@@ -69,6 +69,25 @@ try {
       assert.equal(await page.evaluate(() => document.activeElement.id), 'mobile-menu-button');
     }
     assert.deepEqual(errors, []);
+    // Verify React hydrates every new page and the selected-work filter changes the DOM.
+    for (const studioPage of ['worlds.html', 'studio.html', 'capabilities.html']) {
+      await page.goto(`${origin}/${studioPage}`, { waitUntil: 'load' });
+      assert.equal(await page.locator('main h1').count(), 1);
+      assert.equal(await page.locator('.feature-card').count(), 3);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${studioPage} overflows at ${viewport.width}px`);
+      if (studioPage === 'worlds.html') {
+        const search = page.locator('#studio-search-input');
+        await search.waitFor();
+        await search.fill('trauma');
+        assert.equal(await page.locator('.feature-card').count(), 1);
+        assert.match(await page.locator('[role="status"]').textContent(), /1 of 3/);
+        await search.fill('not-a-project');
+        assert.equal(await page.locator('.feature-card').count(), 0);
+        await page.getByRole('button', { name: 'Clear' }).click();
+        assert.equal(await page.locator('.feature-card').count(), 3);
+      }
+      assert.deepEqual(errors, []);
+    }
     // Check legal-page navigation and first-party module loading on every viewport.
     for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
       await page.goto(`${origin}/${legal}`, { waitUntil: 'load' });
@@ -84,6 +103,12 @@ try {
   browser = await playwright.launch({ args, executablePath: await chromium.executablePath(), headless: true });
   const offline = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   await offline.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+  for (const studioPage of ['worlds.html', 'studio.html', 'capabilities.html']) {
+    await offline.goto(`${origin}/${studioPage}`, { waitUntil: 'load' });
+    assert.equal(await offline.locator('.feature-card').count(), 3);
+    assert.equal(await offline.locator('#studio-search-input').count(), 0);
+    assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
   await offline.goto(origin, { waitUntil: 'load' });
   assert.equal(await offline.locator('#projects .work-card').count(), 6);
   assert.equal(await offline.locator('.work-fallback .work-card:visible').count(), 6);
