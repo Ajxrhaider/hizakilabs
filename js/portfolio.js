@@ -1,5 +1,5 @@
 /** Progressive enhancement for the shared portfolio/selected-work catalog. */
-import { projects, filterProjects } from './projects.js';
+import { projects, filterProjects } from './projects.js?v=catalog-2026-12';
 
 const grid = document.querySelector('#project-grid');
 const search = document.querySelector('#project-search');

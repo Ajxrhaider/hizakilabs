@@ -1,6 +1,8 @@
 /** Catalog tests cover the unified selection, original domains and supplied repositories. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { JSDOM } from 'jsdom';
 import { projects, filterProjects, repositoryNames } from '../js/projects.js';
 
 test('retains original domains and includes all real selected works exactly once', () => {
@@ -19,4 +21,13 @@ test('search and alphabetical filters combine correctly', () => {
   assert.equal(filterProjects(projects, 'resumeaudit', 'a-m').length, 0);
   assert.deepEqual(filterProjects(projects, 'brick breaker', 'a-m').map(item => item.slug), ['bb']);
   assert.equal(filterProjects(projects, 'not-a-project', 'all').length, 0);
+});
+
+// The initial document must not rely on CSS or disclosure support to limit cards.
+test('static home contains six cards and the directory retains every project', async () => {
+  const home = new JSDOM(await readFile(new URL('../index.html', import.meta.url), 'utf8')).window.document;
+  const directory = new JSDOM(await readFile(new URL('../all-projects.html', import.meta.url), 'utf8')).window.document;
+  assert.equal(home.querySelectorAll('#projects .work-card').length, 6);
+  assert.equal(home.querySelector('#project-fallback a[href="all-projects.html"]').textContent, 'View all projects');
+  assert.equal(directory.querySelectorAll('.work-card').length, projects.length);
 });
