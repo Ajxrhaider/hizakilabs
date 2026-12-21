@@ -10,3 +10,6 @@
 .hero{row-gap:clamp(2.5rem,5vw,4rem)}
 /* Decorative artwork should never intercept a click or tap. */
 .hero-orbit{pointer-events:none}
+
+/* Clear next steps when the selected-work search has no results. */
+.studio-empty{padding:1.5rem;border:1px solid #9ca3af;background:#fff;color:#10152a;line-height:1.6}.studio-empty p{margin:0 0 .75rem}.studio-empty a{color:#3730a3;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
