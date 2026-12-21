@@ -22,20 +22,22 @@ try {
     await page.locator('#project-grid .work-card').first().waitFor();
     assert.equal(await page.locator('.studio-manifesto__index a').count(), 3);
     assert.equal(await page.locator('#manifesto-title').isVisible(), true);
+    assert.equal(await page.locator('#projects .work-card:visible').count(), 6);
     assert.equal(await page.locator('#project-grid .work-card').count(), 6);
+    assert.equal(await page.locator('#project-fallback').isVisible(), false);
     assert.equal(await page.locator('#project-count').textContent(), '6 of 32 projects shown');
-    assert.equal(await page.locator('.repository-list a:visible').count(), 6);
+    assert.equal(await page.locator('.repository-list a:visible').count(), 8);
     await page.locator('.repository-directory summary').click();
     assert.equal(await page.locator('.repository-list a:visible').count(), 26);
     await page.locator('.repository-directory summary').click();
-    assert.equal(await page.locator('.repository-list a:visible').count(), 6);
+    assert.equal(await page.locator('.repository-list a:visible').count(), 8);
     await page.locator('#project-toggle').click();
     assert.equal(await page.locator('#project-grid .work-card').count(), 32);
     assert.equal(await page.locator('#project-toggle').getAttribute('aria-expanded'), 'true');
     await page.locator('#project-toggle').click();
     assert.equal(await page.locator('#project-grid .work-card').count(), 6);
     assert.equal(await page.locator('#about img').getAttribute('src'), 'images/icon.png');
-    assert.equal(await page.locator('#projects .work-card').filter({ hasText: 'Brick Breaker' }).count(), 1);
+    assert.equal(await page.locator('#project-grid .work-card').filter({ hasText: 'Brick Breaker' }).count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `horizontal overflow at ${viewport.width}px`);
     await page.locator('#project-search').fill('resumeaudit');
     assert.equal(await page.locator('#project-grid .work-card').count(), 1);
@@ -85,7 +87,7 @@ try {
   await offline.goto(origin, { waitUntil: 'load' });
   assert.equal(await offline.locator('.work-fallback .work-card').count(), 32);
   assert.equal(await offline.locator('.work-fallback .work-card:visible').count(), 6);
-  assert.equal(await offline.locator('.repository-list a:visible').count(), 6);
+  assert.equal(await offline.locator('.repository-list a:visible').count(), 8);
   await offline.locator('.catalog-disclosure--dark summary').click();
   await offline.locator('.repository-directory summary').click();
   assert.equal(await offline.locator('.work-fallback .work-card:visible').count(), 32);
@@ -98,7 +100,14 @@ try {
     assert.equal(await offline.locator('header nav a[href="index.html#portfolio"]').isVisible(), true);
     assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
-  console.log('Browser smoke passed with JavaScript disabled');
+  // A blocked module must leave the compact, functional static catalog intact.
+  const blocked = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await blocked.route('**/*', route => route.request().url().includes('/js/portfolio.js') || !route.request().url().startsWith(origin) ? route.abort() : route.continue());
+  await blocked.goto(origin, { waitUntil: 'load' });
+  assert.equal(await blocked.locator('#projects .work-card:visible').count(), 6);
+  await blocked.locator('#project-fallback summary').click();
+  assert.equal(await blocked.locator('#projects .work-card:visible').count(), 32);
+  console.log('Browser smoke passed with JavaScript disabled and module blocked');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

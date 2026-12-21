@@ -58,6 +58,11 @@ export function createApp({ store = null } = {}) {
   // Never report delivery for the old endpoint: no mail provider is configured here.
   app.post('/api/send-email', (req, res) => res.status(501).json({ success: false, message: 'Email delivery is not configured.' }));
   app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found.' }));
+  // Revalidate HTML and scripts so deployments do not retain mismatched catalog code.
+  app.use((req, res, next) => {
+    if (req.path === '/' || /\.(?:html|js|css)$/i.test(req.path)) res.set('Cache-Control', 'no-cache');
+    next();
+  });
   // Only public assets are served; repository files, credentials and archives stay private.
   app.use((req, res, next) => {
     const safe = /^\/(?:index\.html|style\.css|script\.js|main\.css|main\.js|robots\.txt|sitemap\.xml|site\.webmanifest|(?:privacy-policy|terms-of-service|legal-notice|track|wait|cook|home)\.html|(?:images|styles|js|outnow|outofpucket|uv-oc)\/[a-zA-Z0-9_./% -]+)$/i;

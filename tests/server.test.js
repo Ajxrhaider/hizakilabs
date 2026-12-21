@@ -69,3 +69,17 @@ test('static pages allow GET and HEAD but not write methods', () => withServer(n
   }
   assert.equal((await fetch(base + '/api/health')).status, 200);
 }));
+
+// Fresh HTML and catalog assets must be revalidated after deployment.
+test('HTML and frontend assets revalidate after deployments', async () => {
+  const server = createApp().listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  try {
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    for (const file of ['/', '/index.html', '/js/portfolio.js', '/styles/studio.css']) {
+      const response = await fetch(origin + file);
+      assert.equal(response.status, 200);
+      assert.match(response.headers.get('cache-control'), /no-cache/);
+    }
+  } finally { await new Promise(resolve => server.close(resolve)); }
+});
