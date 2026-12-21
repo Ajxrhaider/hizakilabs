@@ -28,6 +28,6 @@ test('static home contains six cards and the directory retains every project', a
   const home = new JSDOM(await readFile(new URL('../index.html', import.meta.url), 'utf8')).window.document;
   const directory = new JSDOM(await readFile(new URL('../all-projects.html', import.meta.url), 'utf8')).window.document;
   assert.equal(home.querySelectorAll('#projects .work-card').length, 6);
-  assert.equal(home.querySelector('#project-fallback a[href="all-projects.html"]').textContent, 'View all projects');
+  assert.equal(home.querySelector('#project-fallback a[href="/all-projects/"]').textContent, 'View all projects');
   assert.equal(directory.querySelectorAll('.work-card').length, projects.length);
 });

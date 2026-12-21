@@ -4,3 +4,5 @@
 .studio-search{max-width:38rem;margin:0 0 2rem}.studio-search label{display:block;font-weight:800;margin-bottom:.6rem}.studio-search-row{display:flex;gap:.6rem}.studio-search input{min-width:0;flex:1;border:1px solid #4b5563;border-radius:.3rem;background:#fff;color:#10152a;padding:.9rem;font:inherit}.studio-search button{border:1px solid #10152a;background:#10152a;color:#fff;padding:.8rem 1.2rem;border-radius:.3rem;font:inherit;font-weight:700;cursor:pointer}.studio-search button:disabled{opacity:.5;cursor:default}.studio-search :is(input,button):focus-visible{outline:3px solid #4f46e5;outline-offset:3px}.studio-search p{font-size:.85rem;color:#374151}
 /* Keep long editorial headings and project names inside narrow viewports. */
 .hero h1,.section-heading h2,.card-body h3,.callout h2,.footer-top h2{overflow-wrap:anywhere}
+/* Original repository artwork, overlaid to preserve contrast in the studio hero. */
+.hero--studio{background-image:linear-gradient(90deg,rgba(16,21,42,.98) 12%,rgba(16,21,42,.82) 52%,rgba(16,21,42,.5)),url('/images/bg.png');background-size:cover;background-position:center}

@@ -21,3 +21,10 @@ test('React pages are reproducible, navigable and retain static content', async 
     }
   }
 });
+
+// Static hosts serve the same fallback documents at the clean directory URLs.
+test('clean directory indexes match the React documents', async () => {
+  for (const name of ['home','all-projects','privacy-policy','terms-of-service','legal-notice','cook','track','wait','worlds','studio','capabilities']) {
+    assert.equal(await readFile(`${name}/index.html`, 'utf8'), await readFile(`${name}.html`, 'utf8'), name);
+  }
+});

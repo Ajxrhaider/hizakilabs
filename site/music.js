@@ -1,7 +1,7 @@
 /** Album landing pages share original artwork and platform URLs across routes. */
 import React from 'react';
 import albums from './music-content.json' with {type:'json'};
-const h=React.createElement;
+import { element as h } from './links.js';
 export const musicPaths=Object.keys(albums);
 export function Music({path}) {
   const album=albums[path];

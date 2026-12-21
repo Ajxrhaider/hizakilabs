@@ -85,3 +85,18 @@ test('HTML and frontend assets revalidate after deployments', async () => {
     }
   } finally { await new Promise(resolve => server.close(resolve)); }
 });
+
+// Clean URLs are explicit, read-only routes; legacy HTML remains available.
+test('serves clean URLs and preserves HTML aliases', () => withServer(null, async base => {
+  for (const name of ['home','all-projects','privacy-policy','terms-of-service','legal-notice','cook','track','wait','worlds','studio','capabilities']) {
+    const result = await fetch(`${base}/${name}/`);
+    assert.equal(result.status, 200, name);
+    assert.equal(result.headers.get('cache-control'), 'no-cache');
+    assert.equal(await result.text(), await (await fetch(`${base}/${name}.html`)).text());
+    const redirect = await fetch(`${base}/${name}?x=1`, {redirect:'manual'});
+    assert.equal(redirect.status, 308);
+    assert.equal(redirect.headers.get('location'), `/${name}/?x=1`);
+    assert.equal((await fetch(`${base}/${name}/`, {method:'POST'})).status, 405);
+  }
+  assert.equal((await fetch(`${base}/studio/pages.js`)).status, 404);
+}));

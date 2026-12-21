@@ -13,7 +13,8 @@
     "test:browser": "node scripts/browser-check.js",
     "build:catalog": "node scripts/build-catalog-fallback.js",
     "build:studio": "node scripts/build-studio.js",
-    "build:site": "node scripts/build-site.js"
+    "build:site": "node scripts/build-site.js",
+    "build:urls": "node scripts/build-clean-urls.js"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

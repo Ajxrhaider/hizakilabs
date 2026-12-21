@@ -58,6 +58,16 @@ export function createApp({ store = null } = {}) {
   // Never report delivery for the old endpoint: no mail provider is configured here.
   app.post('/api/send-email', (req, res) => res.status(501).json({ success: false, message: 'Email delivery is not configured.' }));
   app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found.' }));
+  // Explicit routes avoid exposing source files in similarly named directories.
+  const cleanPages = new Set(['home','all-projects','privacy-policy','terms-of-service','legal-notice','cook','track','wait','worlds','studio','capabilities']);
+  app.use((req, res, next) => {
+    const match = req.path.match(/^\/([a-z-]+)(\/)?$/);
+    if (!match || !cleanPages.has(match[1])) return next();
+    if (!['GET', 'HEAD'].includes(req.method)) return res.set('Allow', 'GET, HEAD').sendStatus(405);
+    if (!match[2]) return res.redirect(308, `${req.path}/${new URL(req.originalUrl, 'http://localhost').search}`);
+    res.set('Cache-Control', 'no-cache');
+    return res.sendFile(path.join(root, `${match[1]}.html`));
+  });
   // Revalidate HTML and scripts so deployments do not retain mismatched catalog code.
   app.use((req, res, next) => {
     if (req.path === '/' || /\.(?:html|js|css)$/i.test(req.path)) res.set('Cache-Control', 'no-cache');
