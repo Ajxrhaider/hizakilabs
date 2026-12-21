@@ -14,7 +14,7 @@ const post = (base, body, endpoint = '/api/submit-form') => fetch(base + endpoin
 
 test('serves website but not repository and private files', () => withServer(null, async base => {
   assert.equal((await fetch(base + '/')).status, 200);
-  for (const file of ['/worlds.html', '/studio.html', '/capabilities.html', '/js/studio-app.js']) assert.equal((await fetch(base + file)).status, 200);
+  for (const file of ['/worlds.html', '/studio.html', '/capabilities.html', '/js/studio-app.js', '/js/site-app.js', '/outnow/index.html', '/outofpucket/index.html', '/uv-oc/index.html', '/outnow/', '/outofpucket/', '/uv-oc/']) assert.equal((await fetch(base + file)).status, 200);
   assert.equal((await fetch(base + '/studio/pages.js')).status, 404);
   for (const file of ['/server.js', '/serviceAccountKey.json', '/.env', '/memory-live/2026-12-18-hizakilabs-memory.md', '/package.json']) assert.equal((await fetch(base + file)).status, 404);
 }));

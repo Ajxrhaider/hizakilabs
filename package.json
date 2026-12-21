@@ -12,7 +12,8 @@
     "build:css": "tailwindcss -c tailwind.config.js -i scripts/tailwind.css -o styles/tailwind.css --minify",
     "test:browser": "node scripts/browser-check.js",
     "build:catalog": "node scripts/build-catalog-fallback.js",
-    "build:studio": "node scripts/build-studio.js"
+    "build:studio": "node scripts/build-studio.js",
+    "build:site": "node scripts/build-site.js"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
