@@ -1,4 +1,5 @@
 /** Shared React components for the full project directory and legal documents. */
+import { FaviconLinks } from './favicon.js';
 import React, { useEffect, useState } from 'react';
 import { projects, filterProjects } from '../js/projects.js';
 import legalContent from './legal-content.json' with { type: 'json' };
@@ -9,7 +10,7 @@ export const paths = ['home.html', 'all-projects.html', ...Object.keys(legalCont
 
 function Head({ title, description, styles }) {
   return h('head', null,
-    h('meta', {charSet:'utf-8'}), h('meta', {name:'viewport', content:'width=device-width, initial-scale=1'}),
+    h(FaviconLinks), h('meta', {charSet:'utf-8'}), h('meta', {name:'viewport', content:'width=device-width, initial-scale=1'}),
     h('title', null, `${title} | Hizaki Labs`), h('meta', {name:'description', content:description}),
     styles.map(href => h('link', {key:href, rel:'stylesheet', href:`/${href}`})));
 }
