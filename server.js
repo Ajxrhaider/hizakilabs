@@ -27,7 +27,8 @@ export function createApp({ store = null } = {}) {
     legacyHeaders: false,
     message: { success: false, message: 'Too many requests. Please try again later.' }
   });
-  app.use('/api/submit-form', contactLimiter);
+  // Only submissions consume the contact quota; probes and unsupported methods do not.
+  app.post('/api/submit-form', contactLimiter);
   // Avoid decompressing compressed request bodies on this small JSON-only API.
   app.use('/api', express.json({ limit: '16kb', strict: true, inflate: false }));
   app.get('/api/health', (req, res) => res.json({ status: 'ok', contactStorage: store ? 'configured' : 'unavailable' }));
