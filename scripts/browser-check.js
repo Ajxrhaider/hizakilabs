@@ -85,15 +85,16 @@ try {
   const offline = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   await offline.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
   await offline.goto(origin, { waitUntil: 'load' });
-  assert.equal(await offline.locator('.work-fallback .work-card').count(), 32);
+  assert.equal(await offline.locator('#projects .work-card').count(), 6);
   assert.equal(await offline.locator('.work-fallback .work-card:visible').count(), 6);
   assert.equal(await offline.locator('.repository-list a:visible').count(), 8);
-  await offline.locator('.catalog-disclosure--dark summary').click();
   await offline.locator('.repository-directory summary').click();
-  assert.equal(await offline.locator('.work-fallback .work-card:visible').count(), 32);
   assert.equal(await offline.locator('.repository-list a:visible').count(), 26);
   assert.equal(await offline.locator('.work-fallback .work-card a').first().isVisible(), true);
   assert.equal(await offline.locator('.work-toolbar').isVisible(), false);
+  assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await offline.locator('#project-fallback a[href="all-projects.html"]').click();
+  assert.equal(await offline.locator('.work-card:visible').count(), 32);
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
     await offline.goto(`${origin}/${legal}`, { waitUntil: 'load' });
@@ -105,9 +106,16 @@ try {
   await blocked.route('**/*', route => route.request().url().includes('/js/portfolio.js') || !route.request().url().startsWith(origin) ? route.abort() : route.continue());
   await blocked.goto(origin, { waitUntil: 'load' });
   assert.equal(await blocked.locator('#projects .work-card:visible').count(), 6);
-  await blocked.locator('#project-fallback summary').click();
-  assert.equal(await blocked.locator('#projects .work-card:visible').count(), 32);
-  console.log('Browser smoke passed with JavaScript disabled and module blocked');
+  await blocked.locator('#project-fallback a[href="all-projects.html"]').click();
+  assert.equal(await blocked.locator('.work-card:visible').count(), 32);
+  // Even with stylesheets and JavaScript unavailable, the homepage contains six cards.
+  const unstyled = await browser.newPage({ viewport: { width: 320, height: 800 }, javaScriptEnabled: false });
+  await unstyled.route('**/*', route => route.request().resourceType() === 'stylesheet' || !route.request().url().startsWith(origin) ? route.abort() : route.continue());
+  await unstyled.goto(origin, { waitUntil: 'load' });
+  assert.equal(await unstyled.locator('#projects .work-card:visible').count(), 6);
+  await unstyled.locator('#project-fallback a[href="all-projects.html"]').click();
+  assert.equal(await unstyled.locator('.work-card:visible').count(), 32);
+  console.log('Browser smoke passed with JavaScript disabled, module blocked, and stylesheets blocked');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

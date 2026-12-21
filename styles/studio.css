@@ -1,6 +1,6 @@
 /* Studio surfaces and typography extend, rather than replace, the existing palette. */
 .studio-hero {position:relative;isolation:isolate;min-height:clamp(40rem,82vh,60rem);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--brand-background);color:var(--brand-surface)}
-.studio-hero__image {position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(15,23,42,.96) 0%,rgba(15,23,42,.78) 38%,rgba(15,23,42,.18) 100%),url('../images/studio-hero.webp') center/cover no-repeat}
+.studio-hero__image {position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 85% 30%, #3730a3 0%, transparent 42%), linear-gradient(120deg, #0f172a 30%, #173a3d 100%)}
 .studio-hero__image::after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,23,42,.78),transparent 32%)}
 .studio-hero__content {width:100%;padding-top:6rem;padding-bottom:8rem}
 .studio-eyebrow,.work-kicker {font-size:.7rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
@@ -45,8 +45,8 @@
 
 .work-fallback {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;margin-top:1.5rem}.work-fallback a {display:block;overflow-wrap:anywhere;padding:1rem;border:1px solid #64748b;text-decoration:underline;text-underline-offset:.2em}
 
-/* Editorial feature: imagery is decorative, with the copy retained as HTML. */
-.studio-manifesto {color:#fff;background:linear-gradient(90deg,rgba(15,23,42,.98),rgba(15,23,42,.8) 52%,rgba(15,23,42,.62)),url('../images/studio-worlds.webp') center/cover no-repeat}
+/* Editorial feature uses the existing brand palette without generated imagery. */
+.studio-manifesto {color:#fff;background:linear-gradient(115deg, #0f172a 20%, #23365f 72%, #164e4a)}
 .studio-manifesto__inner {min-height:36rem;display:grid;grid-template-columns:1fr minmax(17rem, .7fr);gap:4rem;align-items:end;padding-top:7rem;padding-bottom:7rem}
 .studio-manifesto__eyebrow {color:#a5b4fc;font-size:.7rem;font-weight:800;letter-spacing:.18em}
 .studio-manifesto h2 {font:700 clamp(3.2rem,7vw,6rem)/.98 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:1.7rem 0;max-width:9ch}
@@ -137,3 +137,10 @@ section[id], #work-index {scroll-margin-top: 6rem}
 /* Do not rely solely on browser-specific closed-details rendering. */
 .catalog-disclosure:not([open]) > :not(summary) {display:none}
 #project-fallback[hidden] {display:none}
+
+/* The full static directory remains readable without the main page scripts. */
+.directory-header {padding:1.5rem clamp(1rem,5vw,4rem);font-weight:700}
+.directory-header a {color:#312e81;text-decoration:underline}
+.directory-main {margin:0 clamp(1rem,5vw,4rem) 4rem}
+.directory-main h1 {font:700 clamp(2.5rem,6vw,5rem)/1.1 'Space Grotesk',sans-serif;margin:1rem 0}
+.directory-main > p:not(.work-kicker) {color:#cbd5e1}
