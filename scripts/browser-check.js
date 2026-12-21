@@ -97,11 +97,18 @@ try {
         await search.waitFor();
         await search.fill('trauma');
         assert.equal(await page.locator('.feature-card').count(), 1);
+        assert.equal(await page.locator('.feature-card').getAttribute('class'), 'feature-card feature-2');
+        assert.equal(await page.locator('.feature-card .card-top span').last().textContent(), '02');
         assert.match(await page.locator('[role="status"]').textContent(), /1 of 3/);
         await search.fill('not-a-project');
         assert.equal(await page.locator('.feature-card').count(), 0);
+        assert.match(await page.locator('.studio-empty').textContent(), /no selected projects/i);
+        assert.equal(await page.locator('.studio-empty a').getAttribute('href'), '/all-projects/');
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
         await page.getByRole('button', { name: 'Clear' }).click();
         assert.equal(await page.locator('.feature-card').count(), 3);
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'studio-search-input');
+        assert.equal(await page.locator('.studio-empty').count(), 0);
       }
       assert.deepEqual(errors, []);
     }

@@ -11,7 +11,7 @@ test('React studio pages are reproducible and connect to the existing site', asy
     assert.equal(await readFile(path, 'utf8'), html);
     const doc = new JSDOM(html).window.document;
     assert.ok(doc.querySelector('main h1'));
-    assert.equal(doc.querySelector('script[type=module]').getAttribute('src'), '/js/studio-app.js');
+    assert.equal(doc.querySelector('script[type=module]').getAttribute('src'), '/js/studio-app.js?v=worlds-search-1');
     assert.equal(doc.querySelector('#studio-search-input'), null, 'search is only shown once React is ready');
     assert.equal(doc.querySelectorAll('.feature-card').length, 3);
     assert.ok(doc.querySelector('a[href="/#contact"]'));
