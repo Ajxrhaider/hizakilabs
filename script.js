@@ -86,6 +86,12 @@ document.addEventListener('DOMContentLoaded', () => {
           const errorElement = document.getElementById(`${field.id}-error`);
           if (errorElement) validateField(field, errorElement);
         });
+        // Update a previously invalid field while editing, without showing errors prematurely.
+        field.addEventListener('input', () => {
+          const errorElement = document.getElementById(`${field.id}-error`);
+          if (errorElement && field.getAttribute('aria-invalid') === 'true') validateField(field, errorElement);
+          formMessage.classList.add('hidden');
+        });
       });
     });
 
@@ -125,6 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
         formMessage.classList.remove('hidden', 'text-red-600');
         formMessage.classList.add('text-green-600');
         contactForm.reset();
+        // A successful reset must also clear accessibility state left by earlier validation.
+        contactForm.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+        contactForm.querySelectorAll('[id$="-error"]').forEach(error => { error.textContent = ''; error.classList.add('hidden'); });
       } catch (error) {
         formMessage.textContent = error.name === 'AbortError'
           ? 'The request timed out. Your message may have been sent; please check before trying again.'

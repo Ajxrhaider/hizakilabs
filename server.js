@@ -88,7 +88,7 @@ export function createApp({ store = null } = {}) {
   }, express.static(root, { dotfiles: 'deny', index: 'index.html', fallthrough: false }));
   app.use((err, req, res, next) => {
     if (err.status && err.status < 500) return res.status(err.status).json({ success: false, message: 'Invalid request.' });
-    console.error('Server error:', err.message);
+    console.error('Server error');
     return res.status(500).json({ success: false, message: 'Internal server error.' });
   });
   return app;
@@ -102,7 +102,7 @@ function firebaseStore() {
     const db = firebase.firestore();
     return input => db.collection('form_submissions').add({ ...input, timestamp: admin.firestore.FieldValue.serverTimestamp() });
   } catch (error) {
-    console.error('Firebase initialization failed:', error.message);
+    console.error('Firebase initialization failed; verify the server configuration.');
     return null;
   }
 }

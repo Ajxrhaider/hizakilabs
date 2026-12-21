@@ -138,3 +138,29 @@ test('homepage fragment links point to existing targets', () => {
     assert.ok(id && doc.getElementById(id), `Missing target for #${id}`);
   }
 });
+
+// Errors must follow edits and not persist as stale ARIA state after a successful reset.
+test('contact updates validation while editing and clears stale feedback after success', async () => {
+  const dom = page(), doc = dom.window.document;
+  dom.window.fetch = async () => ({ ok: true });
+  const form = doc.querySelector('#contact-form');
+  const submit = () => form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  submit();
+  const name = doc.querySelector('#name');
+  assert.equal(name.getAttribute('aria-invalid'), 'true');
+  name.value = 'Test User';
+  name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(name.getAttribute('aria-invalid'), 'false');
+  assert.equal(doc.querySelector('#name-error').classList.contains('hidden'), true);
+  doc.querySelector('#email').value = 'user@example.com';
+  doc.querySelector('#subject').value = 'Hello';
+  doc.querySelector('#message').value = 'A longer valid message';
+  submit();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(form.querySelectorAll('[aria-invalid]').length, 0);
+  assert.match(doc.querySelector('#form-message').textContent, /submitted/i);
+  name.value = 'Another User';
+  name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(doc.querySelector('#form-message').classList.contains('hidden'), true);
+  dom.window.close();
+});
