@@ -141,6 +141,10 @@ try {
   await unstyled.locator('#project-fallback a[href="all-projects.html"]').click();
   assert.equal(await unstyled.locator('.work-card:visible').count(), 32);
   console.log('Browser smoke passed with JavaScript disabled, module blocked, and stylesheets blocked');
+} catch (error) {
+  // Surface browser failures in CI annotations as well as normal logs.
+  if (process.env.GITHUB_ACTIONS) console.error(`::error::${String(error.stack || error).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
+  throw error;
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
