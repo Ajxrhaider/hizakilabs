@@ -187,3 +187,22 @@ test('contact retains edits made during a successful submission', async () => {
   assert.equal(form.querySelector('button[type="submit"]').disabled, false);
   dom.window.close();
 });
+
+// Modal navigation must isolate the background and restore pre-existing inert state.
+test('mobile menu isolates background and preserves existing inert state', () => {
+  const dom = page(), doc = dom.window.document;
+  const menu = doc.querySelector('#mobile-menu');
+  const main = doc.querySelector('main'), footer = doc.querySelector('footer');
+  footer.setAttribute('inert', '');
+  doc.querySelector('#mobile-menu-button').click();
+  assert.equal(menu.getAttribute('role'), 'dialog');
+  assert.equal(menu.getAttribute('aria-modal'), 'true');
+  assert.equal(main.hasAttribute('inert'), true);
+  assert.equal(doc.querySelector('header').hasAttribute('inert'), true);
+  doc.querySelector('#close-mobile-menu-button').click();
+  assert.equal(main.hasAttribute('inert'), false);
+  assert.equal(doc.querySelector('header').hasAttribute('inert'), false);
+  assert.equal(footer.hasAttribute('inert'), true);
+  assert.equal(doc.activeElement.id, 'mobile-menu-button');
+  dom.window.close();
+});

@@ -11,16 +11,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeMobileMenuButton = document.getElementById('close-mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  // Remember existing inert states so closing the menu never enables unrelated UI.
+  let backgroundStates = null;
   // Explicit open/close avoids reopening when a menu link bubbles after smooth scrolling.
   const setMobileMenu = (open, restoreFocus = false) => {
     if (!mobileMenu || !mobileMenuButton) return;
+    if (open && !backgroundStates) {
+      backgroundStates = [...document.body.children]
+        .filter(element => element !== mobileMenu && element.tagName !== 'SCRIPT')
+        .map(element => [element, element.hasAttribute('inert')]);
+    }
     mobileMenu.classList.toggle('hidden', !open);
     mobileMenu.classList.toggle('-translate-y-full', !open);
     document.body.classList.toggle('overflow-hidden', open);
     mobileMenuButton.setAttribute('aria-expanded', String(open));
     mobileMenu.setAttribute('aria-hidden', String(!open));
-    if (open) closeMobileMenuButton?.focus();
-    else if (restoreFocus) mobileMenuButton.focus();
+    if (open) {
+      closeMobileMenuButton?.focus();
+      backgroundStates.forEach(([element]) => element.setAttribute('inert', ''));
+    } else {
+      backgroundStates?.forEach(([element, wasInert]) => { if (!wasInert) element.removeAttribute('inert'); });
+      backgroundStates = null;
+      if (restoreFocus) mobileMenuButton.focus();
+    }
   };
 
   if (mobileMenuButton && closeMobileMenuButton && mobileMenu) {
@@ -34,7 +47,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (event.target.closest('a') || event.target === mobileMenu) setMobileMenu(false);
     });
     const desktop = window.matchMedia('(min-width: 1200px)');
-    desktop.addEventListener?.('change', event => { if (event.matches) setMobileMenu(false); });
+    desktop.addEventListener?.('change', event => {
+      if (event.matches && !mobileMenu.classList.contains('hidden')) {
+        setMobileMenu(false);
+        // The mobile trigger disappears at this breakpoint; focus visible navigation.
+        document.querySelector('.site-header-nav a')?.focus();
+      }
+    });
     document.addEventListener('keydown', (e) => {
       if (mobileMenu.classList.contains('hidden')) return;
       if (e.key === 'Escape') setMobileMenu(false, true);

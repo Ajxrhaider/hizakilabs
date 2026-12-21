@@ -66,8 +66,12 @@ try {
       const open = page.locator('#mobile-menu-button');
       await open.click();
       assert.equal(await open.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.locator('main').getAttribute('inert'), '');
+      assert.equal(await page.locator('#mobile-menu').getAttribute('role'), 'dialog');
+      assert.equal(await page.evaluate(() => document.elementFromPoint(innerWidth - 35, 35)?.closest('#mobile-menu')?.id), 'mobile-menu');
       await page.locator('#mobile-menu a[href="#services"]').click();
       assert.equal(await open.getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.locator('main').getAttribute('inert'), null);
       assert.equal(new URL(page.url()).hash, '#services');
       assert.equal(await page.locator('body').evaluate(el => el.classList.contains('overflow-hidden')), false);
       await open.click();
