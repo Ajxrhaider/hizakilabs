@@ -56,7 +56,7 @@ try {
     assert.equal(await page.locator('#project-grid').evaluate(el => el.classList.contains('work-grid--list')), true);
     await page.locator('.work-card details summary').first().click();
     assert.equal(await page.locator('.work-card details').first().getAttribute('open'), '');
-    if (viewport.width >= 768) assert.equal(await page.locator('header nav').isVisible(), true);
+    if (viewport.width >= 768) assert.equal(await page.locator('header > div > nav').isVisible(), true);
     if (viewport.width < 768) {
       assert.equal(await page.locator('#mobile-menu-button').isVisible(), true);
       const open = page.locator('#mobile-menu-button');
