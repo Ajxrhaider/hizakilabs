@@ -98,12 +98,19 @@ try {
     await page.goto(`${origin}/all-projects/`, { waitUntil: 'load' });
     await page.locator('#directory-search').waitFor();
     assert.equal(await page.locator('.work-card').count(), 32);
+    await page.locator('#directory-sort').selectOption('az');
+    const sorted = await page.locator('.work-card h4').allTextContents();
+    assert.deepEqual(sorted, [...sorted].sort((a,b) => a.localeCompare(b, 'en', {numeric:true, sensitivity:'base'})));
+    await page.locator('#directory-sort').selectOption('za');
+    assert.deepEqual(await page.locator('.work-card h4').allTextContents(), [...sorted].reverse());
     await page.locator('#directory-search').fill('resumeaudit');
     assert.equal(await page.locator('.work-card').count(), 1);
     await page.getByRole('button', { name: 'A–M' }).click();
     assert.equal(await page.locator('.work-card').count(), 0);
     await page.getByRole('button', { name: 'Reset' }).click();
     assert.equal(await page.locator('.work-card').count(), 32);
+    assert.equal(await page.locator('#directory-sort').inputValue(), 'featured');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'directory-search');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     for (const path of ['cook/', 'track/', 'wait/', 'home/', 'outnow/', 'outofpucket/', 'uv-oc/']) {
       await page.goto(`${origin}/${path}`, {waitUntil:'load'});

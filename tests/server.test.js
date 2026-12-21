@@ -108,3 +108,10 @@ test('rejects compressed API request bodies', () => withServer(null, async base 
   assert.equal(response.status, 415);
   assert.equal(response.headers.get('cache-control'), 'no-store');
 }));
+
+// Non-submission methods must not exhaust the per-client submission quota.
+test('contact rate limit only counts POST submissions', () => withServer(null, async base => {
+  for (let i = 0; i < 25; i++) assert.equal((await fetch(base + '/api/submit-form')).status, 404);
+  for (let i = 0; i < 20; i++) assert.equal((await post(base, valid)).status, 503);
+  assert.equal((await post(base, valid)).status, 429);
+}));

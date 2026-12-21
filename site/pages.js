@@ -1,7 +1,8 @@
 /** Shared React components for the full project directory and legal documents. */
 import { FaviconLinks } from './favicon.js';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { projects, filterProjects } from '../js/projects.js';
+import { sortProjects } from './catalog.js';
 import legalContent from './legal-content.json' with { type: 'json' };
 import { Editorial, editorialPaths } from './editorial.js';
 import { Music, musicPaths } from './music.js';
@@ -25,19 +26,23 @@ function Directory() {
   const [ready, setReady] = useState(false);
   const [query, setQuery] = useState('');
   const [range, setRange] = useState('all');
+  const [order, setOrder] = useState('featured');
+  const searchRef = useRef(null);
   useEffect(() => setReady(true), []);
-  const results = filterProjects(projects, query, range);
-  return h('html', {lang:'en'}, h(Head, {title:'All projects', description:'Browse all Hizaki Labs projects.', styles:['style.css','styles/studio.css?v=catalog-2026-12','styles/site-react.css']}),
+  const results = sortProjects(filterProjects(projects, query, range), order);
+  function reset() { setQuery(''); setRange('all'); setOrder('featured'); searchRef.current?.focus(); }
+  return h('html', {lang:'en'}, h(Head, {title:'All projects', description:'Browse all Hizaki Labs projects.', styles:['style.css','styles/studio.css?v=catalog-2026-12','styles/site-react.css?v=directory-sort-1']}),
     h('body', null, h('a', {className:'directory-skip', href:'#main'}, 'Skip to content'),
       h('header', {className:'directory-header'}, h('a', {href:'index.html#portfolio'}, '← Back to Hizaki Labs')),
       h('main', {id:'main', className:'directory-main work-index'}, h('p', {className:'work-kicker'}, 'HIZAKI LABS / SELECTED WORK'), h('h1', null, 'All projects'), h('p', null, 'Browse the complete project directory.'),
         ready && h('div', {className:'directory-tools'}, h('label', {htmlFor:'directory-search'}, 'Search projects'),
-          h('div', {className:'directory-tools__row'}, h('input', {id:'directory-search', type:'search', value:query, placeholder:'Search names, descriptions or addresses', onChange:e => setQuery(e.target.value)}),
-            h('button', {type:'button', onClick:() => {setQuery(''); setRange('all');}, disabled:!query && range === 'all'}, 'Reset')),
+          h('div', {className:'directory-tools__row'}, h('input', {id:'directory-search', ref:searchRef, type:'search', value:query, placeholder:'Search names, descriptions or addresses', onChange:e => setQuery(e.target.value)}),
+            h('button', {type:'button', onClick:reset, disabled:!query && range === 'all' && order === 'featured'}, 'Reset')),
           h('div', {className:'directory-tools__filters', role:'group', 'aria-label':'Filter by project name'}, [['all','All'],['a-m','A–M'],['n-z','N–Z']].map(([value,label]) => h('button', {key:value,type:'button','aria-pressed':range === value,onClick:() => setRange(value)}, label))),
+          h('div', {className:'directory-tools__sort'}, h('label', {htmlFor:'directory-sort'}, 'Sort projects'), h('select', {id:'directory-sort',value:order,onChange:e => setOrder(e.target.value)}, h('option',{value:'featured'},'Original order'), h('option',{value:'az'},'Name: A to Z'), h('option',{value:'za'},'Name: Z to A'))),
           h('p', {role:'status','aria-live':'polite'}, `${results.length} ${results.length === 1 ? 'project' : 'projects'} shown`)),
         results.length ? h('div', {className:'work-grid work-fallback'}, results.map(project => h(ProjectCard, {key:project.slug, project}))) : h('p', {className:'directory-empty'}, 'No projects found. Try another search or reset the filters.')),
-      h('script', {type:'module',src:'/js/site-app.js'})));
+      h('script', {type:'module',src:'/js/site-app.js?v=directory-sort-1'})));
 }
 // Legal text remains editable content, not a substitute for jurisdiction-specific review.
 function Legal({ path }) {

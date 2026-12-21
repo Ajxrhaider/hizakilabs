@@ -11,7 +11,7 @@ test('React pages are reproducible, navigable and retain static content', async 
     assert.equal(await readFile(path, 'utf8'), html, path);
     const doc = new JSDOM(html).window.document;
     assert.equal(doc.querySelectorAll('main h1').length, 1, path);
-    assert.ok(doc.querySelector('script[type=module][src$="js/site-app.js"]'), path);
+    assert.ok(doc.querySelector('script[type=module][src*="js/site-app.js"]'), path);
     assert.ok(doc.querySelector('main a, header a'), path);
     if (path === 'all-projects.html') assert.equal(doc.querySelectorAll('.work-card').length, projects.length);
     if (path.includes('/')) {
