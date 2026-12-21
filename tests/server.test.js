@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
+import http from 'node:http';
 import { createApp } from '../server.js';
 
 async function withServer(store, run) {
@@ -127,4 +128,22 @@ test('sitemap lists unique, reachable public pages including music releases', ()
     assert.equal(url.origin, 'https://www.hizakilabs.com');
     assert.equal((await fetch(base + url.pathname)).status, 200, url.pathname);
   }
+}));
+
+// Native fetch normalizes dot segments, so use raw HTTP paths to test the boundary.
+test('encoded traversal cannot escape the public asset allowlist', () => withServer(null, async base => {
+  const rawRequest = path => new Promise((resolve, reject) => {
+    const url = new URL(base);
+    const request = http.get({ hostname: url.hostname, port: url.port, path }, response => {
+      response.resume();
+      response.on('end', () => resolve(response.statusCode));
+    });
+    request.on('error', reject);
+  });
+  for (const path of ['/images/%2e%2e/server.js', '/styles/%2e%2e/package.json',
+    '/js/%2e%2e/serviceAccountKey.json', '/images/%2e%2e%2fserver.js',
+    '/images/%2E%2E%2f.env', '/images/%5c..%5cserver.js', '/images/%zz']) {
+    assert.equal(await rawRequest(path), 404, path);
+  }
+  assert.equal(await rawRequest('/images/icon%2Epng'), 200);
 }));

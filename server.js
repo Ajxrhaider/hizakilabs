@@ -83,7 +83,12 @@ export function createApp({ store = null } = {}) {
     // Static documents are read-only: never serve HTML for an accidental POST.
     if (!['GET', 'HEAD'].includes(req.method)) return res.set('Allow', 'GET, HEAD').sendStatus(405);
     if (req.path === '/') return res.sendFile(path.join(root, 'index.html'));
-    if (!safe.test(req.path) || req.path.split('/').some(part => part.startsWith('.'))) return res.sendStatus(404);
+    // express.static decodes the URL before resolving it. Validate the same
+    // decoded path so encoded separators or dot segments cannot escape an
+    // allowed asset directory and expose private files elsewhere in the repo.
+    let decodedPath;
+    try { decodedPath = decodeURIComponent(req.path); } catch { return res.sendStatus(404); }
+    if (decodedPath.includes('\\') || !safe.test(decodedPath) || decodedPath.split('/').some(part => part.startsWith('.'))) return res.sendStatus(404);
     return next();
   }, express.static(root, { dotfiles: 'deny', index: 'index.html', fallthrough: false }));
   app.use((err, req, res, next) => {
