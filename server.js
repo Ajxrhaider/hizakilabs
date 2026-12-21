@@ -46,7 +46,9 @@ export function createApp({ store = null } = {}) {
       if (input[key].length < min || input[key].length > max) return res.status(400).json({ success: false, message: `Invalid ${key} length.` });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return res.status(400).json({ success: false, message: 'Invalid email format.' });
-    input.email = input.email.toLowerCase();
+    // Email domains are case-insensitive; preserve the potentially case-sensitive local part.
+    const at = input.email.lastIndexOf('@');
+    input.email = `${input.email.slice(0, at)}@${input.email.slice(at + 1).toLowerCase()}`;
     if (!store) return res.status(503).json({ success: false, message: 'Contact storage is unavailable. Please use another contact method.' });
     try {
       await store(input);

@@ -67,6 +67,9 @@ try {
       assert.equal(new URL(page.url()).hash, '#services');
       assert.equal(await page.locator('body').evaluate(el => el.classList.contains('overflow-hidden')), false);
       await open.click();
+      await page.locator('#mobile-menu a[href="#socials"]').click();
+      assert.equal(new URL(page.url()).hash, '#socials');
+      await open.click();
       await page.keyboard.press('Escape');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'mobile-menu-button');
     }
@@ -160,6 +163,10 @@ try {
     assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
   await offline.goto(origin, { waitUntil: 'load' });
+  assert.equal(await offline.locator('#mobile-menu-button').isVisible(), false);
+  await offline.locator('#mobile-nav-fallback summary').click();
+  await offline.locator('#mobile-nav-fallback a[href="#portfolio"]').click();
+  assert.equal(new URL(offline.url()).hash, '#portfolio');
   assert.equal(await offline.locator('#projects .work-card').count(), 6);
   assert.equal(await offline.locator('.work-fallback .work-card:visible').count(), 6);
   assert.equal(await offline.locator('.repository-list a:visible').count(), 8);

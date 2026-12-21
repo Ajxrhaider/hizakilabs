@@ -32,7 +32,7 @@ test('stores normalized submissions and handles storage failures', async () => {
   let saved;
   await withServer(async value => { saved = value; }, async base => {
     assert.equal((await post(base, valid)).status, 201);
-    assert.equal(saved.email, 'test@example.com');
+    assert.equal(saved.email, 'TEST@example.com');
   });
   await withServer(async () => { throw new Error('test failure'); }, async base => assert.equal((await post(base, valid)).status, 503));
 });

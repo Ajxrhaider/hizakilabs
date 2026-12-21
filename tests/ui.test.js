@@ -45,7 +45,7 @@ test('contact rejects invalid email without a request and submits valid values o
   form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(calls, 1);
-  assert.match(doc.querySelector('#form-message').textContent, /successfully/i);
+  assert.match(doc.querySelector('#form-message').textContent, /submitted/i);
   doc.querySelector('#name').value = 'Test User';
   doc.querySelector('#email').value = 'bad email@example.com';
   doc.querySelector('#subject').value = 'Hello';
@@ -117,4 +117,24 @@ test('contact keeps native validation without scripts and enables custom validat
   const dom = page();
   assert.equal(dom.window.document.querySelector('#contact-form').noValidate, true);
   dom.window.close();
+});
+
+// Both the native fallback and the enhanced menu offer usable navigation.
+test('mobile navigation falls back without JavaScript', () => {
+  const plain = new JSDOM(html).window.document;
+  assert.equal(plain.querySelector('#mobile-menu-button').hidden, true);
+  assert.equal(plain.querySelector('#mobile-nav-fallback').hidden, false);
+  assert.ok(plain.querySelector('#mobile-nav-fallback a[href="#portfolio"]'));
+  const dom = page();
+  assert.equal(dom.window.document.querySelector('#mobile-menu-button').hidden, false);
+  assert.equal(dom.window.document.querySelector('#mobile-nav-fallback').hidden, true);
+  dom.window.close();
+});
+
+test('homepage fragment links point to existing targets', () => {
+  const doc = new JSDOM(html).window.document;
+  for (const link of doc.querySelectorAll('a[href^="#"]')) {
+    const id = link.getAttribute('href').slice(1);
+    assert.ok(id && doc.getElementById(id), `Missing target for #${id}`);
+  }
 });

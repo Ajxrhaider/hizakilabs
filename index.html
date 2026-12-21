@@ -78,8 +78,15 @@
                 <a href="#contact" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">Contact</a>
                 <a href="#socials" class="text-gray-600 hover:text-indigo-700 font-medium transition-colors rounded-md px-3 py-2">Socials</a>
             </nav>
+            <!-- Native fallback remains usable if JavaScript cannot initialize. -->
+            <details id="mobile-nav-fallback" class="mobile-nav-fallback">
+                <summary>Menu</summary>
+                <nav aria-label="Mobile navigation">
+                    <a href="#home">Home</a><a href="#services">Services</a><a href="/worlds/">Worlds</a><a href="/studio/">Studio</a><a href="/capabilities/">Capabilities</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#socials">Socials</a>
+                </nav>
+            </details>
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" aria-label="Open mobile menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-gray-600 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md p-2">
+            <button id="mobile-menu-button" hidden aria-label="Open mobile menu" aria-controls="mobile-menu" aria-expanded="false" class="mobile-menu-trigger md:hidden text-gray-600 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md p-2">
                 <span aria-hidden="true" class="mobile-menu-icon">☰</span>
             </button>
         </div>
@@ -112,7 +119,7 @@
                 <h1 id="hero-title">Ideas into<br><em>experiences.</em></h1>
                 <p class="studio-hero__intro">Technology, creativity and games — built with curiosity and made to move people forward.</p>
                 <div class="studio-actions">
-                    <a class="studio-button studio-button--light" href="#work-index">Explore our work <span aria-hidden="true">↗</span></a>
+                    <a class="studio-button studio-button--light" href="#projects">Explore our work <span aria-hidden="true">↗</span></a>
                     <a class="studio-button studio-button--outline" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
                 </div>
             </div>
