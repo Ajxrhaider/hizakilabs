@@ -70,12 +70,12 @@ try {
     }
     assert.deepEqual(errors, []);
     // Verify React hydrates every new page and the selected-work filter changes the DOM.
-    for (const studioPage of ['worlds.html', 'studio.html', 'capabilities.html']) {
+    for (const studioPage of ['worlds/', 'studio/', 'capabilities/']) {
       await page.goto(`${origin}/${studioPage}`, { waitUntil: 'load' });
       assert.equal(await page.locator('main h1').count(), 1);
       assert.equal(await page.locator('.feature-card').count(), 3);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${studioPage} overflows at ${viewport.width}px`);
-      if (studioPage === 'worlds.html') {
+      if (studioPage === 'worlds/') {
         const search = page.locator('#studio-search-input');
         await search.waitFor();
         await search.fill('trauma');
@@ -89,7 +89,7 @@ try {
       assert.deepEqual(errors, []);
     }
     // Exercise the React directory and its reset across desktop and mobile.
-    await page.goto(`${origin}/all-projects.html`, { waitUntil: 'load' });
+    await page.goto(`${origin}/all-projects/`, { waitUntil: 'load' });
     await page.locator('#directory-search').waitFor();
     assert.equal(await page.locator('.work-card').count(), 32);
     await page.locator('#directory-search').fill('resumeaudit');
@@ -99,16 +99,16 @@ try {
     await page.getByRole('button', { name: 'Reset' }).click();
     assert.equal(await page.locator('.work-card').count(), 32);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    for (const path of ['cook.html', 'track.html', 'wait.html', 'home.html', 'outnow/', 'outofpucket/', 'uv-oc/']) {
+    for (const path of ['cook/', 'track/', 'wait/', 'home/', 'outnow/', 'outofpucket/', 'uv-oc/']) {
       await page.goto(`${origin}/${path}`, {waitUntil:'load'});
       assert.equal(await page.locator('main h1').count(), 1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path} overflows at ${viewport.width}px`);
       assert.deepEqual(errors, []);
     }
     // Check legal-page navigation and first-party module loading on every viewport.
-    for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
+    for (const legal of ['privacy-policy/', 'terms-of-service/', 'legal-notice/']) {
       await page.goto(`${origin}/${legal}`, { waitUntil: 'load' });
-      assert.equal(await page.locator('header nav a[href="index.html#portfolio"]').isVisible(), true);
+      assert.equal(await page.locator('header nav a[href="/#portfolio"]').isVisible(), true);
       assert.equal(await page.locator('#currentYear').textContent(), String(new Date().getFullYear()));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${legal} overflows at ${viewport.width}px`);
       assert.deepEqual(errors, []);
@@ -135,13 +135,13 @@ try {
   assert.equal(await offline.locator('.work-fallback .work-card a').first().isVisible(), true);
   assert.equal(await offline.locator('.work-toolbar').isVisible(), false);
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  await offline.locator('#project-fallback a[href="all-projects.html"]').click();
+  await offline.locator('#project-fallback a[href="/all-projects/"]').click();
   assert.equal(await offline.locator('.work-card:visible').count(), 32);
   assert.equal(await offline.locator('#directory-search').count(), 0);
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
+  for (const legal of ['privacy-policy/', 'terms-of-service/', 'legal-notice/']) {
     await offline.goto(`${origin}/${legal}`, { waitUntil: 'load' });
-    assert.equal(await offline.locator('header nav a[href="index.html#portfolio"]').isVisible(), true);
+    assert.equal(await offline.locator('header nav a[href="/#portfolio"]').isVisible(), true);
     assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   }
   // A blocked module must leave the compact, functional static catalog intact.
@@ -149,14 +149,14 @@ try {
   await blocked.route('**/*', route => route.request().url().includes('/js/portfolio.js') || !route.request().url().startsWith(origin) ? route.abort() : route.continue());
   await blocked.goto(origin, { waitUntil: 'load' });
   assert.equal(await blocked.locator('#projects .work-card:visible').count(), 6);
-  await blocked.locator('#project-fallback a[href="all-projects.html"]').click();
+  await blocked.locator('#project-fallback a[href="/all-projects/"]').click();
   assert.equal(await blocked.locator('.work-card:visible').count(), 32);
   // Even with stylesheets and JavaScript unavailable, the homepage contains six cards.
   const unstyled = await browser.newPage({ viewport: { width: 320, height: 800 }, javaScriptEnabled: false });
   await unstyled.route('**/*', route => route.request().resourceType() === 'stylesheet' || !route.request().url().startsWith(origin) ? route.abort() : route.continue());
   await unstyled.goto(origin, { waitUntil: 'load' });
   assert.equal(await unstyled.locator('#projects .work-card:visible').count(), 6);
-  await unstyled.locator('#project-fallback a[href="all-projects.html"]').click();
+  await unstyled.locator('#project-fallback a[href="/all-projects/"]').click();
   assert.equal(await unstyled.locator('.work-card:visible').count(), 32);
   console.log('Browser smoke passed with JavaScript disabled, module blocked, and stylesheets blocked');
 } catch (error) {

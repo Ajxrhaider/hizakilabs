@@ -17,7 +17,7 @@ const cards = projects.map(project => {
   return `                        <article class="work-card"><span class="work-card__label">HIZAKI LABS / PROJECT</span><h4>${escape(project.title)}</h4><p>${escape(project.description || 'Project details are awaiting verification.')}</p><div class="work-card__links"><a href="${escape(project.url)}" target="_blank" rel="noopener noreferrer">${url.hostname === 'github.com' ? 'View repository' : 'View project'} ↗<span class="sr-only"> (opens in a new tab)</span></a>${repo}</div></article>`;
 });
 // Native disclosures preserve access to every link when JavaScript is disabled.
-replaceBlock('<!-- catalog-fallback:start -->', '<!-- catalog-fallback:end -->', `                    <div class="work-grid work-fallback">\n${cards.slice(0, 6).join('\n')}\n                    </div>\n                    <a class="catalog-toggle catalog-toggle--dark" href="all-projects.html">View all projects</a>`);
+replaceBlock('<!-- catalog-fallback:start -->', '<!-- catalog-fallback:end -->', `                    <div class="work-grid work-fallback">\n${cards.slice(0, 6).join('\n')}\n                    </div>\n                    <a class="catalog-toggle catalog-toggle--dark" href="/all-projects/">View all projects</a>`);
 const repos = repositoryNames.map(name => {
   if (!/^[A-Za-z0-9-]+$/.test(name)) throw new Error(`Invalid repository: ${name}`);
   return `                        <li><a href="https://github.com/Ajxrhaider/${name}" target="_blank" rel="noopener noreferrer">${name} ↗<span class="sr-only"> (opens in a new tab)</span></a></li>`;

@@ -1,0 +1,11 @@
+# Private and local-only files must never be shipped as public static assets.
+.env
+.env.*
+serviceAccountKey.json
+memory-live
+node_modules
+tests
+Ceal
+UNdervolt - Overclock
+UNdervolt - Overclock.zip
+Samples.rar

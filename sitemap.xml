@@ -7,39 +7,43 @@
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://www.hizakilabs.com/cook.html</loc>
+        <loc>https://www.hizakilabs.com/cook/</loc>
         <lastmod>2025-01-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.hizakilabs.com/track.html</loc>
+        <loc>https://www.hizakilabs.com/track/</loc>
         <lastmod>2025-01-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://www.hizakilabs.com/wait.html</loc>
+        <loc>https://www.hizakilabs.com/wait/</loc>
         <lastmod>2025-01-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://www.hizakilabs.com/legal-notice.html</loc>
+        <loc>https://www.hizakilabs.com/legal-notice/</loc>
         <lastmod>2025-01-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
     </url>
     <url>
-        <loc>https://www.hizakilabs.com/privacy-policy.html</loc>
+        <loc>https://www.hizakilabs.com/privacy-policy/</loc>
         <lastmod>2025-01-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
     </url>
     <url>
-        <loc>https://www.hizakilabs.com/terms-of-service.html</loc>
+        <loc>https://www.hizakilabs.com/terms-of-service/</loc>
         <lastmod>2025-01-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
     </url>
+    <url><loc>https://www.hizakilabs.com/worlds/</loc></url>
+    <url><loc>https://www.hizakilabs.com/studio/</loc></url>
+    <url><loc>https://www.hizakilabs.com/capabilities/</loc></url>
+    <url><loc>https://www.hizakilabs.com/all-projects/</loc></url>
 </urlset>
