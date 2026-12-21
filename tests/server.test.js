@@ -1,6 +1,7 @@
 /** Regression checks for contact delivery and public-file boundaries. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { gzipSync } from 'node:zlib';
 import { createApp } from '../server.js';
 
 async function withServer(store, run) {
@@ -78,7 +79,7 @@ test('HTML and frontend assets revalidate after deployments', async () => {
   await new Promise(resolve => server.once('listening', resolve));
   try {
     const origin = `http://127.0.0.1:${server.address().port}`;
-    for (const file of ['/', '/index.html', '/js/portfolio.js', '/styles/studio.css']) {
+    for (const file of ['/', '/index.html', '/js/site-app.js', '/styles/studio.css']) {
       const response = await fetch(origin + file);
       assert.equal(response.status, 200);
       assert.match(response.headers.get('cache-control'), /no-cache/);
@@ -99,4 +100,11 @@ test('serves clean URLs and preserves HTML aliases', () => withServer(null, asyn
     assert.equal((await fetch(`${base}/${name}/`, {method:'POST'})).status, 405);
   }
   assert.equal((await fetch(`${base}/studio/pages.js`)).status, 404);
+}));
+
+// The API accepts plain JSON only and will not inflate compressed input.
+test('rejects compressed API request bodies', () => withServer(null, async base => {
+  const response = await fetch(base + '/api/submit-form', {method:'POST',headers:{'Content-Type':'application/json','Content-Encoding':'gzip'},body:gzipSync(JSON.stringify(valid))});
+  assert.equal(response.status, 415);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
 }));

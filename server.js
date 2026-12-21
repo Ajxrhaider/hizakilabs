@@ -28,7 +28,8 @@ export function createApp({ store = null } = {}) {
     message: { success: false, message: 'Too many requests. Please try again later.' }
   });
   app.use('/api/submit-form', contactLimiter);
-  app.use('/api', express.json({ limit: '16kb', strict: true }));
+  // Avoid decompressing compressed request bodies on this small JSON-only API.
+  app.use('/api', express.json({ limit: '16kb', strict: true, inflate: false }));
   app.get('/api/health', (req, res) => res.json({ status: 'ok', contactStorage: store ? 'configured' : 'unavailable' }));
   app.post('/api/submit-form', async (req, res) => {
     if (!req.is('application/json')) return res.status(415).json({ success: false, message: 'Expected application/json.' });

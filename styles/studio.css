@@ -144,3 +144,7 @@ section[id], #work-index {scroll-margin-top: 6rem}
 .directory-main {margin:0 clamp(1rem,5vw,4rem) 4rem}
 .directory-main h1 {font:700 clamp(2.5rem,6vw,5rem)/1.1 'Space Grotesk',sans-serif;margin:1rem 0}
 .directory-main > p:not(.work-kicker) {color:#cbd5e1}
+
+/* Keep the complete directory reachable even when React enhancements are active. */
+.catalog-full-link {margin-left:.75rem}
+@media(max-width:480px){.catalog-full-link {margin-left:0}}

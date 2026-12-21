@@ -15,9 +15,9 @@
     <meta name="color-scheme" content="light dark">
     <meta name="msapplication-TileColor" content="#ffffff">
 
-    <!-- Site interactions run without a client framework. -->
+    <!-- The portfolio uses React; other homepage interactions progressively enhance HTML. -->
     <script src="script.js" defer></script>
-    <script type="module" src="js/portfolio.js?v=catalog-2026-12"></script>
+    <script type="module" src="/js/site-app.js?v=portfolio-react-1"></script>
 
     <!-- Prebuilt so the static site does not depend on the Tailwind CDN at runtime. -->
     <link rel="stylesheet" href="styles/tailwind.css">
@@ -229,15 +229,8 @@
                 <!-- The catalog is enhanced from one data source; existing content remains below. -->
                 <div id="projects" class="work-index" aria-labelledby="work-title">
                     <div class="work-heading"><div><p class="work-kicker">01 / SELECTED WORK</p><h3 id="work-title">Ideas out in the world<span>.</span></h3></div><p>Independent ideas, digital tools and experiments — all in one place.</p></div>
-                    <div class="work-toolbar" hidden>
-                        <label class="work-search"><span>Search projects</span><input id="project-search" type="search" placeholder="Search by project or domain" autocomplete="off"></label>
-                        <fieldset class="work-filters"><legend>Browse by name</legend><button type="button" data-range="all" aria-pressed="true">All projects</button><button type="button" data-range="a-m" aria-pressed="false">A–M</button><button type="button" data-range="n-z" aria-pressed="false">N–Z</button></fieldset>
-                        <button class="work-reset" id="project-reset" type="button">Reset search &amp; filters</button>
-                        <div class="work-view" role="group" aria-label="Display layout"><button type="button" data-view="grid" aria-pressed="true">Grid</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
-                    </div>
-                    <p id="project-count" class="work-count" role="status" aria-live="polite"></p>
-                    <div id="project-grid" class="work-grid"></div>
-                    <button id="project-toggle" class="catalog-toggle catalog-toggle--dark" type="button" aria-controls="project-grid" aria-expanded="false" hidden>Show all projects</button>
+                    <!-- React mounts separately so the catalog remains available if scripts fail. -->
+                    <div id="portfolio-react" hidden></div>
                     <div id="project-fallback">
                         <p>Browse the first six projects below, or open the complete directory.</p>
                         <!-- catalog-fallback:start -->
@@ -329,7 +322,7 @@
         <section id="about" class="py-16 md:py-24 bg-gray-50">
             <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
                 <div class="studio-about-art md:w-1/2 flex justify-center">
-                    <img src="images/icon.png" alt="Hizaki Labs circular logo with indigo border" class="rounded-full shadow-lg border-4 border-indigo-300 w-64 h-64 md:w-80 md:h-80 object-cover">
+                    <img src="images/icon-512.png" width="512" height="512" loading="lazy" decoding="async" alt="Hizaki Labs circular logo with indigo border" class="rounded-full shadow-lg border-4 border-indigo-300 w-64 h-64 md:w-80 md:h-80 object-cover">
                 </div>
                 <div class="md:w-1/2 text-center md:text-left">
                     <p class="studio-about-kicker">03 / THE STUDIO</p>
@@ -362,7 +355,7 @@
                         Have a project in mind or need technical assistance? Feel free to reach out!
                     </p>
                     <!-- Contact Form -->
-                    <form id="contact-form" class="space-y-6" action="https://formspree.io/f/xldlwynl" method="POST" novalidate>
+                    <form id="contact-form" class="space-y-6" action="https://formspree.io/f/xldlwynl" method="POST">
                         <div>
                             <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">
                                 Name <span class="text-red-500" aria-label="required">*</span>

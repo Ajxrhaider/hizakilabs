@@ -108,3 +108,13 @@ test('contact timeout warns delivery is uncertain and re-enables submission', as
   assert.equal(doc.activeElement, items[0]);
   dom.window.close();
 });
+
+// Without script enhancement, native validation must still protect the form.
+test('contact keeps native validation without scripts and enables custom validation when enhanced', () => {
+  const plain = new JSDOM(html).window.document.querySelector('#contact-form');
+  assert.equal(plain.noValidate, false);
+  assert.equal(plain.checkValidity(), false);
+  const dom = page();
+  assert.equal(dom.window.document.querySelector('#contact-form').noValidate, true);
+  dom.window.close();
+});
