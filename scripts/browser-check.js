@@ -88,6 +88,23 @@ try {
       }
       assert.deepEqual(errors, []);
     }
+    // Exercise the React directory and its reset across desktop and mobile.
+    await page.goto(`${origin}/all-projects.html`, { waitUntil: 'load' });
+    await page.locator('#directory-search').waitFor();
+    assert.equal(await page.locator('.work-card').count(), 32);
+    await page.locator('#directory-search').fill('resumeaudit');
+    assert.equal(await page.locator('.work-card').count(), 1);
+    await page.getByRole('button', { name: 'A–M' }).click();
+    assert.equal(await page.locator('.work-card').count(), 0);
+    await page.getByRole('button', { name: 'Reset' }).click();
+    assert.equal(await page.locator('.work-card').count(), 32);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    for (const path of ['cook.html', 'track.html', 'wait.html', 'home.html', 'outnow/', 'outofpucket/', 'uv-oc/']) {
+      await page.goto(`${origin}/${path}`, {waitUntil:'load'});
+      assert.equal(await page.locator('main h1').count(), 1);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path} overflows at ${viewport.width}px`);
+      assert.deepEqual(errors, []);
+    }
     // Check legal-page navigation and first-party module loading on every viewport.
     for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
       await page.goto(`${origin}/${legal}`, { waitUntil: 'load' });
@@ -120,6 +137,7 @@ try {
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await offline.locator('#project-fallback a[href="all-projects.html"]').click();
   assert.equal(await offline.locator('.work-card:visible').count(), 32);
+  assert.equal(await offline.locator('#directory-search').count(), 0);
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   for (const legal of ['privacy-policy.html', 'terms-of-service.html', 'legal-notice.html']) {
     await offline.goto(`${origin}/${legal}`, { waitUntil: 'load' });

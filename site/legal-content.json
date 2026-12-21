@@ -1,0 +1,76 @@
+{
+  "privacy-policy.html": {
+    "title": "Privacy Policy",
+    "description": "Privacy policy for Hizaki Labs.",
+    "sections": [
+      {
+        "title": "Information We Collect",
+        "text": "We collect only the information that you provide directly through contact forms, newsletter signups, and other voluntary interactions."
+      },
+      {
+        "title": "How We Use Information",
+        "text": "Information is used to respond to inquiries, improve site content, and communicate updates. We do not sell your personal data."
+      },
+      {
+        "title": "Third-Party Services",
+        "text": "We may link to external platforms and services. Hizaki Labs is not responsible for the privacy practices of third parties."
+      },
+      {
+        "title": "Security",
+        "text": "We take reasonable steps to protect your data. However, no online transmission is completely secure."
+      },
+      {
+        "title": "Updates",
+        "text": "We may update this policy from time to time. Changes will be posted on this page."
+      }
+    ]
+  },
+  "terms-of-service.html": {
+    "title": "Terms of Service",
+    "description": "Terms of service for Hizaki Labs.",
+    "sections": [
+      {
+        "title": "Acceptance of Terms",
+        "text": "By using Hizaki Labs, you agree to these terms. If you do not agree, please do not use the site."
+      },
+      {
+        "title": "Use of Content",
+        "text": "Content is provided for informational purposes only. Unauthorized use or reproduction is prohibited."
+      },
+      {
+        "title": "User Responsibilities",
+        "text": "You agree not to misuse the site, submit unlawful material, or attempt to interfere with normal operation."
+      },
+      {
+        "title": "Disclaimers",
+        "text": "Hizaki Labs provides the site \"as is\" and disclaims all warranties to the fullest extent permitted by law."
+      },
+      {
+        "title": "Limitations",
+        "text": "Hizaki Labs is not liable for indirect damages arising from your use of the website."
+      }
+    ]
+  },
+  "legal-notice.html": {
+    "title": "Legal Notice",
+    "description": "Legal notice for Hizaki Labs.",
+    "sections": [
+      {
+        "title": "Owner and Publisher",
+        "text": "Hizaki Labs is operated by John Hizaki. For official communication, please use the contact details listed on the main site."
+      },
+      {
+        "title": "Content",
+        "text": "The content on this site is provided for informational purposes only. While we strive for accuracy, Hizaki Labs does not guarantee that the information is complete, current, or error-free."
+      },
+      {
+        "title": "External Links",
+        "text": "This site may include links to third-party websites. Hizaki Labs is not responsible for the content or practices of external sites."
+      },
+      {
+        "title": "Copyright",
+        "text": "All content on this website is protected by copyright law unless otherwise stated. Reproduction or distribution without permission is prohibited."
+      }
+    ]
+  }
+}

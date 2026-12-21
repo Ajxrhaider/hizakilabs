@@ -13,8 +13,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build:catalog && npm run build:css && npm run build:studio
-      - run: git diff --exit-code -- index.html all-projects.html worlds.html studio.html capabilities.html js/studio-app.js styles/tailwind.css
+      - run: npm run build:catalog && npm run build:css && npm run build:studio && npm run build:site
+      - run: git diff --exit-code -- index.html home.html outnow/index.html outofpucket/index.html uv-oc/index.html "out now/index.html" all-projects.html cook.html track.html wait.html privacy-policy.html terms-of-service.html legal-notice.html worlds.html studio.html capabilities.html js/studio-app.js js/site-app.js styles/tailwind.css
       - run: npm test
       - run: npm run test:browser
       - run: npm audit --omit=dev

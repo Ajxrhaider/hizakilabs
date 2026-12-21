@@ -25,28 +25,3 @@ const repos = repositoryNames.map(name => {
 replaceBlock('<!-- repositories:start -->', '<!-- repositories:end -->', `                    <ul class="repository-list">\n${repos.slice(0, 8).join('\n')}\n                    </ul>\n                    <details class="catalog-disclosure"><summary>Show all repositories</summary><ul class="repository-list">\n${repos.slice(8).join('\n')}\n                    </ul></details>`);
 await writeFile(path, html);
 
-// A separate static directory keeps the initial HTML to six cards even without CSS or JS.
-const directory = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse all Hizaki Labs projects.">
-  <title>All projects | Hizaki Labs</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="styles/studio.css?v=catalog-2026-12">
-</head>
-<body>
-  <header class="directory-header"><a href="index.html#portfolio">← Back to Hizaki Labs</a></header>
-  <main class="directory-main work-index">
-    <p class="work-kicker">HIZAKI LABS / SELECTED WORK</p>
-    <h1>All projects</h1>
-    <p>Browse the complete project directory.</p>
-    <div class="work-grid work-fallback">
-${cards.join('\n')}
-    </div>
-  </main>
-</body>
-</html>
-`;
-await writeFile(new URL('../all-projects.html', import.meta.url), directory);
