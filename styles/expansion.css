@@ -6,3 +6,7 @@
 .hero h1,.section-heading h2,.card-body h3,.callout h2,.footer-top h2{overflow-wrap:anywhere}
 /* Original repository artwork, overlaid to preserve contrast in the studio hero. */
 .hero--studio{background-image:linear-gradient(90deg,rgba(16,21,42,.98) 12%,rgba(16,21,42,.82) 52%,rgba(16,21,42,.5)),url('/images/bg.png');background-size:cover;background-position:center}
+/* Keep the hero action and its bottom label separated, even when content grows. */
+.hero{row-gap:clamp(2.5rem,5vw,4rem)}
+/* Decorative artwork should never intercept a click or tap. */
+.hero-orbit{pointer-events:none}

@@ -76,6 +76,10 @@ try {
       await page.goto(`${origin}/${studioPage}`, { waitUntil: 'load' });
       assert.equal(await page.locator('main h1').count(), 1);
       assert.equal(await page.locator('.feature-card').count(), 3);
+      // The hero must reserve real space between its CTA and its footer label.
+      const action = await page.locator('.hero-content .pill-light').boundingBox();
+      const label = await page.locator('.hero-bottom').boundingBox();
+      assert.ok(action && label && label.y - (action.y + action.height) >= 32, `${studioPage}: hero action and label are too close at ${viewport.width}px`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${studioPage} overflows at ${viewport.width}px`);
       if (studioPage === 'worlds/') {
         const search = page.locator('#studio-search-input');
@@ -120,6 +124,25 @@ try {
     browser = undefined;
     console.log(`Browser smoke passed at ${viewport.width}x${viewport.height}`);
   }
+  // Check short screens and enlarged text, where flex content can exceed min-height.
+  browser = await playwright.launch({ args, executablePath: await chromium.executablePath(), headless: true });
+  for (const viewport of [{width:320,height:568}, {width:1024,height:600}, {width:1568,height:768}]) {
+    const page = await browser.newPage({viewport, reducedMotion:'reduce'});
+    await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+    for (const path of ['capabilities/', 'worlds/', 'studio/']) {
+      await page.goto(`${origin}/${path}`, {waitUntil:'load'});
+      await page.evaluate(() => { document.documentElement.style.fontSize = '20px'; });
+      const action = await page.locator('.hero-content .pill-light').boundingBox();
+      const label = await page.locator('.hero-bottom').boundingBox();
+      assert.ok(action && label && label.y - (action.y + action.height) >= 32, `${path}: enlarged-text hero spacing at ${viewport.width}px`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path}: enlarged-text overflow at ${viewport.width}px`);
+      await page.locator('.hero-content .pill-light').click();
+      assert.equal(new URL(page.url()).hash, '#discover');
+    }
+    await page.close();
+  }
+  await browser.close();
+  browser = undefined;
   browser = await playwright.launch({ args, executablePath: await chromium.executablePath(), headless: true });
   const offline = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   await offline.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
