@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#ffffff">
 
     <!-- The portfolio uses React; other homepage interactions progressively enhance HTML. -->
-    <script src="script.js?v=header-2" defer></script>
+    <script src="script.js?v=menu-accessibility-1" defer></script>
     <script type="module" src="/js/site-app.js?v=portfolio-react-1"></script>
 
     <!-- Prebuilt so the static site does not depend on the Tailwind CDN at runtime. -->
@@ -111,7 +111,7 @@
         </div>
     </header>
     <!-- ================= MOBILE MENU ================= -->
-    <div id="mobile-menu" aria-hidden="true" class="fixed inset-0 bg-white bg-opacity-95 z-40 hidden transition-transform duration-300 transform -translate-y-full">
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true" class="fixed inset-0 bg-white bg-opacity-95 z-50 hidden transition-transform duration-300 transform -translate-y-full">
         <div class="flex justify-end p-6">
             <button id="close-mobile-menu-button" aria-label="Close mobile menu" class="text-gray-800 text-3xl hover:text-indigo-700">&times;</button>
         </div>
