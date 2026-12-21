@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenu.addEventListener('click', (event) => {
       if (event.target.closest('a') || event.target === mobileMenu) setMobileMenu(false);
     });
-    const desktop = window.matchMedia('(min-width: 768px)');
+    const desktop = window.matchMedia('(min-width: 1200px)');
     desktop.addEventListener?.('change', event => { if (event.matches) setMobileMenu(false); });
     document.addEventListener('keydown', (e) => {
       if (mobileMenu.classList.contains('hidden')) return;

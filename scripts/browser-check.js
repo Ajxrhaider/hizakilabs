@@ -56,8 +56,12 @@ try {
     assert.equal(await page.locator('#project-grid').evaluate(el => el.classList.contains('work-grid--list')), true);
     await page.locator('.work-card details summary').first().click();
     assert.equal(await page.locator('.work-card details').first().getAttribute('open'), '');
-    if (viewport.width >= 768) assert.equal(await page.locator('header > div > nav').isVisible(), true);
-    if (viewport.width < 768) {
+    if (viewport.width >= 1200) {
+      assert.equal(await page.locator('header > div > nav').isVisible(), true);
+      assert.equal(await page.locator('#mobile-nav-fallback').isVisible(), false);
+      assert.equal(await page.locator('#mobile-menu-button').isVisible(), false);
+    }
+    if (viewport.width < 1200) {
       assert.equal(await page.locator('#mobile-menu-button').isVisible(), true);
       const open = page.locator('#mobile-menu-button');
       await open.click();
@@ -134,6 +138,32 @@ try {
     browser = undefined;
     console.log(`Browser smoke passed at ${viewport.width}x${viewport.height}`);
   }
+  // Exercise the header at the breakpoint with and without JavaScript, and
+  // with studio.css blocked to cover stale/missing optional stylesheet rules.
+  browser = await playwright.launch({ args, executablePath: await chromium.executablePath(), headless: true });
+  for (const javaScriptEnabled of [true, false]) {
+    for (const width of [768, 1024, 1199, 1200, 1440]) {
+      const page = await browser.newPage({viewport:{width,height:800}, javaScriptEnabled});
+      await page.route('**/*', route => !route.request().url().startsWith(origin) || route.request().url().includes('/styles/studio.css') ? route.abort() : route.continue());
+      await page.goto(origin, {waitUntil:'load'});
+      assert.equal(await page.locator('.site-header-nav').isVisible(), width >= 1200, `desktop nav at ${width}, js=${javaScriptEnabled}`);
+      assert.equal(await page.locator('#mobile-nav-fallback').isVisible(), !javaScriptEnabled && width < 1200, `fallback nav at ${width}, js=${javaScriptEnabled}`);
+      assert.equal(await page.locator('#mobile-menu-button').isVisible(), javaScriptEnabled && width < 1200, `mobile button at ${width}, js=${javaScriptEnabled}`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `header overflow at ${width}, js=${javaScriptEnabled}`);
+      if (width < 1200 && !javaScriptEnabled) {
+        await page.locator('#mobile-nav-fallback summary').click();
+        assert.equal(await page.locator('#mobile-nav-fallback a[href="#contact"]').isVisible(), true);
+      }
+      if (width < 1200 && javaScriptEnabled) {
+        await page.locator('#mobile-menu-button').click();
+        assert.equal(await page.locator('#mobile-menu a[href="#contact"]').isVisible(), true);
+        await page.keyboard.press('Escape');
+      }
+      await page.close();
+    }
+  }
+  await browser.close();
+  browser = undefined;
   // Check short screens and enlarged text, where flex content can exceed min-height.
   browser = await playwright.launch({ args, executablePath: await chromium.executablePath(), headless: true });
   for (const viewport of [{width:320,height:568}, {width:1024,height:600}, {width:1568,height:768}]) {
