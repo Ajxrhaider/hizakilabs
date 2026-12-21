@@ -115,3 +115,16 @@ test('contact rate limit only counts POST submissions', () => withServer(null, a
   for (let i = 0; i < 20; i++) assert.equal((await post(base, valid)).status, 503);
   assert.equal((await post(base, valid)).status, 429);
 }));
+
+// Published sitemap locations must resolve through the optional server.
+test('sitemap lists unique, reachable public pages including music releases', () => withServer(null, async base => {
+  const xml = await (await fetch(base + '/sitemap.xml')).text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
+  assert.ok(urls.length > 0);
+  assert.equal(new Set(urls.map(url => url.href)).size, urls.length);
+  for (const path of ['/outnow/', '/outofpucket/', '/uv-oc/']) assert.ok(urls.some(url => url.pathname === path));
+  for (const url of urls) {
+    assert.equal(url.origin, 'https://www.hizakilabs.com');
+    assert.equal((await fetch(base + url.pathname)).status, 200, url.pathname);
+  }
+}));

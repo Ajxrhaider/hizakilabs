@@ -164,3 +164,26 @@ test('contact updates validation while editing and clears stale feedback after s
   assert.equal(doc.querySelector('#form-message').classList.contains('hidden'), true);
   dom.window.close();
 });
+
+// Edits made while the network request is pending are a separate, unsent draft.
+test('contact retains edits made during a successful submission', async () => {
+  const dom = page(), doc = dom.window.document;
+  let finish, sent;
+  dom.window.fetch = (_url, options) => { sent = options.body; return new Promise(resolve => { finish = resolve; }); };
+  doc.querySelector('#name').value = 'Test User';
+  doc.querySelector('#email').value = 'user@example.com';
+  doc.querySelector('#subject').value = 'Hello';
+  const message = doc.querySelector('#message');
+  message.value = 'Original valid message';
+  const form = doc.querySelector('#contact-form');
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  message.value = 'New draft while waiting';
+  message.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  finish({ ok: true });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(sent.get('message'), 'Original valid message');
+  assert.equal(message.value, 'New draft while waiting');
+  assert.match(doc.querySelector('#form-message').textContent, /new edits have been kept; submit again/i);
+  assert.equal(form.querySelector('button[type="submit"]').disabled, false);
+  dom.window.close();
+});
