@@ -126,3 +126,10 @@ section[id], #work-index {scroll-margin-top: 6rem}
 .repository-directory {margin:0 0 5rem;padding:clamp(1.5rem,4vw,3rem);background:#eef2ff;color:#0f172a}.repository-directory h3 {font:700 clamp(1.6rem,3vw,2.4rem) 'Space Grotesk',sans-serif}.repository-directory p {max-width:45rem;margin:.8rem 0}.repository-directory a {color:#3730a3;text-decoration:underline;text-underline-offset:.2em}.repository-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin-top:1.5rem}.repository-list a {display:block;overflow-wrap:anywhere;padding:.7rem;border:1px solid #c7d2fe;background:white}
 @media(max-width:1023px){.work-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.work-grid--list {grid-template-columns:1fr}}
 @media(max-width:767px){.work-grid {grid-template-columns:1fr}.work-card {min-height:0}}
+
+/* Native disclosures also work with JavaScript disabled. */
+.catalog-toggle,.catalog-disclosure > summary {display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.8rem 1.2rem;border:1px solid #4f46e5;background:#fff;color:#312e81;font-weight:700;cursor:pointer;list-style:none}
+.catalog-toggle[hidden] {display:none}.catalog-disclosure > summary::-webkit-details-marker {display:none}
+.catalog-toggle--dark,.catalog-disclosure--dark > summary {background:transparent;border-color:#a5b4fc;color:#fff}
+.catalog-toggle,.catalog-disclosure {margin-top:1.5rem}.catalog-disclosure[open] > summary {margin-bottom:.5rem}
+.catalog-toggle:hover,.catalog-disclosure > summary:hover {background:#4f46e5;color:#fff}.catalog-toggle:focus-visible,.catalog-disclosure > summary:focus-visible {outline:3px solid #10b981;outline-offset:3px}

@@ -7,6 +7,9 @@ const count = document.querySelector('#project-count');
 const filters = [...document.querySelectorAll('[data-range]')];
 const views = [...document.querySelectorAll('[data-view]')];
 const reset = document.querySelector('#project-reset');
+const toggle = document.querySelector('#project-toggle');
+const initialCount = 6;
+let expanded = false;
 let range = 'all';
 
 function externalLink(url, label, accessibleLabel) {
@@ -21,7 +24,15 @@ function externalLink(url, label, accessibleLabel) {
 
 function render() {
   const matches = filterProjects(projects, search.value, range);
-  count.textContent = `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} shown`;
+  const visible = expanded ? matches : matches.slice(0, initialCount);
+  count.textContent = matches.length > visible.length
+    ? `${visible.length} of ${matches.length} projects shown`
+    : `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} shown`;
+  if (toggle) {
+    toggle.hidden = matches.length <= initialCount;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? 'Show fewer projects' : `Show all ${matches.length} projects`;
+  }
   grid.replaceChildren();
   if (!matches.length) {
     const empty = document.createElement('p');
@@ -30,7 +41,7 @@ function render() {
     grid.append(empty);
     return;
   }
-  matches.forEach(project => {
+  visible.forEach(project => {
     const card = document.createElement('article');
     card.className = 'work-card';
     const label = document.createElement('span');
@@ -58,9 +69,12 @@ function render() {
 }
 if (grid && search && count) {
   document.querySelector('.work-toolbar').hidden = false;
-  search.addEventListener('input', render);
+  // Filtering always searches the entire catalog, then returns to the first page.
+  search.addEventListener('input', () => { expanded = false; render(); });
+  toggle?.addEventListener('click', () => { expanded = !expanded; render(); });
   reset?.addEventListener('click', () => {
     search.value = '';
+    expanded = false;
     range = 'all';
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.range === 'all')));
     render();
@@ -68,6 +82,7 @@ if (grid && search && count) {
   });
   filters.forEach(button => button.addEventListener('click', () => {
     range = button.dataset.range;
+    expanded = false;
     filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     render();
   }));
