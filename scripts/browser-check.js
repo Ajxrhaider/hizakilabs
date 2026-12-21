@@ -19,6 +19,7 @@ try {
     // Exercise offline-resilient first-party UI without sending traffic to third parties.
     await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
     await page.goto(origin, { waitUntil: 'load' });
+    assert.equal(await page.locator('head link[rel=icon][sizes="32x32"]').getAttribute('href'), '/images/favicon-32.png?v=2');
     await page.locator('#project-grid .work-card').first().waitFor();
     assert.equal(await page.locator('.studio-manifesto__index a').count(), 3);
     assert.equal(await page.locator('#manifesto-title').isVisible(), true);
@@ -110,6 +111,7 @@ try {
       await page.goto(`${origin}/${legal}`, { waitUntil: 'load' });
       assert.equal(await page.locator('header nav a[href="/#portfolio"]').isVisible(), true);
       assert.equal(await page.locator('#currentYear').textContent(), String(new Date().getFullYear()));
+      assert.equal(await page.locator('head link[rel=icon][sizes="32x32"]').getAttribute('href'), '/images/favicon-32.png?v=2');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${legal} overflows at ${viewport.width}px`);
       assert.deepEqual(errors, []);
     }
