@@ -24,6 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (mobileMenuButton && closeMobileMenuButton && mobileMenu) {
+    // Only hide native navigation after the enhanced menu is ready.
+    const fallback = document.getElementById('mobile-nav-fallback');
+    if (fallback) fallback.hidden = true;
+    mobileMenuButton.hidden = false;
     mobileMenuButton.addEventListener('click', () => setMobileMenu(true));
     closeMobileMenuButton.addEventListener('click', () => setMobileMenu(false, true));
     mobileMenu.addEventListener('click', (event) => {
@@ -117,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
           headers: { 'Accept': 'application/json' }
         });
         if (!response.ok) throw new Error('Submission failed');
-        formMessage.textContent = 'Message sent successfully! Thank you.';
+        formMessage.textContent = 'Your message was submitted. Thank you.';
         formMessage.classList.remove('hidden', 'text-red-600');
         formMessage.classList.add('text-green-600');
         contactForm.reset();
