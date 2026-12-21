@@ -73,6 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (contactForm && formMessage) {
+    // Keep native required-field validation when JavaScript is unavailable.
+    contactForm.noValidate = true;
     let submitting = false;
     ['input', 'textarea'].forEach(type => {
       contactForm.querySelectorAll(type).forEach(field => {

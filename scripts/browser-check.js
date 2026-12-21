@@ -25,6 +25,7 @@ try {
     assert.equal(await page.locator('#manifesto-title').isVisible(), true);
     assert.equal(await page.locator('#projects .work-card:visible').count(), 6);
     assert.equal(await page.locator('#project-grid .work-card').count(), 6);
+    assert.equal(await page.locator('#portfolio-react a[href="/all-projects/"]').isVisible(), true);
     assert.equal(await page.locator('#project-fallback').isVisible(), false);
     assert.equal(await page.locator('#project-count').textContent(), '6 of 32 projects shown');
     assert.equal(await page.locator('.repository-list a:visible').count(), 8);
@@ -37,7 +38,7 @@ try {
     assert.equal(await page.locator('#project-toggle').getAttribute('aria-expanded'), 'true');
     await page.locator('#project-toggle').click();
     assert.equal(await page.locator('#project-grid .work-card').count(), 6);
-    assert.equal(await page.locator('#about img').getAttribute('src'), 'images/icon.png');
+    assert.equal(await page.locator('#about img').getAttribute('src'), 'images/icon-512.png');
     assert.equal(await page.locator('#project-grid .work-card').filter({ hasText: 'Brick Breaker' }).count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `horizontal overflow at ${viewport.width}px`);
     await page.locator('#project-search').fill('resumeaudit');
@@ -136,6 +137,7 @@ try {
   assert.equal(await offline.locator('.repository-list a:visible').count(), 26);
   assert.equal(await offline.locator('.work-fallback .work-card a').first().isVisible(), true);
   assert.equal(await offline.locator('.work-toolbar').isVisible(), false);
+  assert.equal(await offline.locator('#contact-form').getAttribute('novalidate'), null);
   assert.equal(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await offline.locator('#project-fallback a[href="/all-projects/"]').click();
   assert.equal(await offline.locator('.work-card:visible').count(), 32);
@@ -148,7 +150,7 @@ try {
   }
   // A blocked module must leave the compact, functional static catalog intact.
   const blocked = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await blocked.route('**/*', route => route.request().url().includes('/js/portfolio.js') || !route.request().url().startsWith(origin) ? route.abort() : route.continue());
+  await blocked.route('**/*', route => route.request().url().includes('/js/site-app.js') || !route.request().url().startsWith(origin) ? route.abort() : route.continue());
   await blocked.goto(origin, { waitUntil: 'load' });
   assert.equal(await blocked.locator('#projects .work-card:visible').count(), 6);
   await blocked.locator('#project-fallback a[href="/all-projects/"]').click();
