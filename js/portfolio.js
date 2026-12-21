@@ -8,6 +8,7 @@ const filters = [...document.querySelectorAll('[data-range]')];
 const views = [...document.querySelectorAll('[data-view]')];
 const reset = document.querySelector('#project-reset');
 const toggle = document.querySelector('#project-toggle');
+const fallback = document.querySelector('#project-fallback');
 const initialCount = 6;
 let expanded = false;
 let range = 'all';
@@ -91,4 +92,6 @@ if (grid && search && count) {
     views.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   }));
   render();
+  // Keep the server-rendered catalog until enhancement has completed successfully.
+  if (fallback) fallback.hidden = true;
 }

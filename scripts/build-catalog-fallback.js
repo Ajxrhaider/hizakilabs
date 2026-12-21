@@ -22,5 +22,5 @@ const repos = repositoryNames.map(name => {
   if (!/^[A-Za-z0-9-]+$/.test(name)) throw new Error(`Invalid repository: ${name}`);
   return `                        <li><a href="https://github.com/Ajxrhaider/${name}" target="_blank" rel="noopener noreferrer">${name} ↗<span class="sr-only"> (opens in a new tab)</span></a></li>`;
 });
-replaceBlock('<!-- repositories:start -->', '<!-- repositories:end -->', `                    <ul class="repository-list">\n${repos.slice(0, 6).join('\n')}\n                    </ul>\n                    <details class="catalog-disclosure"><summary>Show all repositories</summary><ul class="repository-list">\n${repos.slice(6).join('\n')}\n                    </ul></details>`);
+replaceBlock('<!-- repositories:start -->', '<!-- repositories:end -->', `                    <ul class="repository-list">\n${repos.slice(0, 8).join('\n')}\n                    </ul>\n                    <details class="catalog-disclosure"><summary>Show all repositories</summary><ul class="repository-list">\n${repos.slice(8).join('\n')}\n                    </ul></details>`);
 await writeFile(path, html);
