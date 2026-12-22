@@ -1,5 +1,5 @@
 ---
-# Deploy only the curated staging copy when the account owner clicks Deploy.
+# Dispatch by the checkout's exact path; production and staging remain separate.
 deployment:
   tasks:
-    - /bin/bash /home/hizakila/hizakilabs-reporepositories/hizakilabs/scripts/deploy-cpanel-test.sh
+    - /bin/bash scripts/deploy-cpanel.sh
