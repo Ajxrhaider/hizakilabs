@@ -1,0 +1,55 @@
+# Explicitly opt in only after the hosting account, path and SSH host key are verified.
+name: Deploy AfeesHost test site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: afeeshost-test-site
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' && vars.AFEES_TEST_DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:catalog && npm run build:css && npm run build:studio && npm run build:site && npm run build:urls
+      - run: npm test
+      - run: npm run test:browser
+      - run: npm audit --omit=dev
+      - run: npm run build:test-site
+      - name: Deploy curated test files over verified SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.AFEES_TEST_HOST }}
+          DEPLOY_USER: ${{ secrets.AFEES_TEST_USER }}
+          DEPLOY_KEY: ${{ secrets.AFEES_TEST_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.AFEES_TEST_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.AFEES_TEST_PATH }}
+          DEPLOY_PORT: ${{ vars.AFEES_TEST_SSH_PORT || '22' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A narrow destination prevents this workflow targeting the live site.
+          [[ "$DEPLOY_HOST" =~ ^[A-Za-z0-9.-]+$ ]] || { echo 'Invalid or missing SSH host'; exit 1; }
+          [[ "$DEPLOY_USER" =~ ^[A-Za-z_][A-Za-z0-9_-]*$ ]] || { echo 'Invalid or missing SSH user'; exit 1; }
+          [[ "$DEPLOY_PORT" =~ ^[0-9]{1,5}$ ]] && (( 10#$DEPLOY_PORT >= 1 && 10#$DEPLOY_PORT <= 65535 )) || { echo 'Invalid SSH port'; exit 1; }
+          [[ "$DEPLOY_PATH" =~ ^/home/[A-Za-z0-9_-]+/test-site$ ]] || { echo 'Path must be the test-site document root under /home'; exit 1; }
+          [[ -n "$DEPLOY_KEY" && -n "$DEPLOY_KNOWN_HOSTS" ]] || { echo 'SSH key and independently verified host key are required'; exit 1; }
+          install -d -m 700 "$RUNNER_TEMP/afees-ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/afees-ssh/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/afees-ssh/known_hosts"
+          chmod 600 "$RUNNER_TEMP/afees-ssh/key" "$RUNNER_TEMP/afees-ssh/known_hosts"
+          trap 'rm -f "$RUNNER_TEMP/afees-ssh/key"' EXIT
+          export RSYNC_RSH="ssh -i $RUNNER_TEMP/afees-ssh/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/afees-ssh/known_hosts -p $DEPLOY_PORT"
+          # Check the exact directory exists and is not a symlink; never create or delete it.
+          $RSYNC_RSH "$DEPLOY_USER@$DEPLOY_HOST" "test -d '$DEPLOY_PATH' && test ! -L '$DEPLOY_PATH'" || { echo 'Test document root unavailable or unsafe'; exit 1; }
+          # No --delete: unrelated hosting files and certificate challenge paths remain untouched.
+          rsync -rz --delay-updates -- build/afeeshost-test/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"

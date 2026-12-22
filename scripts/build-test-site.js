@@ -1,0 +1,48 @@
+/** Build a public-only, test-subdomain copy. Never package repository secrets. */
+import { copyFile, lstat, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const pages = ['home', 'all-projects', 'privacy-policy', 'terms-of-service', 'legal-notice', 'cook', 'track', 'wait', 'worlds', 'studio', 'capabilities'];
+// Explicit allowlist: add assets here deliberately, rather than exposing the repository.
+const publicFiles = [
+  'index.html', 'style.css', 'script.js', 'favicon.ico', 'site.webmanifest',
+  ...pages.flatMap(page => [`${page}.html`, `${page}/index.html`]),
+  ...['tailwind', 'studio', 'site-react', 'editorial', 'expansion', 'legal', 'music'].map(name => `styles/${name}.css`),
+  'js/site-app.js', 'js/studio-app.js',
+  ...['bg.png', 'icon-512.png', 'icon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon.webp'].map(name => `images/${name}`),
+  ...['outnow', 'outofpucket', 'uv-oc', 'out now'].flatMap(name => [
+    `${name}/index.html`, `${name}/images/${name === 'outofpucket' ? 'outofpucket.png' : 'UNdervolt - Overclock.png'}`
+  ])
+];
+
+/** Destination must be an empty directory, so the build cannot erase user files. */
+export async function buildTestSite(destination) {
+  await mkdir(destination, { recursive: true });
+  if ((await readdir(destination)).length) throw new Error('Test-site destination must be empty.');
+  for (const file of publicFiles) {
+    const source = join(root, file);
+    if (!(await lstat(source)).isFile()) throw new Error(`Missing regular public file: ${file}`);
+    const target = join(destination, file);
+    await mkdir(dirname(target), { recursive: true });
+    if (file === 'index.html') {
+      const html = await readFile(source, 'utf8');
+      const form = /<form id="contact-form"[\s\S]*?<\/form>/g;
+      if ([...html.matchAll(form)].length !== 1 || !html.includes('<meta name="robots" content="index, follow">')) throw new Error('Homepage markup changed; review test safety before deployment.');
+      const safe = html.replace(form, '<p class="text-center font-semibold">The contact form is disabled on this test copy. Please use the live website to get in touch.</p>')
+        .replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, nofollow">');
+      await writeFile(target, safe);
+    } else await copyFile(source, target);
+  }
+  // Crawl directives are advisory, not access control. Restrict test access at the host if needed.
+  await writeFile(join(destination, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // This fixed ignored directory is generated afresh; deployments never use the repository root.
+  const target = join(root, 'build/afeeshost-test');
+  await rm(target, { recursive: true, force: true });
+  await buildTestSite(target);
+  console.log('Built the test-only static site in build/afeeshost-test');
+}

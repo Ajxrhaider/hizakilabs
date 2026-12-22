@@ -36,3 +36,7 @@ The homepage uses its existing Formspree form. The separate `/api/submit-form` e
 The optional contact API applies a per-process limit of 20 requests per 15 minutes per peer address, including invalid attempts. It is not a distributed limiter and does not trust forwarded client addresses; a reverse proxy may cause visitors to share one bucket. Configure a correctly scoped shared limiter at the proxy before public deployment. The browser form posts directly to Formspree and is not covered by this API limiter. If the form request times out, delivery is uncertain and visitors are advised to check before retrying. If a visitor edits the form while a submission is pending, those edits are kept as an unsent draft after the earlier submission succeeds.
 
 The legal pages keep their navigation available at narrow widths and without JavaScript. The optional server permits only GET and HEAD for public static pages. Tailwind remains on v3 because v4 requires a separate build/configuration migration.
+
+## Test hosting deployment
+
+An opt-in GitHub Actions workflow can publish a curated static copy to the separate AfeesHost test subdomain. It is disabled until SSH and safety settings are configured; see [test deployment setup](docs/afeeshost-test-deployment.md).
