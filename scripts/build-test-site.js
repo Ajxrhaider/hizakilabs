@@ -19,14 +19,23 @@ const publicFiles = [
 
 /** Destination must be an empty directory, so the build cannot erase user files. */
 export async function buildTestSite(destination) {
+  return buildPublicSite(destination, false);
+}
+
+/** Production must be explicitly selected; staging remains the default. */
+export async function buildProductionSite(destination) {
+  return buildPublicSite(destination, true);
+}
+
+async function buildPublicSite(destination, production) {
   await mkdir(destination, { recursive: true });
-  if ((await readdir(destination)).length) throw new Error('Test-site destination must be empty.');
+  if ((await readdir(destination)).length) throw new Error('Public-site destination must be empty.');
   for (const file of publicFiles) {
     const source = join(root, file);
     if (!(await lstat(source)).isFile()) throw new Error(`Missing regular public file: ${file}`);
     const target = join(destination, file);
     await mkdir(dirname(target), { recursive: true });
-    if (file === 'index.html') {
+    if (file === 'index.html' && !production) {
       const html = await readFile(source, 'utf8');
       const form = /<form id="contact-form"[\s\S]*?<\/form>/g;
       if ([...html.matchAll(form)].length !== 1 || !html.includes('<meta name="robots" content="index, follow">')) throw new Error('Homepage markup changed; review test safety before deployment.');
@@ -35,8 +44,13 @@ export async function buildTestSite(destination) {
       await writeFile(target, safe);
     } else await copyFile(source, target);
   }
-  // Crawl directives are advisory, not access control. Restrict test access at the host if needed.
-  await writeFile(join(destination, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  if (production) {
+    // Production uses the checked-in crawl policy and sitemap.
+    for (const file of ['robots.txt', 'sitemap.xml']) await copyFile(join(root, file), join(destination, file));
+  } else {
+    // Crawl directives are advisory, not access control. Restrict test access at the host if needed.
+    await writeFile(join(destination, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

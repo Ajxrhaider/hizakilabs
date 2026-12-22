@@ -15,7 +15,8 @@
     "build:studio": "node scripts/build-studio.js",
     "build:site": "node scripts/build-site.js",
     "build:urls": "node scripts/build-clean-urls.js",
-    "build:test-site": "node scripts/build-test-site.js"
+    "build:test-site": "node scripts/build-test-site.js",
+    "build:production-site": "node scripts/build-production-site.js"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
