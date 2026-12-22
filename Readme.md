@@ -40,3 +40,5 @@ The legal pages keep their navigation available at narrow widths and without Jav
 ## Test hosting deployment
 
 An opt-in GitHub Actions workflow can publish a curated static copy to the separate AfeesHost test subdomain. It is disabled until SSH and safety settings are configured; see [test deployment setup](docs/afeeshost-test-deployment.md).
+
+For manual cPanel Git deployments to the separate staging site, see [cPanel Git test deployment](docs/cpanel-git-test-deployment.md).
