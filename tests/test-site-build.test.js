@@ -5,7 +5,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { JSDOM } from 'jsdom';
-import { buildTestSite } from '../scripts/build-test-site.js';
+import { buildTestSite, buildProductionSite } from '../scripts/build-test-site.js';
 
 test('test-site build is public-only, keeps navigation and disables form submissions', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'hizaki-test-site-'));
@@ -52,4 +52,22 @@ test('test-site HTML includes its local frontend assets', async () => {
   }
   try { await buildTestSite(dir); await visit(); }
   finally { await rm(dir, {recursive:true, force:true}); }
+});
+
+// Production enables the existing provider, but must still exclude private repository files.
+test('production package enables the existing form and retains public crawl files', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'hizaki-production-'));
+  try {
+    await buildProductionSite(dir);
+    const doc = new JSDOM(await readFile(join(dir, 'index.html'), 'utf8')).window.document;
+    assert.equal(doc.querySelector('#contact-form').getAttribute('action'), 'https://formspree.io/f/xldlwynl');
+    assert.equal(doc.querySelector('#contact-form').method.toLowerCase(), 'post');
+    assert.equal(doc.querySelector('meta[name="robots"]').content, 'index, follow');
+    assert.match(await readFile(join(dir, 'robots.txt'), 'utf8'), /Sitemap:/);
+    assert.match(await readFile(join(dir, 'sitemap.xml'), 'utf8'), /hizakilabs\.com/);
+    for (const name of ['server.js', 'package.json', '.env', 'serviceAccountKey.json', '.git', '.cpanel.yml']) {
+      await assert.rejects(readFile(join(dir, name)), {code:'ENOENT'});
+    }
+    await assert.rejects(buildProductionSite(dir), /must be empty/);
+  } finally { await rm(dir, {recursive:true, force:true}); }
 });
