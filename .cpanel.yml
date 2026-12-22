@@ -1,0 +1,5 @@
+---
+# Deploy only the curated staging copy when the account owner clicks Deploy.
+deployment:
+  tasks:
+    - /bin/bash /home/hizakila/hizakilabs-reporepositories/hizakilabs/scripts/deploy-cpanel-test.sh
