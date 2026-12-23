@@ -6,8 +6,9 @@ import { sortProjects } from './catalog.js';
 import legalContent from './legal-content.json' with { type: 'json' };
 import { Editorial, editorialPaths } from './editorial.js';
 import { Music, musicPaths } from './music.js';
+import { LinkHub, hubPaths } from './link-hubs.js';
 import { element as h } from './links.js';
-export const paths = ['home.html', 'all-projects.html', ...Object.keys(legalContent), ...editorialPaths, ...musicPaths];
+export const paths = ['home.html', 'all-projects.html', ...Object.keys(legalContent), ...editorialPaths, ...musicPaths, ...hubPaths];
 
 function Head({ title, description, styles }) {
   return h('head', null,
@@ -64,4 +65,4 @@ function LegacyHome() {
   return h('html',{lang:'en'},h(Head,{title:'Welcome',description:'Explore Hizaki Labs.',styles:['styles/editorial.css']}),h('body',null,h('a',{className:'skip',href:'#main'},'Skip to content'),h('main',{id:'main'},h('section',{className:'page-hero'},h('div',{className:'wrap'},h('p',{className:'eyebrow'},'HIZAKI LABS'),h('h1',null,'Welcome ',h('em',null,'back.')),h('p',null,'Explore the studio, projects and creative work at Hizaki Labs.'),h('a',{className:'button',href:'index.html'},'Visit the homepage ↗')))),h('script',{type:'module',src:'/js/site-app.js'})));
 }
 /** Render only known routes; no runtime data is interpreted as markup. */
-export function Page({ path }) { return path === 'home.html' ? h(LegacyHome) : path === 'all-projects.html' ? h(Directory) : editorialPaths.includes(path) ? h(Editorial,{path}) : musicPaths.includes(path) ? h(Music,{path}) : h(Legal,{path}); }
+export function Page({ path }) { return hubPaths.includes(path) ? h(LinkHub,{path}) : path === 'home.html' ? h(LegacyHome) : path === 'all-projects.html' ? h(Directory) : editorialPaths.includes(path) ? h(Editorial,{path}) : musicPaths.includes(path) ? h(Music,{path}) : h(Legal,{path}); }
