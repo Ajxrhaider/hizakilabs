@@ -105,9 +105,15 @@ section[id], #work-index {scroll-margin-top: 6rem}
 #contact {background:linear-gradient(135deg,#fff 55%,#eef2ff)}
 #contact>div>div {border:1px solid #c7d2fe;box-shadow:0 20px 60px rgba(49,46,129,.08)}
 #socials {background:#e8edfa}
-#socials a {display:grid;place-items:center;width:5rem;height:5rem;border:1px solid #c7d2fe;background:#fff;border-radius:50%;font-size:2rem}
+/* Keep the text-based hubs independent from circular social-icon styling. */
+.social-hubs {display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin:0 auto 2.5rem}
+.social-hubs a {display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.85rem 1.2rem;border:1px solid #c7d2fe;border-radius:999px;background:#fff;color:#3730a3;font-size:.95rem;font-weight:700;line-height:1.4;text-decoration:none;transition:background .2s,color .2s}
+.social-hubs a:hover {background:#3730a3;color:#fff}
+.social-hubs a:focus-visible {outline:3px solid #3730a3;outline-offset:3px}
+@media(max-width:480px){.social-hubs {flex-direction:column;align-items:stretch;max-width:22rem}.social-hubs a {min-height:48px}}
+#socials .social-icons a {display:grid;place-items:center;width:5rem;height:5rem;border:1px solid #c7d2fe;background:#fff;border-radius:50%;font-size:2rem}
 @media(max-width:767px){.section-intro {grid-template-columns:1fr;gap:1.3rem}.section-intro__eyebrow {margin-bottom:0}#services article {min-height:0}#services article::before {margin-bottom:2rem}.studio-about-art {min-height:0}#about .md\:w-1\/2:last-child {text-align:left}}
-@media(prefers-reduced-motion:reduce){#services article,#projects .grid>div,#socials a {transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){#services article,#projects .grid>div,#socials .social-icons a {transition:none;transform:none}}
 .mobile-menu-icon {font-size:1.6rem;line-height:1}
 
 /* The portfolio and selected works share the original selected-work card treatment. */
