@@ -39,6 +39,22 @@ try {
     await page.locator('#project-toggle').click();
     assert.equal(await page.locator('#project-grid .work-card').count(), 6);
     assert.equal(await page.locator('#about img').getAttribute('src'), 'images/icon-512.png');
+    // Hub text links must not inherit the fixed circular icon dimensions.
+    const hubLinks = page.locator('.social-hubs a');
+    assert.equal(await hubLinks.count(), 3);
+    const boxes = await hubLinks.evaluateAll(links => links.map(link => {
+      const r = link.getBoundingClientRect();
+      const style = getComputedStyle(link);
+      return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height,
+        scrollWidth:link.scrollWidth, clientWidth:link.clientWidth, scrollHeight:link.scrollHeight, clientHeight:link.clientHeight, fontSize:parseFloat(style.fontSize)};
+    }));
+    for (const [i, box] of boxes.entries()) {
+      assert.ok(box.width > 0 && box.height >= 40 && box.scrollWidth <= box.clientWidth && box.scrollHeight <= box.clientHeight && box.fontSize < 24, `hub ${i} clipped at ${viewport.width}px`);
+      for (const other of boxes.slice(i+1)) assert.ok(box.right <= other.x || other.right <= box.x || box.bottom <= other.y || other.bottom <= box.y, `hub links overlap at ${viewport.width}px`);
+    }
+    assert.deepEqual(await hubLinks.evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/links/','/labs-links/','/john-hizaki/']);
+    const icon = await page.locator('.social-icons a').first().boundingBox();
+    assert.ok(icon && boxes.every(box => box.bottom <= icon.y), `hub links overlap social icons at ${viewport.width}px`);
     assert.equal(await page.locator('#project-grid .work-card').filter({ hasText: 'Brick Breaker' }).count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `horizontal overflow at ${viewport.width}px`);
     await page.locator('#project-search').fill('resumeaudit');
