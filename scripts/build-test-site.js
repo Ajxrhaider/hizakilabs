@@ -4,14 +4,14 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const pages = ['home', 'all-projects', 'privacy-policy', 'terms-of-service', 'legal-notice', 'cook', 'track', 'wait', 'worlds', 'studio', 'capabilities'];
+const pages = ['home', 'all-projects', 'privacy-policy', 'terms-of-service', 'legal-notice', 'cook', 'track', 'wait', 'worlds', 'studio', 'capabilities', 'links', 'labs-links', 'john-hizaki'];
 // Explicit allowlist: add assets here deliberately, rather than exposing the repository.
 const publicFiles = [
   'index.html', 'style.css', 'script.js', 'favicon.ico', 'site.webmanifest',
   ...pages.flatMap(page => [`${page}.html`, `${page}/index.html`]),
-  ...['tailwind', 'studio', 'site-react', 'editorial', 'expansion', 'legal', 'music'].map(name => `styles/${name}.css`),
+  ...['tailwind', 'studio', 'site-react', 'editorial', 'expansion', 'legal', 'music', 'link-hubs'].map(name => `styles/${name}.css`),
   'js/site-app.js', 'js/studio-app.js',
-  ...['bg.png', 'icon-512.png', 'icon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon.webp'].map(name => `images/${name}`),
+  ...['bg.png', 'icon-512.png', 'icon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon.webp', 'John Hizaki.webp'].map(name => `images/${name}`),
   ...['outnow', 'outofpucket', 'uv-oc', 'out now'].flatMap(name => [
     `${name}/index.html`, `${name}/images/${name === 'outofpucket' ? 'outofpucket.png' : 'UNdervolt - Overclock.png'}`
   ])

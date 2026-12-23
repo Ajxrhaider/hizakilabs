@@ -14,7 +14,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:catalog && npm run build:css && npm run build:studio && npm run build:site && npm run build:urls
-      - run: git diff --exit-code -- index.html home.html outnow/index.html outofpucket/index.html uv-oc/index.html "out now/index.html" all-projects.html cook.html track.html wait.html privacy-policy.html terms-of-service.html legal-notice.html worlds.html studio.html capabilities.html js/studio-app.js js/site-app.js home/index.html all-projects/index.html privacy-policy/index.html terms-of-service/index.html legal-notice/index.html cook/index.html track/index.html wait/index.html worlds/index.html studio/index.html capabilities/index.html styles/tailwind.css
+      - run: git diff --exit-code -- index.html home.html outnow/index.html outofpucket/index.html uv-oc/index.html "out now/index.html" all-projects.html cook.html track.html wait.html privacy-policy.html terms-of-service.html legal-notice.html worlds.html studio.html capabilities.html links.html labs-links.html john-hizaki.html js/studio-app.js js/site-app.js home/index.html all-projects/index.html privacy-policy/index.html terms-of-service/index.html legal-notice/index.html cook/index.html track/index.html wait/index.html worlds/index.html studio/index.html capabilities/index.html links/index.html labs-links/index.html john-hizaki/index.html styles/tailwind.css
       - run: npm test
       - run: npm run test:browser
       - run: npm audit --omit=dev

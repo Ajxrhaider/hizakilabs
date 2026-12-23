@@ -63,7 +63,7 @@ export function createApp({ store = null } = {}) {
   app.post('/api/send-email', (req, res) => res.status(501).json({ success: false, message: 'Email delivery is not configured.' }));
   app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found.' }));
   // Explicit routes avoid exposing source files in similarly named directories.
-  const cleanPages = new Set(['home','all-projects','privacy-policy','terms-of-service','legal-notice','cook','track','wait','worlds','studio','capabilities']);
+  const cleanPages = new Set(['home','all-projects','privacy-policy','terms-of-service','legal-notice','cook','track','wait','worlds','studio','capabilities','links','labs-links','john-hizaki']);
   app.use((req, res, next) => {
     const match = req.path.match(/^\/([a-z-]+)(\/)?$/);
     if (!match || !cleanPages.has(match[1])) return next();
@@ -79,7 +79,7 @@ export function createApp({ store = null } = {}) {
   });
   // Only public assets are served; repository files, credentials and archives stay private.
   app.use((req, res, next) => {
-    const safe = /^\/(?:index\.html|style\.css|script\.js|main\.css|main\.js|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest|(?:privacy-policy|terms-of-service|legal-notice|track|wait|cook|home|all-projects|worlds|studio|capabilities)\.html|(?:images|styles|js|outnow|outofpucket|uv-oc)\/[a-zA-Z0-9_./% -]*)$/i;
+    const safe = /^\/(?:index\.html|style\.css|script\.js|main\.css|main\.js|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest|(?:privacy-policy|terms-of-service|legal-notice|track|wait|cook|home|all-projects|worlds|studio|capabilities|links|labs-links|john-hizaki)\.html|(?:images|styles|js|outnow|outofpucket|uv-oc)\/[a-zA-Z0-9_./% -]*)$/i;
     // Static documents are read-only: never serve HTML for an accidental POST.
     if (!['GET', 'HEAD'].includes(req.method)) return res.set('Allow', 'GET, HEAD').sendStatus(405);
     if (req.path === '/') return res.sendFile(path.join(root, 'index.html'));
