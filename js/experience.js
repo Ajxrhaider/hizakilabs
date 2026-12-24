@@ -20,6 +20,7 @@
   launch.addEventListener('click', open);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dialog.close(); } });
   input.addEventListener('input', update);
   dialog.addEventListener('close', () => launch.focus());
   // Wait until the matching server-rendered React tree has had time to hydrate.
