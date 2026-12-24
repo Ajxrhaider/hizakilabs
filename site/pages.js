@@ -1,3 +1,4 @@
+import { Explore } from './explore.js';
 /** Shared React components for the full project directory and legal documents. */
 import { FaviconLinks } from './favicon.js';
 import React, { useEffect, useRef, useState } from 'react';
@@ -14,7 +15,7 @@ function Head({ title, description, styles }) {
   return h('head', null,
     h(FaviconLinks), h('meta', {charSet:'utf-8'}), h('meta', {name:'viewport', content:'width=device-width, initial-scale=1'}),
     h('title', null, `${title} | Hizaki Labs`), h('meta', {name:'description', content:description}),
-    styles.map(href => h('link', {key:href, rel:'stylesheet', href:`/${href}`})), h('link', {rel:'stylesheet', href:'/styles/cinematic.css?v=1'}));
+    styles.map(href => h('link', {key:href, rel:'stylesheet', href:`/${href}`})), h('link', {rel:'stylesheet', href:'/styles/cinematic.css?v=2'}));
 }
 function ProjectCard({ project }) {
   const links = [[project.url, project.url.startsWith('https://github.com/') ? 'View repository' : 'View project']];
@@ -43,7 +44,7 @@ function Directory() {
           h('div', {className:'directory-tools__sort'}, h('label', {htmlFor:'directory-sort'}, 'Sort projects'), h('select', {id:'directory-sort',value:order,onChange:e => setOrder(e.target.value)}, h('option',{value:'featured'},'Original order'), h('option',{value:'az'},'Name: A to Z'), h('option',{value:'za'},'Name: Z to A'))),
           h('p', {role:'status','aria-live':'polite'}, `${results.length} ${results.length === 1 ? 'project' : 'projects'} shown`)),
         results.length ? h('div', {className:'work-grid work-fallback'}, results.map(project => h(ProjectCard, {key:project.slug, project}))) : h('p', {className:'directory-empty'}, 'No projects found. Try another search or reset the filters.')),
-      h('script', {type:'module',src:'/js/site-app.js?v=directory-sort-1'})));
+      h(Explore),h('script',{defer:true,src:'/js/experience.js'}),h('script', {type:'module',src:'/js/site-app.js?v=directory-sort-1'})));
 }
 // Legal text remains editable content, not a substitute for jurisdiction-specific review.
 function Legal({ path }) {
@@ -58,11 +59,11 @@ function Legal({ path }) {
       h('main',{id:'main'},h('section',{className:'legal-hero'},h('p',{className:'legal-eyebrow'},'HIZAKI LABS / INFORMATION'),h('h1',null,page.title),h('p',null,'A clear overview of the policies and information for this website.')),
         h('div',{className:'legal-layout'},h('aside',{className:'legal-aside'},h('p',{className:'legal-eyebrow'},'ON THIS PAGE'),h('nav',{'aria-label':'On this page'},page.sections.map((section,index)=>h('a',{href:`#${sectionId(index)}`,key:section.title},section.title))),h('p',{className:'legal-aside-title'},'MORE INFORMATION'),h('nav',{'aria-label':'Legal documents'},policies.map(([label,href])=>h('a',{href,key:href,'aria-current':href===path?'page':undefined},label)))),
           h('article',{className:'legal-content'},page.sections.map((section,index)=>h('section',{id:sectionId(index),key:section.title},h('p',{className:'legal-number'},String(index+1).padStart(2,'0')),h('div',null,h('h2',null,section.title),h('p',null,section.text)))),h('div',{className:'legal-contact'},h('h2',null,'Questions?'),h('p',null,'Get in touch with Hizaki Labs about this page.'),h('a',{href:'index.html#contact'},'Contact us ↗'))))),
-      h('footer',{className:'legal-footer'},h('a',{href:'index.html'},'HIZAKI LABS'),h('span',null,'© ',h('span',{id:'currentYear'},year),' Hizaki Labs'),h('nav',{'aria-label':'Footer navigation'},policies.map(([label,href])=>h('a',{href,key:href},label)))),h('script',{type:'module',src:'/js/site-app.js'})));
+      h('footer',{className:'legal-footer'},h('a',{href:'index.html'},'HIZAKI LABS'),h('span',null,'© ',h('span',{id:'currentYear'},year),' Hizaki Labs'),h('nav',{'aria-label':'Footer navigation'},policies.map(([label,href])=>h('a',{href,key:href},label)))),h(Explore),h('script',{defer:true,src:'/js/experience.js'}),h('script',{type:'module',src:'/js/site-app.js'})));
 }
 // Replace the old, non-functional PHP fragment with a usable legacy entry point.
 function LegacyHome() {
-  return h('html',{lang:'en'},h(Head,{title:'Welcome',description:'Explore Hizaki Labs.',styles:['styles/editorial.css']}),h('body',null,h('a',{className:'skip',href:'#main'},'Skip to content'),h('main',{id:'main'},h('section',{className:'page-hero'},h('div',{className:'wrap'},h('p',{className:'eyebrow'},'HIZAKI LABS'),h('h1',null,'Welcome ',h('em',null,'back.')),h('p',null,'Explore the studio, projects and creative work at Hizaki Labs.'),h('a',{className:'button',href:'index.html'},'Visit the homepage ↗')))),h('script',{type:'module',src:'/js/site-app.js'})));
+  return h('html',{lang:'en'},h(Head,{title:'Welcome',description:'Explore Hizaki Labs.',styles:['styles/editorial.css']}),h('body',null,h('a',{className:'skip',href:'#main'},'Skip to content'),h('main',{id:'main'},h('section',{className:'page-hero'},h('div',{className:'wrap'},h('p',{className:'eyebrow'},'HIZAKI LABS'),h('h1',null,'Welcome ',h('em',null,'back.')),h('p',null,'Explore the studio, projects and creative work at Hizaki Labs.'),h('a',{className:'button',href:'index.html'},'Visit the homepage ↗')))),h(Explore),h('script',{defer:true,src:'/js/experience.js'}),h('script',{type:'module',src:'/js/site-app.js'})));
 }
 /** Render only known routes; no runtime data is interpreted as markup. */
 export function Page({ path }) { return hubPaths.includes(path) ? h(LinkHub,{path}) : path === 'home.html' ? h(LegacyHome) : path === 'all-projects.html' ? h(Directory) : editorialPaths.includes(path) ? h(Editorial,{path}) : musicPaths.includes(path) ? h(Music,{path}) : h(Legal,{path}); }

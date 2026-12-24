@@ -64,3 +64,35 @@ body:has(.music-kicker) .music-links a {border-radius:0;border-left:4px solid #8
 /* Narrow screens must accommodate long hub titles and header links. */
 .hub-hero h1 {overflow-wrap:anywhere}
 @media(max-width:380px){.hub-header{flex-wrap:wrap;gap:.6rem}.hub-header>a:last-child{margin-left:auto}.hub-topline{flex-wrap:wrap}}
+
+/* Explore navigation is progressively enhanced and works with keyboard or touch. */
+.explore-shell[hidden],.explore-list li[hidden],.explore-empty[hidden]{display:none!important}
+.explore-launch{position:fixed;right:1rem;bottom:1rem;z-index:45;display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;background:#312e81;color:white;border:1px solid #a5b4fc;box-shadow:0 .4rem 1.5rem #0f172a55;font:700 .8rem Inter,Arial,sans-serif;cursor:pointer}
+.explore-launch span{font-size:1.15rem;line-height:1}.explore-launch:hover{background:#4338ca}.explore-shell :focus-visible{outline:3px solid #5eead4;outline-offset:3px}
+.explore-dialog{width:min(38rem,calc(100% - 2rem));max-height:min(42rem,calc(100dvh - 2rem));padding:clamp(1.2rem,4vw,2rem);border:1px solid #818cf8;background:#10182e;color:#f8fafc;font:1rem/1.5 Inter,Arial,sans-serif;box-shadow:0 1rem 4rem #0008;overflow:auto}
+.explore-dialog::backdrop{background:#070b18d9}.explore-top{display:flex;align-items:start;justify-content:space-between;gap:1rem}.explore-kicker{font-size:.65rem;font-weight:800;letter-spacing:.14em;color:#a5b4fc}.explore-top h2{font:700 clamp(2rem,6vw,3rem)/1.05 'Space Grotesk',Inter,sans-serif;letter-spacing:-.05em;margin:.7rem 0 1.5rem}.explore-close{background:transparent;color:white;border:1px solid #818cf8;font-size:1.5rem;width:2.75rem;height:2.75rem;cursor:pointer}.explore-dialog label{display:block;font-weight:700;font-size:.8rem;margin-bottom:.5rem}.explore-dialog input{width:100%;min-height:3rem;padding:.7rem;background:#fff;color:#0f172a;border:2px solid #a5b4fc;font:inherit}.explore-count,.explore-empty{color:#cbd5e1;font-size:.8rem;margin:1rem 0}.explore-list{list-style:none;padding:0;margin:0;border-top:1px solid #475569}.explore-list a{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.8rem .3rem;border-bottom:1px solid #475569;color:#fff;text-decoration:none}.explore-list a:hover{background:#26365d}.explore-list a span{grid-column:1;font-size:.78rem;color:#cbd5e1}.explore-list a b{grid-column:2;grid-row:1 / span 2;align-self:center;color:#5eead4}
+html.studio-signal body::after{content:"✦";position:fixed;left:1rem;bottom:1rem;z-index:44;pointer-events:none;color:#a5b4fc;font-size:2rem;text-shadow:0 0 1.5rem #5eead4}html.studio-afterglow .studio-hero__art,html.studio-afterglow .hero-orbit{opacity:.8}
+@media(max-width:600px){.explore-launch{right:.75rem;bottom:.75rem;padding:.7rem .85rem}.explore-dialog{max-height:calc(100dvh - 1rem)}}
+/* Editorial FAQ complements the form without altering delivery or collecting data. */
+.studio-questions{background:#10182e;color:white;padding:clamp(4rem,8vw,8rem) 0}.studio-questions__inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}.studio-questions__eyebrow{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:#a5b4fc}.studio-questions h2{font:700 clamp(3rem,6vw,5.5rem)/.95 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:1.4rem 0}.studio-questions h2 em{font-style:normal;color:#a5b4fc}.studio-questions__inner>div>p:last-child{color:#cbd5e1;line-height:1.7}.studio-questions__list{border-top:1px solid #64748b}.studio-questions details{border-bottom:1px solid #64748b}.studio-questions summary{cursor:pointer;padding:1.4rem 2rem 1.4rem 0;font-weight:700;position:relative;list-style:none}.studio-questions summary::-webkit-details-marker{display:none}.studio-questions summary::after{content:'+';position:absolute;right:.2rem;color:#5eead4;font-size:1.4rem;top:1rem}.studio-questions details[open] summary::after{content:'−'}.studio-questions details p{color:#cbd5e1;line-height:1.7;padding-bottom:1.4rem}.studio-questions details a{color:#c7d2fe;text-decoration:underline}.studio-questions :focus-visible{outline:3px solid #5eead4;outline-offset:3px}@media(max-width:700px){.studio-questions__inner{grid-template-columns:1fr}}
+/* Site-wide section treatments preserve each page's navigation and content. */
+body:has(.studio-hero)>header{border-bottom:1px solid #c7d2fe;box-shadow:0 8px 35px #10182e12}
+body:has(.studio-hero)>header .site-header-nav a:hover{background:#eef2ff}
+.feature-deck__heading,.section-intro,.work-heading{border-bottom:1px solid #a5b4fc;padding-bottom:1.5rem}
+.feature-tile{border-top:3px solid #818cf8}.feature-tile:nth-child(2){border-top-color:#5eead4}
+#services article{transition:background .2s ease,border-color .2s ease}#services article:hover{border-top-color:#10b981}
+#portfolio .work-index{border-radius:0;background:linear-gradient(135deg,#10182e,#1d284a)}
+#portfolio .work-toolbar{border-color:#64748b}#portfolio .work-card{border-radius:0;border-top:3px solid #818cf8}
+#about{background:linear-gradient(120deg,#eef2ff,#f8fafc)}#about .studio-about-art img{border-radius:0;border:1px solid #818cf8;box-shadow:1rem 1rem 0 #c7d2fe}
+#contact{background:#f5f6fc}#contact .max-w-3xl{border:1px solid #c7d2fe;border-top:4px solid #4f46e5;border-radius:0;box-shadow:0 1.2rem 3rem #312e8114}
+#contact input,#contact textarea{border-radius:0}#contact button[type=submit]{border-radius:0}
+#socials{background:#e8ebfa}#socials .social-hubs a{border-radius:0}
+body:has(.studio-hero)>footer{border-radius:0;background:#0f172a;border-top:4px solid #4f46e5}
+body:has(.hero-orbit) .site-header,body:has(.page-hero) .site-header{border-bottom:1px solid #a5b4fc66}
+body:has(.hero-orbit) .nav-contact,body:has(.hero-orbit) .pill{border-radius:0}
+body:has(.hero-orbit) .feature-card{position:relative;overflow:hidden}body:has(.hero-orbit) .feature-card::after{content:'';position:absolute;right:-3rem;top:-4rem;width:10rem;height:10rem;border:1px solid #a5b4fc55;border-radius:50%;pointer-events:none}
+body:has(.page-hero) .site-nav a[aria-current=page]{color:#4338ca;text-decoration:underline;text-underline-offset:.4em}
+body:has(.page-hero) .card:hover{background-color:#eef2ff}body:has(.page-hero) .card--feature:hover{background-color:#3730a3}
+.legal-header,.legal-footer{border-block:1px solid #818cf866}.legal-aside nav a{padding:.3rem 0}.legal-content h2{color:#1e1b4b}
+.hub-group-heading{padding-bottom:1rem;border-bottom:1px solid #ffffff2b}.hub-card:hover{border-left-color:#5eead4}
+@media(prefers-reduced-motion:reduce){#services article{transition:none}}

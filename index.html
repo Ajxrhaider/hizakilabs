@@ -55,7 +55,7 @@
     <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="styles/studio.css?v=studio-cinematic-2">
-    <link rel="stylesheet" href="/styles/cinematic.css?v=1">
+    <link rel="stylesheet" href="/styles/cinematic.css?v=2">
     <!-- Critical navigation rules: remain correct even with stale or blocked stylesheets. -->
     <style>
         .site-header-nav { display: none; gap: clamp(.25rem, 1vw, 1rem); }
@@ -387,6 +387,18 @@
             </div>
         </section>
 
+        <!-- Short, accessible answers help visitors choose their next step. -->
+        <section class="studio-questions" aria-labelledby="questions-title">
+          <div class="container studio-questions__inner">
+            <div><p class="studio-questions__eyebrow">THE STUDIO / A LITTLE MORE DETAIL</p><h2 id="questions-title">Questions?<br><em>Start here.</em></h2><p>Find your way around the studio before starting a conversation.</p></div>
+            <div class="studio-questions__list">
+              <details><summary>What can Hizaki Labs help with?</summary><p>Explore our <a href="/capabilities/">capabilities</a> for an overview of technology, creative production and future ventures.</p></details>
+              <details><summary>Where can I see projects?</summary><p>Visit <a href="/worlds/">Worlds</a> for selected work or browse the <a href="/all-projects/">complete project directory</a>.</p></details>
+              <details><summary>How can I discuss an idea?</summary><p>Use the <a href="#contact">contact form below</a> and tell us what you have in mind.</p></details>
+            </div>
+          </div>
+        </section>
+
         <!-- ===== CONTACT SECTION ===== -->
         <section id="contact" class="py-20 md:py-32 bg-white">
             <div class="container mx-auto px-4">
@@ -521,5 +533,7 @@
             </div>
         </div>
     </footer>
+<div class="explore-shell" hidden=""><button class="explore-launch" type="button" aria-haspopup="dialog" aria-controls="explore-dialog">Explore <span aria-hidden="true">⌕</span></button><dialog class="explore-dialog" id="explore-dialog" aria-labelledby="explore-title"><div class="explore-top"><div><p class="explore-kicker">HIZAKI LABS / QUICK NAVIGATION</p><h2 id="explore-title">Where to next?</h2></div><button type="button" class="explore-close" aria-label="Close navigation">×</button></div><label for="explore-search">Find a page</label><input id="explore-search" type="search" placeholder="Search pages" autoComplete="off"/><p class="explore-count" role="status" aria-live="polite"></p><nav aria-label="Quick navigation"><ul class="explore-list"><li><a href="/"><strong>Home</strong><span>Studio overview</span><b aria-hidden="true">↗</b></a></li><li><a href="/worlds/"><strong>Worlds</strong><span>Projects and experiences</span><b aria-hidden="true">↗</b></a></li><li><a href="/studio/"><strong>Studio</strong><span>About the studio</span><b aria-hidden="true">↗</b></a></li><li><a href="/capabilities/"><strong>Capabilities</strong><span>What we do</span><b aria-hidden="true">↗</b></a></li><li><a href="/all-projects/"><strong>All projects</strong><span>Browse the directory</span><b aria-hidden="true">↗</b></a></li><li><a href="/cook/"><strong>Content</strong><span>Watch and listen</span><b aria-hidden="true">↗</b></a></li><li><a href="/track/"><strong>Music</strong><span>Releases and artists</span><b aria-hidden="true">↗</b></a></li><li><a href="/wait/"><strong>Future ventures</strong><span>Ideas in development</span><b aria-hidden="true">↗</b></a></li><li><a href="/#contact"><strong>Contact</strong><span>Start a conversation</span><b aria-hidden="true">↗</b></a></li><li><a href="/links/"><strong>All links</strong><span>Community and social links</span><b aria-hidden="true">↗</b></a></li><li><a href="/privacy-policy/"><strong>Privacy</strong><span>Privacy information</span><b aria-hidden="true">↗</b></a></li></ul></nav><p class="explore-empty" hidden="">No pages found. Try another search.</p></dialog></div>
+    <script defer src="/js/experience.js"></script>
 </body>
 </html>
