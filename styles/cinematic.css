@@ -61,3 +61,6 @@ body:has(.music-kicker) .music-links a {border-radius:0;border-left:4px solid #8
 .hub-callout,.hub-preview {border-radius:0}.hub-callout {background:#dfe3fa;color:#171c3a}.hub-callout p {color:#4338ca}.hub-callout span {color:#374151}
 @media(max-width:700px){body:has(.hero-orbit) .hero {min-height:37rem;background-position:60% center}body:has(.music-kicker) main {display:block;text-align:left}body:has(.music-kicker) main img {width:min(75vw,21rem);margin-bottom:2rem}.directory-main.work-index {padding:2rem 1rem}.studio-hero__content {padding-left:1.25rem;padding-right:1.25rem}}
 @media(prefers-reduced-motion:reduce){.studio-manifesto__index a {transition:none}.studio-manifesto__index a:hover{padding-left:0}}
+/* Narrow screens must accommodate long hub titles and header links. */
+.hub-hero h1 {overflow-wrap:anywhere}
+@media(max-width:380px){.hub-header{flex-wrap:wrap;gap:.6rem}.hub-header>a:last-child{margin-left:auto}.hub-topline{flex-wrap:wrap}}
