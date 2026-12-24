@@ -96,3 +96,5 @@ body:has(.page-hero) .card:hover{background-color:#eef2ff}body:has(.page-hero) .
 .legal-header,.legal-footer{border-block:1px solid #818cf866}.legal-aside nav a{padding:.3rem 0}.legal-content h2{color:#1e1b4b}
 .hub-group-heading{padding-bottom:1rem;border-bottom:1px solid #ffffff2b}.hub-card:hover{border-left-color:#5eead4}
 @media(prefers-reduced-motion:reduce){#services article{transition:none}}
+/* Closed native dialogs stay hidden even when other site styles set display. */
+.explore-dialog:not([open]){display:none}

@@ -27,7 +27,7 @@ try {
     assert.equal(await page.locator('.explore-list li:visible').count(), 1);
     assert.equal(await page.locator('.explore-list li:visible a').getAttribute('href'), '/worlds/');
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('#explore-dialog').isVisible(), false);
+    await page.locator('#explore-dialog').waitFor({state:'hidden'});
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('explore-launch')), true);
     assert.equal(await page.locator('.studio-manifesto__index a').count(), 3);
     assert.equal(await page.locator('#manifesto-title').isVisible(), true);
