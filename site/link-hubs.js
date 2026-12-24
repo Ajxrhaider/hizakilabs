@@ -57,7 +57,7 @@ function MusicPreview() {
 export function LinkHub({path}) {
   const page = hubs[path];
   const nav = [['/links/','All links','links.html'],['/labs-links/','Hizaki Labs','labs-links.html'],['/john-hizaki/','John Hizaki','john-hizaki.html']];
-  return h('html',{lang:'en'},h('head',null,h(FaviconLinks),h('meta',{charSet:'utf-8'}),h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}),h('title',null,`${page.name} links | Hizaki Labs`),h('meta',{name:'description',content:page.intro}),h('meta',{name:'theme-color',content:'#111329'}),h('link',{rel:'stylesheet',href:'/styles/link-hubs.css'}),h('link',{rel:'stylesheet',href:'/styles/cinematic.css?v=2'})),
+  return h('html',{lang:'en'},h('head',null,h(FaviconLinks),h('meta',{charSet:'utf-8'}),h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}),h('title',null,`${page.name} links | Hizaki Labs`),h('meta',{name:'description',content:page.intro}),h('meta',{name:'theme-color',content:'#111329'}),h('link',{rel:'stylesheet',href:'/styles/link-hubs.css'}),h('link',{rel:'stylesheet',href:'/styles/cinematic.css?v=3'})),
     h('body',{className:'hub-page'},h('a',{className:'hub-skip',href:'#main'},'Skip to content'),
       h('header',{className:'hub-header'},h('a',{className:'hub-brand',href:'/'},h('img',{src:'/images/icon.webp',alt:'',width:34,height:34}),'HIZAKI LABS'),h('a',{href:'/'},'Visit the website ↗')),
       h('main',{id:'main',className:'hub-main'},h('div',{className:'hub-topline'},h('span',null,page.label),h(Share)),
@@ -67,5 +67,5 @@ export function LinkHub({path}) {
         path !== 'labs-links.html' && h(MusicPreview),
         h('aside',{className:'hub-callout'},h('p',null,'THERE’S MORE TO EXPLORE'),h('h2',null,'Ideas in motion.'),h('span',null,'See the projects, worlds and stories behind the links.'),h('a',{href:'/worlds/'},'Explore the worlds ↗'))),
       h('footer',{className:'hub-footer'},h('a',{href:'/'},'HIZAKI LABS'),h('span',null,'Technology. Creativity. Community.'),h('a',{href:'/privacy-policy/'},'Privacy')),
-      h(Explore),h('script',{defer:true,src:'/js/experience.js'}),h('script',{type:'module',src:'/js/site-app.js?v=link-hubs-1'})));
+      h(Explore),h('script',{defer:true,src:'/js/experience.js?v=2'}),h('script',{type:'module',src:'/js/site-app.js?v=link-hubs-1'})));
 }

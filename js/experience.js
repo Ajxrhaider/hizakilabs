@@ -34,19 +34,24 @@
     scene.setAttribute('aria-labelledby', 'studio-moment-title');
     scene.setAttribute('aria-describedby', 'studio-moment-description');
     scene.innerHTML = `<div class="studio-moment__frame">
-      <div class="studio-moment__top"><span>HIZAKI LABS / UNKNOWN SECTOR</span><button type="button" class="studio-moment__close" aria-label="Close">×</button></div>
+      <div class="studio-moment__top"><span>HIZAKI LABS / CLASSIFIED TRANSMISSION</span><button type="button" class="studio-moment__close" aria-label="Close">×</button></div>
       <div class="studio-moment__grid" aria-hidden="true"></div>
-      <div class="studio-moment__content"><p class="studio-moment__signal">✦ &nbsp; SIGNAL DETECTED &nbsp; / &nbsp; PLAYER 01</p>
-      <h2 id="studio-moment-title">YOU FOUND<br><em>THE BACKDOOR.</em></h2>
-      <p class="studio-moment__lead">Achievement unlocked: <strong>professionally curious.</strong></p>
-      <p id="studio-moment-description">No systems were hacked. No timelines were harmed. But somewhere in the multiverse, a developer just whispered: “they actually did it.”</p>
-      <div class="studio-moment__terminal" aria-label="Mission status"><span>✳ CURIOSITY.EXE</span><span>STATUS / LEGENDARY</span></div>
+      <div class="studio-moment__orb" aria-hidden="true"><span>✳</span></div>
+      <div class="studio-moment__content"><p class="studio-moment__signal">✦ &nbsp; SECRET LEVEL UNLOCKED &nbsp; / &nbsp; PLAYER 01</p>
+      <h2 id="studio-moment-title">REALITY<br><em>HAS LEFT<br>THE CHAT.</em></h2>
+      <p class="studio-moment__lead">Achievement unlocked: <strong>professional button masher.</strong></p>
+      <p id="studio-moment-description">You found the secret. Somewhere, a developer is dramatically removing sunglasses. Somewhere else, a rubber duck nods in approval.</p>
+      <div class="studio-moment__terminal" aria-label="Mission status"><span>✳ CURIOSITY.EXE</span><span>POWER LEVEL / UNREASONABLY HIGH</span></div>
+      <div class="studio-moment__actions"><button type="button" class="studio-moment__bonus" aria-expanded="false" aria-controls="studio-moment-extra">One more thing ✳</button>
       <button type="button" class="studio-moment__return">Return to reality <span aria-hidden="true">↗</span></button></div>
-      <div class="studio-moment__footer"><span>THANKS FOR EXPLORING</span><span>CONTINUE? ALWAYS.</span></div></div>`;
+      <p class="studio-moment__extra" id="studio-moment-extra" hidden>Plot twist: the real cheat code was touching grass. Just kidding. Deploy on Friday. ✨</p></div>
+      <div class="studio-moment__footer"><span>THANKS FOR EXPLORING / HIZAKI LABS</span><span>CONTINUE? ALWAYS.</span></div></div>`;
     document.body.append(scene);
     const dismiss = () => scene.close();
     scene.querySelector('.studio-moment__close').addEventListener('click', dismiss);
     scene.querySelector('.studio-moment__return').addEventListener('click', dismiss);
+    const bonusButton = scene.querySelector('.studio-moment__bonus');
+    bonusButton.addEventListener('click', () => { const extra = scene.querySelector('.studio-moment__extra'); extra.hidden = !extra.hidden; bonusButton.setAttribute('aria-expanded', String(!extra.hidden)); });
     scene.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dismiss(); } });
     scene.addEventListener('close', () => { scene.remove(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus(); }, {once:true});
     try { scene.showModal(); scene.querySelector('.studio-moment__return').focus(); } catch { scene.remove(); }
