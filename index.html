@@ -54,7 +54,7 @@
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="styles/studio.css?v=social-links-1">
+    <link rel="stylesheet" href="styles/studio.css?v=studio-cinematic-2">
     <!-- Critical navigation rules: remain correct even with stale or blocked stylesheets. -->
     <style>
         .site-header-nav { display: none; gap: clamp(.25rem, 1vw, 1rem); }
@@ -133,8 +133,10 @@
         <!-- ===== HERO SECTION ===== -->
         <section id="home" class="studio-hero" aria-labelledby="hero-title">
             <div class="studio-hero__image" aria-hidden="true"></div>
+            <div class="studio-hero__art" aria-hidden="true"><span>H / L</span></div>
             <div class="studio-hero__content container">
                 <p class="studio-eyebrow"><span></span> INDEPENDENT STUDIO · ABUJA &amp; BEYOND</p>
+                <p class="studio-hero__chapter">HIZAKI LABS <span> / </span> A WORLD OF IDEAS</p>
                 <h1 id="hero-title">Ideas into<br><em>experiences.</em></h1>
                 <p class="studio-hero__intro">Technology, creativity and games — built with curiosity and made to move people forward.</p>
                 <div class="studio-actions">
@@ -148,6 +150,21 @@
         <aside class="studio-announcement" aria-label="Music release">
             <div class="container"><p><strong>UNdervolt – Overclock</strong> <span>· Music from John Hizaki</span></p><a href="/outnow/">Explore the release <span aria-hidden="true">↗</span></a></div>
         </aside>
+
+        <!-- A browsable feature deck, using only the studio’s existing artwork. -->
+        <section class="feature-deck" aria-labelledby="feature-deck-title">
+            <div class="container feature-deck__inner">
+                <div class="feature-deck__heading">
+                    <div><p class="feature-deck__eyebrow">EXPLORE HIZAKI LABS / 01 — 03</p><h2 id="feature-deck-title">Find your <em>next world.</em></h2></div>
+                    <a href="/worlds/">Explore all worlds <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="feature-deck__grid">
+                    <a class="feature-tile feature-tile--worlds" href="/worlds/"><span class="feature-tile__number">01 / WORLDS</span><span class="feature-tile__body"><strong>Ideas with<br>room to grow.</strong><span>Explore our projects <b aria-hidden="true">↗</b></span></span></a>
+                    <a class="feature-tile feature-tile--music" href="/outnow/"><span class="feature-tile__number">02 / MUSIC</span><span class="feature-tile__body"><strong>UNdervolt<br>Overclock</strong><span>Explore the release <b aria-hidden="true">↗</b></span></span></a>
+                    <a class="feature-tile feature-tile--studio" href="/studio/"><span class="feature-tile__number">03 / THE STUDIO</span><span class="feature-tile__body"><strong>Made with<br>curiosity.</strong><span>Meet the studio <b aria-hidden="true">↗</b></span></span></a>
+                </div>
+            </div>
+        </section>
 
         <!-- An editorial bridge to the studio's existing work and services. -->
         <section class="studio-manifesto" aria-labelledby="manifesto-title">
