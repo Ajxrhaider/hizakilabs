@@ -21,6 +21,14 @@ try {
     await page.goto(origin, { waitUntil: 'load' });
     assert.equal(await page.locator('head link[rel=icon][sizes="32x32"]').getAttribute('href'), '/images/favicon-32.png?v=2');
     await page.locator('#project-grid .work-card').first().waitFor();
+    // Verify quick navigation works by keyboard and touch without replacing existing links.
+    await page.locator('.explore-launch').click();
+    await page.locator('#explore-search').fill('worlds');
+    assert.equal(await page.locator('.explore-list li:visible').count(), 1);
+    assert.equal(await page.locator('.explore-list li:visible a').getAttribute('href'), '/worlds/');
+    await page.keyboard.press('Escape');
+    await page.locator('#explore-dialog').waitFor({state:'hidden'});
+    assert.equal(await page.evaluate(() => document.activeElement.classList.contains('explore-launch')), true);
     assert.equal(await page.locator('.studio-manifesto__index a').count(), 3);
     assert.equal(await page.locator('#manifesto-title').isVisible(), true);
     assert.equal(await page.locator('#projects .work-card:visible').count(), 6);
@@ -115,7 +123,7 @@ try {
         assert.equal(await page.locator('.feature-card').count(), 1);
         assert.equal(await page.locator('.feature-card').getAttribute('class'), 'feature-card feature-2');
         assert.equal(await page.locator('.feature-card .card-top span').last().textContent(), '02');
-        assert.match(await page.locator('[role="status"]').textContent(), /1 of 3/);
+        assert.match(await page.locator('.studio-search [role="status"]').textContent(), /1 of 3/);
         await search.fill('not-a-project');
         assert.equal(await page.locator('.feature-card').count(), 0);
         assert.match(await page.locator('.studio-empty').textContent(), /no selected projects/i);
@@ -131,7 +139,7 @@ try {
     // The sitewide visual system must load on every page family without clipping.
     for (const path of ['home/', 'cook/', 'track/', 'wait/', 'privacy-policy/', 'terms-of-service/', 'legal-notice/', 'links/', 'labs-links/', 'john-hizaki/', 'outnow/', 'outofpucket/', 'uv-oc/']) {
       await page.goto(`${origin}/${path}`, {waitUntil:'load'});
-      assert.equal(await page.locator('link[href="/styles/cinematic.css?v=1"]').count(), 1, `${path}: shared style missing`);
+      assert.equal(await page.locator('link[href="/styles/cinematic.css?v=2"]').count(), 1, `${path}: shared style missing`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path}: horizontal overflow at ${viewport.width}px`);
       assert.equal(await page.locator('main h1').count(), 1, `${path}: missing page heading`);
     }

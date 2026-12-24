@@ -8,7 +8,7 @@ import { buildTestSite, buildProductionSite } from '../scripts/build-test-site.j
 
 const pages = ['index.html','home.html','worlds.html','studio.html','capabilities.html','all-projects.html','cook.html','track.html','wait.html','legal-notice.html','privacy-policy.html','terms-of-service.html','links.html','labs-links.html','john-hizaki.html','outnow/index.html','outofpucket/index.html','uv-oc/index.html','out now/index.html'];
 test('every public page loads the shared cinematic design', async () => {
-  for (const page of pages) assert.match(await readFile(page, 'utf8'), /\/styles\/cinematic\.css\?v=1/, page);
+  for (const page of pages) assert.match(await readFile(page, 'utf8'), /\/styles\/cinematic\.css\?v=2/, page);
 });
 test('both deployment packages include the shared design', async () => {
   for (const build of [buildTestSite, buildProductionSite]) {
