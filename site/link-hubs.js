@@ -56,7 +56,7 @@ function MusicPreview() {
 export function LinkHub({path}) {
   const page = hubs[path];
   const nav = [['/links/','All links','links.html'],['/labs-links/','Hizaki Labs','labs-links.html'],['/john-hizaki/','John Hizaki','john-hizaki.html']];
-  return h('html',{lang:'en'},h('head',null,h(FaviconLinks),h('meta',{charSet:'utf-8'}),h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}),h('title',null,`${page.name} links | Hizaki Labs`),h('meta',{name:'description',content:page.intro}),h('meta',{name:'theme-color',content:'#111329'}),h('link',{rel:'stylesheet',href:'/styles/link-hubs.css'})),
+  return h('html',{lang:'en'},h('head',null,h(FaviconLinks),h('meta',{charSet:'utf-8'}),h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}),h('title',null,`${page.name} links | Hizaki Labs`),h('meta',{name:'description',content:page.intro}),h('meta',{name:'theme-color',content:'#111329'}),h('link',{rel:'stylesheet',href:'/styles/link-hubs.css'}),h('link',{rel:'stylesheet',href:'/styles/cinematic.css?v=1'})),
     h('body',{className:'hub-page'},h('a',{className:'hub-skip',href:'#main'},'Skip to content'),
       h('header',{className:'hub-header'},h('a',{className:'hub-brand',href:'/'},h('img',{src:'/images/icon.webp',alt:'',width:34,height:34}),'HIZAKI LABS'),h('a',{href:'/'},'Visit the website ↗')),
       h('main',{id:'main',className:'hub-main'},h('div',{className:'hub-topline'},h('span',null,page.label),h(Share)),

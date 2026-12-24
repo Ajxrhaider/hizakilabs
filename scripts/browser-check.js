@@ -128,6 +128,13 @@ try {
       }
       assert.deepEqual(errors, []);
     }
+    // The sitewide visual system must load on every page family without clipping.
+    for (const path of ['home/', 'cook/', 'track/', 'wait/', 'privacy-policy/', 'terms-of-service/', 'legal-notice/', 'links/', 'labs-links/', 'john-hizaki/', 'outnow/', 'outofpucket/', 'uv-oc/']) {
+      await page.goto(`${origin}/${path}`, {waitUntil:'load'});
+      assert.equal(await page.locator('link[href="/styles/cinematic.css?v=1"]').count(), 1, `${path}: shared style missing`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path}: horizontal overflow at ${viewport.width}px`);
+      assert.equal(await page.locator('main h1').count(), 1, `${path}: missing page heading`);
+    }
     // Exercise the React directory and its reset across desktop and mobile.
     await page.goto(`${origin}/all-projects/`, { waitUntil: 'load' });
     await page.locator('#directory-search').waitFor();

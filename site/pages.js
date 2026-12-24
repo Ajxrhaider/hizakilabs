@@ -14,7 +14,7 @@ function Head({ title, description, styles }) {
   return h('head', null,
     h(FaviconLinks), h('meta', {charSet:'utf-8'}), h('meta', {name:'viewport', content:'width=device-width, initial-scale=1'}),
     h('title', null, `${title} | Hizaki Labs`), h('meta', {name:'description', content:description}),
-    styles.map(href => h('link', {key:href, rel:'stylesheet', href:`/${href}`})));
+    styles.map(href => h('link', {key:href, rel:'stylesheet', href:`/${href}`})), h('link', {rel:'stylesheet', href:'/styles/cinematic.css?v=1'}));
 }
 function ProjectCard({ project }) {
   const links = [[project.url, project.url.startsWith('https://github.com/') ? 'View repository' : 'View project']];
