@@ -34,7 +34,7 @@
     scene.setAttribute('aria-labelledby', 'studio-moment-title');
     scene.setAttribute('aria-describedby', 'studio-moment-description');
     scene.innerHTML = `<div class="studio-moment__frame">
-      <div class="studio-moment__top"><span>HIZAKI LABS / CLASSIFIED TRANSMISSION</span><button type="button" class="studio-moment__close" aria-label="Close">×</button></div>
+      <div class="studio-moment__top"><span>HIZAKI LABS / CLASSIFIED TRANSMISSION</span><button type="button" class="studio-moment__close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
       <div class="studio-moment__grid" aria-hidden="true"></div>
       <div class="studio-moment__orb" aria-hidden="true"><span>✳</span></div>
       <div class="studio-moment__content"><p class="studio-moment__signal">✦ &nbsp; SECRET LEVEL UNLOCKED &nbsp; / &nbsp; PLAYER 01</p>

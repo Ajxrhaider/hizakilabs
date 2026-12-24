@@ -32,6 +32,11 @@ try {
     // Check the unobtrusive keyboard interaction and its focus recovery.
     for (const key of ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']) await page.keyboard.press(key);
     assert.equal(await page.locator('.studio-moment').isVisible(), true);
+    const closeGeometry = await page.locator('.studio-moment__close').evaluate(button => {
+      const outer = button.getBoundingClientRect(), inner = button.querySelector('svg').getBoundingClientRect();
+      return {dx:Math.abs((outer.left + outer.right - inner.left - inner.right) / 2), dy:Math.abs((outer.top + outer.bottom - inner.top - inner.bottom) / 2)};
+    });
+    assert.ok(closeGeometry.dx < 1 && closeGeometry.dy < 1, 'close icon should be centered');
     assert.equal(await page.locator('.studio-moment__return').evaluate(el => document.activeElement === el), true);
     await page.locator('.studio-moment__bonus').click();
     assert.equal(await page.locator('.studio-moment__bonus').getAttribute('aria-expanded'), 'true');
@@ -154,7 +159,7 @@ try {
     // The sitewide visual system must load on every page family without clipping.
     for (const path of ['home/', 'cook/', 'track/', 'wait/', 'privacy-policy/', 'terms-of-service/', 'legal-notice/', 'links/', 'labs-links/', 'john-hizaki/', 'outnow/', 'outofpucket/', 'uv-oc/']) {
       await page.goto(`${origin}/${path}`, {waitUntil:'load'});
-      assert.equal(await page.locator('link[href="/styles/cinematic.css?v=3"]').count(), 1, `${path}: shared style missing`);
+      assert.equal(await page.locator('link[href="/styles/cinematic.css?v=4"]').count(), 1, `${path}: shared style missing`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path}: horizontal overflow at ${viewport.width}px`);
       assert.equal(await page.locator('main h1').count(), 1, `${path}: missing page heading`);
     }
