@@ -29,6 +29,18 @@ try {
     await page.keyboard.press('Escape');
     await page.locator('#explore-dialog').waitFor({state:'hidden'});
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('explore-launch')), true);
+    // Check the unobtrusive keyboard interaction and its focus recovery.
+    for (const key of ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']) await page.keyboard.press(key);
+    assert.equal(await page.locator('.studio-moment').isVisible(), true);
+    assert.equal(await page.locator('.studio-moment__return').isFocused(), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.studio-moment').count(), 0);
+    assert.equal(await page.evaluate(() => document.activeElement.classList.contains('explore-launch')), true);
+    // Typing in a form field must never activate page shortcuts.
+    await page.locator('#subject').focus();
+    for (const key of ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']) await page.keyboard.press(key);
+    assert.equal(await page.locator('.studio-moment').count(), 0);
+    await page.locator('#subject').fill('');
     assert.equal(await page.locator('.studio-manifesto__index a').count(), 3);
     assert.equal(await page.locator('#manifesto-title').isVisible(), true);
     assert.equal(await page.locator('#projects .work-card:visible').count(), 6);

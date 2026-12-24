@@ -25,6 +25,32 @@
   dialog.addEventListener('close', () => launch.focus());
   // Wait until the matching server-rendered React tree has had time to hydrate.
   window.addEventListener('load', () => setTimeout(() => { shell.hidden = false; }, 300), {once:true});
+  // A private, self-contained moment; no media, network calls or persistent state.
+  function showStudioMoment() {
+    if (document.querySelector('.studio-moment') || document.querySelector('dialog[open], [role="dialog"][aria-modal="true"][aria-hidden="false"]')) return;
+    const previous = document.activeElement;
+    const scene = document.createElement('dialog');
+    scene.className = 'studio-moment';
+    scene.setAttribute('aria-labelledby', 'studio-moment-title');
+    scene.setAttribute('aria-describedby', 'studio-moment-description');
+    scene.innerHTML = `<div class="studio-moment__frame">
+      <div class="studio-moment__top"><span>HIZAKI LABS / UNKNOWN SECTOR</span><button type="button" class="studio-moment__close" aria-label="Close">×</button></div>
+      <div class="studio-moment__grid" aria-hidden="true"></div>
+      <div class="studio-moment__content"><p class="studio-moment__signal">✦ &nbsp; SIGNAL DETECTED &nbsp; / &nbsp; PLAYER 01</p>
+      <h2 id="studio-moment-title">YOU FOUND<br><em>THE BACKDOOR.</em></h2>
+      <p class="studio-moment__lead">Achievement unlocked: <strong>professionally curious.</strong></p>
+      <p id="studio-moment-description">No systems were hacked. No timelines were harmed. But somewhere in the multiverse, a developer just whispered: “they actually did it.”</p>
+      <div class="studio-moment__terminal" aria-label="Mission status"><span>✳ CURIOSITY.EXE</span><span>STATUS / LEGENDARY</span></div>
+      <button type="button" class="studio-moment__return">Return to reality <span aria-hidden="true">↗</span></button></div>
+      <div class="studio-moment__footer"><span>THANKS FOR EXPLORING</span><span>CONTINUE? ALWAYS.</span></div></div>`;
+    document.body.append(scene);
+    const dismiss = () => scene.close();
+    scene.querySelector('.studio-moment__close').addEventListener('click', dismiss);
+    scene.querySelector('.studio-moment__return').addEventListener('click', dismiss);
+    scene.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dismiss(); } });
+    scene.addEventListener('close', () => { scene.remove(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus(); }, {once:true});
+    try { scene.showModal(); scene.querySelector('.studio-moment__return').focus(); } catch { scene.remove(); }
+  }
   const keys = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   const bonus = ['h','i','z','a','k','i'];
   let sequence = [], letters = [];
@@ -34,7 +60,7 @@
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     sequence.push(key); sequence = sequence.slice(-keys.length);
     letters.push(key); letters = letters.slice(-bonus.length);
-    if (sequence.join('|') === keys.join('|')) { document.documentElement.classList.toggle('studio-signal'); sequence = []; }
+    if (sequence.join('|') === keys.join('|')) { showStudioMoment(); sequence = []; }
     if (letters.join('|') === bonus.join('|')) { document.documentElement.classList.toggle('studio-afterglow'); letters = []; }
   });
 })();
