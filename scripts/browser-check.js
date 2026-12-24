@@ -34,7 +34,7 @@ try {
     assert.equal(await page.locator('.studio-moment').isVisible(), true);
     assert.equal(await page.locator('.studio-moment__return').evaluate(el => document.activeElement === el), true);
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.studio-moment').count(), 0);
+    await page.locator('.studio-moment').waitFor({state:'detached'});
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('explore-launch')), true);
     // Typing in a form field must never activate page shortcuts.
     await page.locator('#subject').focus();
