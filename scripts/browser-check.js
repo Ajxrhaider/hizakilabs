@@ -123,7 +123,7 @@ try {
         assert.equal(await page.locator('.feature-card').count(), 1);
         assert.equal(await page.locator('.feature-card').getAttribute('class'), 'feature-card feature-2');
         assert.equal(await page.locator('.feature-card .card-top span').last().textContent(), '02');
-        assert.match(await page.locator('[role="status"]').textContent(), /1 of 3/);
+        assert.match(await page.locator('.studio-search [role="status"]').textContent(), /1 of 3/);
         await search.fill('not-a-project');
         assert.equal(await page.locator('.feature-card').count(), 0);
         assert.match(await page.locator('.studio-empty').textContent(), /no selected projects/i);
