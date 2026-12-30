@@ -4,11 +4,21 @@ The public site is static HTML, CSS and JavaScript. GitHub Pages publishes it; t
 
 ## Develop and test
 
-Use Node.js 24.15 or newer:
+Install Node.js 24.15 or newer (including npm), then open a terminal in the repository folder:
 
 ```sh
-npm ci
-npm start                  # http://localhost:3000
+cd /path/to/hizakilabs     # replace with your checkout path
+npm ci                     # install the locked dependencies; run again after they change
+npm start                  # leave this terminal running
+```
+
+Open **http://localhost:3000/** on the same computer. Press **Ctrl+C** in the terminal to stop the server. On Windows, use `cd C:\path\to\hizakilabs` in PowerShell instead. If port 3000 is occupied, set `PORT` before starting, for example `PORT=3001 npm start` on macOS/Linux or `$env:PORT=3001; npm start` in PowerShell. The server listens on all network interfaces, so other devices on the same network may be able to access it; use a trusted network or a firewall.
+
+The site can be viewed without Firebase credentials. Its homepage contact form uses the configured external Formspree endpoint, so submitting it may send a real message. The separate Node API requires Firestore configuration to save messages; without it, it reports storage unavailable rather than pretending to succeed.
+
+To run checks from the same folder:
+
+```sh
 npm test                   # server, catalog and DOM tests
 npm run test:browser       # Chromium responsive and no-JavaScript smoke tests
 npm audit
@@ -27,7 +37,7 @@ Commit `index.html` and `styles/tailwind.css` when their generated content chang
 
 ## Contact and deployment
 
-The GitHub Pages workflow builds and publishes only the explicit public-file allowlist from `scripts/build-test-site.js`; it does not publish the repository checkout. Run `npm run build:production-site` to inspect that package before deploying, and add new public assets to the allowlist deliberately. Legacy files outside the allowlist are not published by this workflow.
+The GitHub Pages workflow builds and publishes only the explicit public-file allowlist from `scripts/build-test-site.js`; it does not publish the repository checkout. Run `npm run build:production-site` to inspect that package before deploying, and add new public assets to the allowlist deliberately. The optional Node server uses the same allowlist and does not expose unrelated files in the images or source directories. Legacy files outside the allowlist are not published by this workflow.
 
 The homepage uses its existing Formspree form. The separate `/api/submit-form` endpoint stores submissions in Firestore only when `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` are configured; see `.env.example`. It returns an error when storage is unavailable. `/api/send-email` is not implemented and returns 501. Deploy the API behind a reverse proxy with TLS and rate limiting before exposing it publicly. GitHub Pages serves static files only and does not run the API. Never publish credentials or private archives.
 

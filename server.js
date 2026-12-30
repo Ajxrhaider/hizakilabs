@@ -5,6 +5,7 @@ import { rateLimit } from 'express-rate-limit';
 import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { publicFiles } from './scripts/build-test-site.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -63,15 +64,10 @@ export function createApp({ store = null } = {}) {
   // Never report delivery for the old endpoint: no mail provider is configured here.
   app.post('/api/send-email', (req, res) => res.status(501).json({ success: false, message: 'Email delivery is not configured.' }));
   app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found.' }));
-  // Keep the identified superseded artwork out of the optional Node site's public URLs.
-  // Originals remain in the checkout/history for recovery, but are not public assets.
-  const retiredArtwork = new Set([
-    'ajxrhaider.jpg','ajxrhaider.png','asura.png','favicon.svg',
-    'hizaki labs.png','hizaki labs wide.png','icon.ico','icon.jpg','icon.png','icon.svg','icon.webp',
-    'john hizaki.ico','john hizaki.jpg','john hizaki.png','john hizaki.svg','john hizaki.webp','john hizaki. webp',
-    'labs.ico','labs.jpg','labs.png','labs.svg','mini.jpg','mini.png','mini 2.jpg','mini 2.png',
-    'new me.jpg','new me.png','new me (1).jpg','old.jpg','old.png','old.svg','bg.png'
-  ]);
+  // Match the curated deployment package instead of exposing whole directories.
+  // Include the production crawl files, which are added separately by the builder.
+  const publicPaths = new Set([...publicFiles, 'robots.txt', 'sitemap.xml'].map(file => `/${file}`));
+  const albumDirectories = new Set(['/outnow/', '/outofpucket/', '/uv-oc/', '/out now/']);
   // Explicit routes avoid exposing source files in similarly named directories.
   const cleanPages = new Set(['home','all-projects','privacy-policy','terms-of-service','legal-notice','cook','track','wait','worlds','studio','capabilities','links','labs-links','john-hizaki']);
   app.use((req, res, next) => {
@@ -89,18 +85,17 @@ export function createApp({ store = null } = {}) {
   });
   // Only public assets are served; repository files, credentials and archives stay private.
   app.use((req, res, next) => {
-    const safe = /^\/(?:index\.html|style\.css|script\.js|main\.css|main\.js|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest|(?:privacy-policy|terms-of-service|legal-notice|track|wait|cook|home|all-projects|worlds|studio|capabilities|links|labs-links|john-hizaki)\.html|(?:images|styles|js|outnow|outofpucket|uv-oc|out now)\/[a-zA-Z0-9_./% -]*)$/i;
     // Static documents are read-only: never serve HTML for an accidental POST.
     if (!['GET', 'HEAD'].includes(req.method)) return res.set('Allow', 'GET, HEAD').sendStatus(405);
     if (req.path === '/') return res.sendFile(path.join(root, 'index.html'));
-    // express.static decodes the URL before resolving it. Validate the same
-    // decoded path so encoded separators or dot segments cannot escape an
-    // allowed asset directory and expose private files elsewhere in the repo.
+    // Validate the same decoded path express.static will resolve. Only the exact
+    // named public files and known album index directories may reach it.
     let decodedPath;
     try { decodedPath = decodeURIComponent(req.path); } catch { return res.sendStatus(404); }
-    if (decodedPath.includes('\\') || !safe.test(decodedPath) || decodedPath.split('/').some(part => part.startsWith('.'))) return res.sendStatus(404);
-    const parts = decodedPath.toLowerCase().split('/');
-    if (parts.at(-2) === 'images' && retiredArtwork.has(parts.at(-1))) return res.sendStatus(404);
+    if (albumDirectories.has(`${decodedPath}/`)) {
+      return res.redirect(308, `${req.path}/${new URL(req.originalUrl, 'http://localhost').search}`);
+    }
+    if (!publicPaths.has(decodedPath) && !albumDirectories.has(decodedPath)) return res.sendStatus(404);
     return next();
   }, express.static(root, { dotfiles: 'deny', index: 'index.html', fallthrough: false }));
   app.use((err, req, res, next) => {
