@@ -67,5 +67,5 @@ export function LinkHub({path}) {
         path !== 'labs-links.html' && h(MusicPreview),
         h('aside',{className:'hub-callout'},h('p',null,'THERE’S MORE TO EXPLORE'),h('h2',null,'Ideas in motion.'),h('span',null,'See the projects, worlds and stories behind the links.'),h('a',{href:'/worlds/'},'Explore the worlds ↗'))),
       h('footer',{className:'hub-footer'},h('a',{href:'/'},'HIZAKI LABS'),h('span',null,'Technology. Creativity. Community.'),h('a',{href:'/privacy-policy/'},'Privacy')),
-      h(Explore),h('script',{defer:true,src:'/js/experience.js?v=3'}),h('script',{type:'module',src:'/js/site-app.js?v=skillpath-4'})));
+      h(Explore),h('script',{defer:true,src:'/js/experience.js?v=4'}),h('script',{type:'module',src:'/js/site-app.js?v=skillpath-4'})));
 }

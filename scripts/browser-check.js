@@ -26,6 +26,9 @@ try {
     await page.locator('#explore-search').fill('worlds');
     assert.equal(await page.locator('.explore-list li:visible').count(), 1);
     assert.equal(await page.locator('.explore-list li:visible a').getAttribute('href'), '/worlds/');
+    await page.locator('#explore-search').fill('EXPERIENCES worlds');
+    assert.equal(await page.locator('.explore-list li:visible').count(), 1);
+    assert.equal(await page.locator('.explore-list li:visible a').getAttribute('href'), '/worlds/');
     await page.keyboard.press('Escape');
     await page.locator('#explore-dialog').waitFor({state:'hidden'});
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('explore-launch')), true);
