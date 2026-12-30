@@ -8,8 +8,10 @@ import { projects, filterProjects, repositoryNames } from '../js/projects.js';
 test('retains original domains and includes all real selected works exactly once', () => {
   const expected = 'why gcc ccai co cover ec reword ea fc if jb logic mp meals os pastt ri rw resumeaudit rgt rpt s17s sr te th tk wt xg'.split(' ').map(slug => `https://${slug}.hizakilabs.com/`);
   for (const url of expected) assert.ok(projects.some(project => project.url === url), url);
-  for (const slug of ['bb', 'svg', 'autotest', 'trauma', 'resumeaudit']) assert.equal(projects.filter(project => project.slug === slug).length, 1);
+  for (const slug of ['bb', 'skillpath', 'autotest', 'trauma', 'resumeaudit']) assert.equal(projects.filter(project => project.slug === slug).length, 1);
   assert.equal(new Set(projects.map(project => project.url)).size, 32);
+  assert.equal(projects.find(project => project.slug === 'skillpath').url, 'https://skillpathschools.com/');
+  assert.ok(!projects.some(project => /svg\.hizakilabs\.com|github\.com\/Ajxrhaider\/SVG/i.test(`${project.url} ${project.repository || ''}`)));
   assert.equal(projects.find(project => project.slug === 'bb').repository, 'https://github.com/Ajxrhaider/Brick-Breaker');
   assert.ok(repositoryNames.includes('why-tho'));
   assert.equal(repositoryNames.length, 26);

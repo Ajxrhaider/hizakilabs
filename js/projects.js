@@ -8,7 +8,7 @@ Object.assign(domainProjects.find(project => project.slug === 'resumeaudit'), {
 
 export const projects = [
   { slug: 'bb', title: 'Legit BBQ presents: Brick Breaker', description: 'A fun and quirky take on the popular brick breaker game.', url: 'https://bb.hizakilabs.com/', repository: 'https://github.com/Ajxrhaider/Brick-Breaker', verified: false },
-  { slug: 'svg', title: 'Skillpath Virtual Guide', description: 'An AI chatbot correspondent for Skillpath International Academy.', url: 'https://svg.hizakilabs.com/', repository: 'https://github.com/Ajxrhaider/SVG', verified: false },
+  { slug: 'skillpath', title: 'Skillpath International Academy', description: 'Visit the Skillpath International Academy website.', url: 'https://skillpathschools.com/', verified: false },
   { slug: 'autotest', title: 'CBT Autotest Solution', description: 'A repository for computer-based test autotesting software.', url: 'https://github.com/Ajxrhaider/Autotest-Solutions', verified: false },
   { slug: 'trauma', title: 'Trauma Engine', description: 'A hopeful, open-source game engine.', url: 'https://github.com/Ajxrhaider/trauma-engine', verified: false },
   ...domainProjects
