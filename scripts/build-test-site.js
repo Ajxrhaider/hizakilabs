@@ -11,7 +11,7 @@ const publicFiles = [
   ...pages.flatMap(page => [`${page}.html`, `${page}/index.html`]),
   ...['tailwind', 'studio', 'site-react', 'editorial', 'expansion', 'legal', 'music', 'link-hubs', 'cinematic'].map(name => `styles/${name}.css`),
   'js/site-app.js', 'js/studio-app.js', 'js/experience.js',
-  ...['bg.png', 'icon-512.png', 'icon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon.webp', 'John Hizaki.webp', 'Hizaki Labs wide 2.png', 'UNdervolt - Overclock.webp'].map(name => `images/${name}`),
+  ...['icon-512.png', 'icon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'john-hizaki-rebrand.png', 'Hizaki Labs wide 2.png', 'UNdervolt - Overclock.webp'].map(name => `images/${name}`),
   ...['outnow', 'outofpucket', 'uv-oc', 'out now'].flatMap(name => [
     `${name}/index.html`, `${name}/images/${name === 'outofpucket' ? 'outofpucket.png' : 'UNdervolt - Overclock.png'}`
   ])

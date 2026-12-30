@@ -15,6 +15,26 @@ jobs:
       - run: npm ci
       - run: npm run build:catalog && npm run build:css && npm run build:studio && npm run build:site && npm run build:urls
       - run: git diff --exit-code -- index.html home.html outnow/index.html outofpucket/index.html uv-oc/index.html "out now/index.html" all-projects.html cook.html track.html wait.html privacy-policy.html terms-of-service.html legal-notice.html worlds.html studio.html capabilities.html links.html labs-links.html john-hizaki.html js/studio-app.js js/site-app.js home/index.html all-projects/index.html privacy-policy/index.html terms-of-service/index.html legal-notice/index.html cook/index.html track/index.html wait/index.html worlds/index.html studio/index.html capabilities/index.html links/index.html labs-links/index.html john-hizaki/index.html styles/tailwind.css
-      - run: npm test
+      # Keep failure details visible as annotations as well as in the job log.
+      - name: Run unit tests
+        id: unit_tests
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test -- --test-reporter=tap 2>&1 | tee "$RUNNER_TEMP/unit-test.log"
+      - name: Annotate failing tests
+        if: failure() && steps.unit_tests.outcome == 'failure'
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import os
+          from pathlib import Path
+          lines = (Path(os.environ['RUNNER_TEMP']) / 'unit-test.log').read_text(errors='replace').splitlines()
+          for i, line in enumerate(lines):
+              if line.startswith('not ok '):
+                  details = '\n'.join(lines[i:i+18])[:4000]
+                  details = details.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                  print(f'::error::{details}')
+          PYCODE
       - run: npm run test:browser
       - run: npm audit --omit=dev

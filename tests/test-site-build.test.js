@@ -65,7 +65,7 @@ test('production package enables the existing form and retains public crawl file
     assert.equal(doc.querySelector('meta[name="robots"]').content, 'index, follow');
     assert.match(await readFile(join(dir, 'robots.txt'), 'utf8'), /Sitemap:/);
     assert.match(await readFile(join(dir, 'sitemap.xml'), 'utf8'), /hizakilabs\.com/);
-    for (const name of ['server.js', 'package.json', '.env', 'serviceAccountKey.json', '.git', '.cpanel.yml']) {
+    for (const name of ['server.js', 'package.json', '.env', 'serviceAccountKey.json', '.git', '.cpanel.yml', 'images/icon.webp', 'images/John Hizaki.webp', 'images/bg.png']) {
       await assert.rejects(readFile(join(dir, name)), {code:'ENOENT'});
     }
     await assert.rejects(buildProductionSite(dir), /must be empty/);
