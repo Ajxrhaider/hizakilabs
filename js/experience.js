@@ -9,6 +9,7 @@
   const items = [...shell.querySelectorAll('.explore-list li')];
   const count = shell.querySelector('.explore-count');
   const empty = shell.querySelector('.explore-empty');
+  let restoreFocus = true;
   const update = () => {
     const query = input.value.trim().toLocaleLowerCase();
     let visible = 0;
@@ -19,10 +20,13 @@
   const open = () => { if (dialog.open || document.querySelector('[role="dialog"][aria-modal="true"][aria-hidden="false"]')) return; input.value = ''; update(); dialog.showModal(); input.focus(); };
   launch.addEventListener('click', open);
   close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('click', event => {
+    if (event.target.closest('a[href]')) { restoreFocus = false; dialog.close(); }
+    else if (event.target === dialog) dialog.close();
+  });
   dialog.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dialog.close(); } });
   input.addEventListener('input', update);
-  dialog.addEventListener('close', () => launch.focus());
+  dialog.addEventListener('close', () => { if (restoreFocus) launch.focus(); restoreFocus = true; });
   // Wait until the matching server-rendered React tree has had time to hydrate.
   window.addEventListener('load', () => setTimeout(() => { shell.hidden = false; }, 300), {once:true});
   // A private, self-contained moment; no media, network calls or persistent state.

@@ -13,7 +13,7 @@ body:has(.studio-hero) {background:#f4f5fb}
 #projects .grid>div {border-color:#475569;border-radius:0}
 #projects .grid>div:hover {border-color:#a5b4fc}
 /* Worlds, studio and capabilities: full-bleed hero, structured campaign cards. */
-body:has(.hero-orbit) .hero {min-height:clamp(39rem,79vh,53rem);background:linear-gradient(90deg,rgba(9,15,34,.97) 0%,rgba(15,23,42,.85) 55%,rgba(24,34,65,.7)),url('/images/Hizaki%20Labs%20wide%202.png') center/cover}
+body:has(.hero-orbit) .hero {min-height:clamp(39rem,79vh,53rem);background:linear-gradient(90deg,rgba(9,15,34,.97) 0%,rgba(15,23,42,.85) 55%,rgba(24,34,65,.7)),url('/images/Hizaki%20Labs%20wide%202.png?v=hl-rebrand-1') center/cover}
 body:has(.hero-orbit) .hero-orbit {opacity:.65}
 body:has(.hero-orbit) .hero h1 {font-size:clamp(3.6rem,8.5vw,8rem);max-width:13ch}
 body:has(.hero-orbit) .content-section {background:#f3f4fa}
@@ -25,7 +25,7 @@ body:has(.hero-orbit) .card-mark {font-size:clamp(5rem,9vw,8rem);color:rgba(199,
 body:has(.hero-orbit) .card-body a {min-height:2.75rem;display:inline-flex;align-items:center}
 body:has(.hero-orbit) .callout {background:#dfe3fa}
 /* Content / music information pages: media-led hero and clear editorial cards. */
-body:has(.page-hero) .page-hero {min-height:32rem;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,16,34,.97) 12%,rgba(19,28,58,.88) 62%,rgba(27,48,63,.7)),url('/images/Hizaki%20Labs%20wide%202.png') center/cover}
+body:has(.page-hero) .page-hero {min-height:32rem;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,16,34,.97) 12%,rgba(19,28,58,.88) 62%,rgba(27,48,63,.7)),url('/images/Hizaki%20Labs%20wide%202.png?v=hl-rebrand-1') center/cover}
 body:has(.page-hero) .page-hero:after {border-color:#a5b4fc;opacity:.5}
 body:has(.page-hero) .page-hero h1 {max-width:12ch}
 body:has(.page-hero) .section {background:#f3f4fa}
@@ -42,7 +42,7 @@ body:has(.directory-main) {background:#0f172a;color:#fff}
 .directory-main .work-card {border:0;border-top:3px solid #818cf8;background:linear-gradient(145deg,#233253,#111b30);padding:1.7rem}
 .directory-main .work-card:hover {background:#263658}
 /* Legal pages keep a light, long-form reading surface and visible local navigation. */
-.legal-hero {background:linear-gradient(110deg,rgba(15,23,42,.98),rgba(38,39,91,.9)),url('/images/Hizaki%20Labs%20wide%202.png') center/cover;border-bottom:4px solid #818cf8}
+.legal-hero {background:linear-gradient(110deg,rgba(15,23,42,.98),rgba(38,39,91,.9)),url('/images/Hizaki%20Labs%20wide%202.png?v=hl-rebrand-1') center/cover;border-bottom:4px solid #818cf8}
 .legal-layout {background:#f7f8fc}.legal-content section {border-color:#b5c0d6}.legal-contact {border-left:4px solid #4f46e5;background:#e4e8fa}
 /* Release pages use their own real artwork as the visual anchor. */
 body:has(.music-kicker) {background:radial-gradient(ellipse at 50% 0,#34306b 0,#131b35 45%,#0f172a 100%)}
