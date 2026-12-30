@@ -15,7 +15,7 @@ function Head({ title, description, styles }) {
   return h('head', null,
     h(FaviconLinks), h('meta', {charSet:'utf-8'}), h('meta', {name:'viewport', content:'width=device-width, initial-scale=1'}),
     h('title', null, `${title} | Hizaki Labs`), h('meta', {name:'description', content:description}),
-    styles.map(href => h('link', {key:href, rel:'stylesheet', href:`/${href}`})), h('link', {rel:'stylesheet', href:'/styles/cinematic.css?v=4'}));
+    styles.map(href => h('link', {key:href, rel:'stylesheet', href:`/${href}`})), h('link', {rel:'stylesheet', href:'/styles/cinematic.css?v=5'}));
 }
 function ProjectCard({ project }) {
   const links = [[project.url, project.url.startsWith('https://github.com/') ? 'View repository' : 'View project']];
@@ -33,7 +33,7 @@ function Directory() {
   useEffect(() => setReady(true), []);
   const results = sortProjects(filterProjects(projects, query, range), order);
   function reset() { setQuery(''); setRange('all'); setOrder('featured'); searchRef.current?.focus(); }
-  return h('html', {lang:'en'}, h(Head, {title:'All projects', description:'Browse all Hizaki Labs projects.', styles:['style.css','styles/studio.css?v=catalog-2026-12','styles/site-react.css?v=directory-sort-1']}),
+  return h('html', {lang:'en'}, h(Head, {title:'All projects', description:'Browse all Hizaki Labs projects.', styles:['style.css','styles/studio.css?v=catalog-2026-12b','styles/site-react.css?v=directory-sort-1']}),
     h('body', null, h('a', {className:'directory-skip', href:'#main'}, 'Skip to content'),
       h('header', {className:'directory-header'}, h('a', {href:'index.html#portfolio'}, '← Back to Hizaki Labs')),
       h('main', {id:'main', className:'directory-main work-index'}, h('p', {className:'work-kicker'}, 'HIZAKI LABS / SELECTED WORK'), h('h1', null, 'All projects'), h('p', null, 'Browse the complete project directory.'),
