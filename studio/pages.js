@@ -6,15 +6,21 @@ import { projects } from '../js/projects.js';
 import { element as h } from '../site/links.js';
 const links = [['Worlds', 'worlds.html'], ['Studio', 'studio.html'], ['Capabilities', 'capabilities.html']];
 const card = (label, title, text, href, action = 'Explore') => ({ label, title, text, href, action });
+// Resolve featured projects by stable identifier, not catalog position.
+const project = slug => {
+  const entry = projects.find(item => item.slug === slug);
+  if (!entry) throw new Error(`Missing featured project: ${slug}`);
+  return entry;
+};
 export const pages = {
   'worlds.html': {
     title: 'Worlds & work', number: '01', kicker: 'HIZAKI LABS / WORLDS',
     headline: ['Ideas become', 'experiences.'], intro: 'Games, tools and experiments. Explore the projects taking shape across Hizaki Labs.',
     section: 'Selected work', sectionNote: 'A selection from the project directory.',
     cards: [
-      card('GAME / PROJECT', projects[0].title, projects[0].description, projects[0].url, 'Visit project ↗'),
-      card('OPEN SOURCE / ENGINE', projects[3].title, projects[3].description, projects[3].url, 'View repository ↗'),
-      card('TOOL / PROJECT', projects[1].title, projects[1].description, projects[1].url, 'Visit project ↗')
+      card('GAME / PROJECT', project('bb').title, project('bb').description, project('bb').url, 'Visit project ↗'),
+      card('OPEN SOURCE / ENGINE', project('trauma').title, project('trauma').description, project('trauma').url, 'View repository ↗'),
+      card('EDUCATION / WEBSITE', project('skillpath').title, project('skillpath').description, project('skillpath').url, 'Visit website ↗')
     ],
     callout: 'There is more to explore.', calloutText: 'Discover the full portfolio and repository directory, including projects whose details are still being verified.', action: 'Explore the portfolio', actionHref: 'index.html#portfolio'
   },
@@ -62,5 +68,5 @@ export function Page({ page, path }) {
     h('a', {className:'skip',href:'#content'}, 'Skip to content'), h(Header, {current:path}),
     h('main', {id:'content'}, h('section', {className:path === 'studio.html' ? 'hero hero--studio' : 'hero'}, h('div', {className:'hero-orbit', 'aria-hidden':true}, h('span',null,'✳')), h('div', {className:'hero-content'}, h('p', {className:'eyebrow'}, page.kicker), h('h1', null, page.headline[0], h('br'), h('em',null,page.headline[1])), h('p', {className:'hero-intro'}, page.intro), h('a', {className:'pill pill-light',href:'#discover'}, 'Discover more', h('span',{'aria-hidden':true},'↓'))), h('div', {className:'hero-bottom'}, h('span',null,'INDEPENDENT IDEAS / OPEN WORLDS'), h('span',null,`${page.number} / 03`))),
       h('section', {className:'content-section',id:'discover'}, h('div', {className:'section-heading'}, h('div',null,h('p',{className:'eyebrow'},`0${Number(page.number)} / DISCOVER`), h('h2',null,page.section, h('span',null,'.'))), h('p',null,page.sectionNote)), ready && path === 'worlds.html' && h('div', {className:'studio-search'}, h('label', {htmlFor:'studio-search-input'}, 'Search selected work'), h('div', {className:'studio-search-row'}, h('input', {id:'studio-search-input', ref:searchRef, type:'search', value:query, onChange: event => setQuery(event.target.value), placeholder:'Search by name or type'}), h('button', {type:'button', onClick: () => { setQuery(''); searchRef.current?.focus(); }, disabled: !query}, 'Clear')), h('p', {role:'status', 'aria-live':'polite'}, `${visibleCards.length} of ${page.cards.length} selected projects shown`)), visibleCards.length ? h('div',{className:'feature-grid'},visibleCards.map(({item,index:i}) => h('article',{className:`feature-card feature-${i+1}`, key:item.title},h('div',{className:'card-top'},h('span',null,item.label),h('span',{'aria-hidden':true},`0${i+1}`)),h('div',{className:'card-mark','aria-hidden':true}, i === 0 ? '✳' : i === 1 ? '◌' : '↗'), h('div',{className:'card-body'},h('h3',null,item.title),h('p',null,item.text),h('a',{href:item.href,...(item.href.startsWith('https:')?{target:'_blank',rel:'noopener noreferrer','aria-label':`${item.action} ${item.title} (opens in a new tab)`}:{})},item.action))))) : h('div',{className:'studio-empty'},h('p',null,'No selected projects match your search. Try another term or clear the search.'),h('a',{href:'all-projects.html'},'Browse all projects ↗'))),
-      h('section',{className:'callout'},h('p',{className:'eyebrow'},'THE NEXT CHAPTER / HIZAKI LABS'),h('h2',null,page.callout),h('p',null,page.calloutText),h('a',{className:'pill',href:page.actionHref},page.action,h('span',{'aria-hidden':true},'↗')))), h(Footer), h(Explore),h('script',{defer:true,src:'/js/experience.js?v=3'}),h('script', {type:'module', src:'/js/studio-app.js?v=hl-rebrand-3'})));
+      h('section',{className:'callout'},h('p',{className:'eyebrow'},'THE NEXT CHAPTER / HIZAKI LABS'),h('h2',null,page.callout),h('p',null,page.calloutText),h('a',{className:'pill',href:page.actionHref},page.action,h('span',{'aria-hidden':true},'↗')))), h(Footer), h(Explore),h('script',{defer:true,src:'/js/experience.js?v=3'}),h('script', {type:'module', src:'/js/studio-app.js?v=skillpath-4'})));
 }
