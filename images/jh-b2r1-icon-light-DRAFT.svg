@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT — NOT APPROVED | John Hizaki — Stepped J + Baseline Wedge (light) | Provenance: Stepped J-foot verbatim from input_file_0/1/2 + 2026-12-26 baseline wedge 13,16 29,24 13,32 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="John Hizaki — Stepped J + Baseline Wedge DRAFT">
+  <title>John Hizaki — Stepped J + Baseline Wedge (light) — DRAFT NOT APPROVED</title>
+  <defs>
+    <linearGradient id="jh_cb" gradientUnits="userSpaceOnUse" x1="31" y1="18" x2="69" y2="82"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#FB7185"/></linearGradient>
+    <linearGradient id="jh_cb_lt" gradientUnits="userSpaceOnUse" x1="31" y1="18" x2="69" y2="82"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#F43F5E"/></linearGradient>
+  </defs>
+  <rect id="tile" x="0" y="0" width="100" height="100" rx="18" fill="#F4F4F5" stroke="#CBD5E1" stroke-width="0.8"/>
+    <polygon id="jh-crossbar" points="49,41 69,41 69,59 49,59" fill="url(#jh_cb_lt)"/>
+    <polygon id="jh-pillar-J-stepped" points="31,16 49,16 49,84 23,84 13,74 13,66 31,66" fill="#18181B"/>
+    <polygon id="jh-pillar-right" points="69,16 77,16 87,26 87,74 77,84 69,84" fill="#18181B"/>
+    <polygon id="jh-play-wedge" points="13,16 29,24 13,32" fill="#F43F5E"/>
+</svg>

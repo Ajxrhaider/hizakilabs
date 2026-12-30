@@ -1,0 +1,1018 @@
+{
+  "variants": {
+    "HL-CONNECTED": {
+      "key": "HL-CONNECTED",
+      "label": "Hizaki Labs \u2014 Connected L-Foot (Orig)",
+      "node_area_u2": 231.0,
+      "provenance": "Verbatim from original workspace SVGs (input_file_3/4/5/11\u201315)",
+      "coord_summary": "L:23,16 31,16 31,84 13,84 13,26 | Bar:31,41\u201351,59 | R-L:49,16 67,16 67,66 87,66 87,74 77,84 49,84 | Node:71,16 82,16 87,21 87,32 76,32 71,27",
+      "dark": {
+        "accent_hex": "#10B981",
+        "px16": {
+          "40": 2,
+          "65": 2,
+          "90": 3
+        },
+        "px32": {
+          "40": 8,
+          "65": 10,
+          "90": 11
+        }
+      },
+      "light": {
+        "accent_hex": "#10B981",
+        "px16": {
+          "40": 1,
+          "65": 2,
+          "90": 2
+        },
+        "px32": {
+          "40": 8,
+          "65": 8,
+          "90": 10
+        }
+      }
+    },
+    "HL-OPEN": {
+      "key": "HL-OPEN",
+      "label": "Hizaki Labs \u2014 Open-Channel H-Node (2026-12-26)",
+      "node_area_u2": 231.0,
+      "provenance": "Verbatim from Hizaki_Draft_SVGs.zip (2026-12-26)",
+      "coord_summary": "L+Bar:13,26 23,16 31,16 31,41 51,41 51,59 31,59 31,84 23,84 13,74 | R:69,38 87,38 87,74 77,84 69,84 | Gap:x 51\u201369 (18u) | Node:71,16 82,16 87,21 87,32 76,32 71,27",
+      "dark": {
+        "accent_hex": "#10B981",
+        "px16": {
+          "40": 4,
+          "65": 4,
+          "90": 4
+        },
+        "px32": {
+          "40": 15,
+          "65": 20,
+          "90": 22
+        }
+      },
+      "light": {
+        "accent_hex": "#10B981",
+        "px16": {
+          "40": 2,
+          "65": 4,
+          "90": 4
+        },
+        "px32": {
+          "40": 12,
+          "65": 15,
+          "90": 20
+        }
+      }
+    },
+    "JH-ORIG-DIAG": {
+      "key": "JH-ORIG-DIAG",
+      "label": "John Hizaki \u2014 Orig Diagonal + Stepped J",
+      "node_area_u2": 120.0,
+      "provenance": "Verbatim from original workspace SVGs (input_file_1/2/8/10)",
+      "coord_summary": "J:31,16 49,16 49,84 23,84 13,74 13,66 31,66 | Slash:49,47 69,33 69,51 49,65 | H:69,16 77,16 87,26 87,84 69,84 | Wedge:13,16 28,24 13,32 (120u\u00b2)",
+      "dark": {
+        "accent_hex": "#FB7185",
+        "px16": {
+          "40": 0,
+          "65": 0,
+          "90": 0
+        },
+        "px32": {
+          "40": 3,
+          "65": 3,
+          "90": 3
+        }
+      },
+      "light": {
+        "accent_hex": "#F43F5E",
+        "px16": {
+          "40": 1,
+          "65": 3,
+          "90": 4
+        },
+        "px32": {
+          "40": 3,
+          "65": 7,
+          "90": 9
+        }
+      }
+    },
+    "JH-A2": {
+      "key": "JH-A2",
+      "label": "John Hizaki \u2014 Horiz + Block Node (Ref)",
+      "node_area_u2": 231.0,
+      "provenance": "Verbatim from Hizaki_Draft_SVGs.zip (2026-12-26)",
+      "coord_summary": "L:13,38 31,38 31,84 23,84 13,74 | Bar:31,41 69,41 69,59 31,59 | R:69,16 77,16 87,26 87,74 77,84 69,84 | Block:18,16 29,16 29,27 24,32 13,32 13,21 (231u\u00b2)",
+      "dark": {
+        "accent_hex": "#FB7185",
+        "px16": {
+          "40": 2,
+          "65": 4,
+          "90": 4
+        },
+        "px32": {
+          "40": 12,
+          "65": 15,
+          "90": 20
+        }
+      },
+      "light": {
+        "accent_hex": "#F43F5E",
+        "px16": {
+          "40": 1,
+          "65": 4,
+          "90": 4
+        },
+        "px32": {
+          "40": 14,
+          "65": 18,
+          "90": 20
+        }
+      }
+    },
+    "JH-B2": {
+      "key": "JH-B2",
+      "label": "John Hizaki \u2014 Horiz + Wedge (2026-12-26 Base)",
+      "node_area_u2": 128.0,
+      "provenance": "Verbatim from Hizaki_Draft_SVGs.zip (2026-12-26) \u2014 straight left bar, no J-hook",
+      "coord_summary": "L:13,38 31,38 31,84 23,84 13,74 | Bar:31,41 69,41 69,59 31,59 | R:69,16 77,16 87,26 87,74 77,84 69,84 | Wedge:13,16 29,24 13,32 (128u\u00b2)",
+      "dark": {
+        "accent_hex": "#FB7185",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 5,
+          "65": 5,
+          "90": 9
+        }
+      },
+      "light": {
+        "accent_hex": "#F43F5E",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 5,
+          "65": 7,
+          "90": 10
+        }
+      }
+    },
+    "JH-B2r1": {
+      "key": "JH-B2r1",
+      "label": "John Hizaki \u2014 Stepped J + Baseline Wedge",
+      "node_area_u2": 128.0,
+      "provenance": "Stepped J-foot verbatim from input_file_0/1/2 + 2026-12-26 baseline wedge 13,16 29,24 13,32",
+      "coord_summary": "J:31,16 49,16 49,84 23,84 13,74 13,66 31,66 | Bar:49,41 69,41 69,59 49,59 | R:69,16 77,16 87,26 87,74 77,84 69,84 | Wedge:13,16 29,24 13,32 (128u\u00b2)",
+      "dark": {
+        "accent_hex": "#FB7185",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 5,
+          "65": 5,
+          "90": 9
+        }
+      },
+      "light": {
+        "accent_hex": "#F43F5E",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 5,
+          "65": 7,
+          "90": 10
+        }
+      }
+    },
+    "JH-B2r1-EW": {
+      "key": "JH-B2r1-EW",
+      "label": "John Hizaki \u2014 Stepped J + Earlier Enlarged Wedge",
+      "node_area_u2": 132.0,
+      "provenance": "Stepped J-foot + earlier proposed wedge 12,16 29,24 13,32 (memory record; 1u TL/BL x-offset preserved)",
+      "coord_summary": "J:31,16 49,16 49,84 23,84 13,74 13,66 31,66 | Bar:49,41 69,41 69,59 49,59 | R:69,16 77,16 87,26 87,74 77,84 69,84 | Wedge-EW:12,16 29,24 13,32 (132u\u00b2)",
+      "dark": {
+        "accent_hex": "#FB7185",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 6,
+          "65": 8,
+          "90": 9
+        }
+      },
+      "light": {
+        "accent_hex": "#F43F5E",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 6,
+          "65": 8,
+          "90": 10
+        }
+      }
+    },
+    "JH-B2r2": {
+      "key": "JH-B2r2",
+      "label": "John Hizaki \u2014 Cupped J + Baseline Wedge",
+      "node_area_u2": 128.0,
+      "provenance": "Cupped J (11u x 10u inner pocket: x 20\u201331, y 56\u201366) + baseline wedge 13,16 29,24 13,32",
+      "coord_summary": "J-cup:31,16 49,16 49,84 23,84 13,74 13,56 20,56 20,66 31,66 | Bar:49,41\u201369,59 | R:69,16\u201387,84 | Wedge:13,16 29,24 13,32 (128u\u00b2)",
+      "dark": {
+        "accent_hex": "#FB7185",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 5,
+          "65": 5,
+          "90": 9
+        }
+      },
+      "light": {
+        "accent_hex": "#F43F5E",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 5,
+          "65": 7,
+          "90": 10
+        }
+      }
+    },
+    "JH-B2r2-EW": {
+      "key": "JH-B2r2-EW",
+      "label": "John Hizaki \u2014 Cupped J + Earlier Enlarged Wedge",
+      "node_area_u2": 153.0,
+      "provenance": "Cupped J (11u x 10u inner pocket: x 20\u201331, y 56\u201366) + earlier proposed wedge 12,16 29,25 12,34 (memory record)",
+      "coord_summary": "J-cup:31,16 49,16 49,84 23,84 13,74 13,56 20,56 20,66 31,66 | Bar:49,41\u201369,59 | R:69,16\u201387,84 | Wedge-EW:12,16 29,25 12,34 (153u\u00b2)",
+      "dark": {
+        "accent_hex": "#FB7185",
+        "px16": {
+          "40": 1,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 10,
+          "65": 10,
+          "90": 10
+        }
+      },
+      "light": {
+        "accent_hex": "#F43F5E",
+        "px16": {
+          "40": 0,
+          "65": 1,
+          "90": 1
+        },
+        "px32": {
+          "40": 10,
+          "65": 10,
+          "90": 12
+        }
+      }
+    }
+  },
+  "pixel_audit": [
+    {
+      "variant": "HL-CONNECTED",
+      "mode": "dark",
+      "accent": "#10B981",
+      "node_area_u2": 231.0,
+      "px16_t40": 2,
+      "px16_t65": 2,
+      "px16_t90": 3,
+      "px16_foot": 6,
+      "px32_t40": 8,
+      "px32_t65": 10,
+      "px32_t90": 11,
+      "px32_foot": 18
+    },
+    {
+      "variant": "HL-CONNECTED",
+      "mode": "light",
+      "accent": "#10B981",
+      "node_area_u2": 231.0,
+      "px16_t40": 1,
+      "px16_t65": 2,
+      "px16_t90": 2,
+      "px16_foot": 6,
+      "px32_t40": 8,
+      "px32_t65": 8,
+      "px32_t90": 10,
+      "px32_foot": 18
+    },
+    {
+      "variant": "HL-OPEN",
+      "mode": "dark",
+      "accent": "#10B981",
+      "node_area_u2": 231.0,
+      "px16_t40": 4,
+      "px16_t65": 4,
+      "px16_t90": 4,
+      "px16_foot": 9,
+      "px32_t40": 15,
+      "px32_t65": 20,
+      "px32_t90": 22,
+      "px32_foot": 24
+    },
+    {
+      "variant": "HL-OPEN",
+      "mode": "light",
+      "accent": "#10B981",
+      "node_area_u2": 231.0,
+      "px16_t40": 2,
+      "px16_t65": 4,
+      "px16_t90": 4,
+      "px16_foot": 9,
+      "px32_t40": 12,
+      "px32_t65": 15,
+      "px32_t90": 20,
+      "px32_foot": 24
+    },
+    {
+      "variant": "JH-ORIG-DIAG",
+      "mode": "dark",
+      "accent": "#FB7185",
+      "node_area_u2": 120.0,
+      "px16_t40": 0,
+      "px16_t65": 0,
+      "px16_t90": 0,
+      "px16_foot": 5,
+      "px32_t40": 3,
+      "px32_t65": 3,
+      "px32_t90": 3,
+      "px32_foot": 13
+    },
+    {
+      "variant": "JH-ORIG-DIAG",
+      "mode": "light",
+      "accent": "#F43F5E",
+      "node_area_u2": 120.0,
+      "px16_t40": 0,
+      "px16_t65": 0,
+      "px16_t90": 1,
+      "px16_foot": 5,
+      "px32_t40": 3,
+      "px32_t65": 3,
+      "px32_t90": 4,
+      "px32_foot": 13
+    },
+    {
+      "variant": "JH-A2",
+      "mode": "dark",
+      "accent": "#FB7185",
+      "node_area_u2": 231.0,
+      "px16_t40": 2,
+      "px16_t65": 4,
+      "px16_t90": 4,
+      "px16_foot": 9,
+      "px32_t40": 12,
+      "px32_t65": 15,
+      "px32_t90": 20,
+      "px32_foot": 24
+    },
+    {
+      "variant": "JH-A2",
+      "mode": "light",
+      "accent": "#F43F5E",
+      "node_area_u2": 231.0,
+      "px16_t40": 1,
+      "px16_t65": 4,
+      "px16_t90": 4,
+      "px16_foot": 9,
+      "px32_t40": 14,
+      "px32_t65": 18,
+      "px32_t90": 20,
+      "px32_foot": 24
+    },
+    {
+      "variant": "JH-B2",
+      "mode": "dark",
+      "accent": "#FB7185",
+      "node_area_u2": 128.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 8,
+      "px32_t40": 5,
+      "px32_t65": 5,
+      "px32_t90": 9,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2",
+      "mode": "light",
+      "accent": "#F43F5E",
+      "node_area_u2": 128.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 8,
+      "px32_t40": 5,
+      "px32_t65": 7,
+      "px32_t90": 10,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2r1",
+      "mode": "dark",
+      "accent": "#FB7185",
+      "node_area_u2": 128.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 8,
+      "px32_t40": 5,
+      "px32_t65": 5,
+      "px32_t90": 9,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2r1",
+      "mode": "light",
+      "accent": "#F43F5E",
+      "node_area_u2": 128.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 8,
+      "px32_t40": 5,
+      "px32_t65": 7,
+      "px32_t90": 10,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2r1-EW",
+      "mode": "dark",
+      "accent": "#FB7185",
+      "node_area_u2": 132.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 7,
+      "px32_t40": 6,
+      "px32_t65": 8,
+      "px32_t90": 9,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2r1-EW",
+      "mode": "light",
+      "accent": "#F43F5E",
+      "node_area_u2": 132.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 7,
+      "px32_t40": 6,
+      "px32_t65": 8,
+      "px32_t90": 10,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2r2",
+      "mode": "dark",
+      "accent": "#FB7185",
+      "node_area_u2": 128.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 8,
+      "px32_t40": 5,
+      "px32_t65": 5,
+      "px32_t90": 9,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2r2",
+      "mode": "light",
+      "accent": "#F43F5E",
+      "node_area_u2": 128.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 8,
+      "px32_t40": 5,
+      "px32_t65": 7,
+      "px32_t90": 10,
+      "px32_foot": 17
+    },
+    {
+      "variant": "JH-B2r2-EW",
+      "mode": "dark",
+      "accent": "#FB7185",
+      "node_area_u2": 153.0,
+      "px16_t40": 1,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 7,
+      "px32_t40": 10,
+      "px32_t65": 10,
+      "px32_t90": 10,
+      "px32_foot": 20
+    },
+    {
+      "variant": "JH-B2r2-EW",
+      "mode": "light",
+      "accent": "#F43F5E",
+      "node_area_u2": 153.0,
+      "px16_t40": 0,
+      "px16_t65": 1,
+      "px16_t90": 1,
+      "px16_foot": 7,
+      "px32_t40": 10,
+      "px32_t65": 10,
+      "px32_t90": 12,
+      "px32_foot": 20
+    }
+  ],
+  "wcag_audit": [
+    {
+      "group": "HL Dark",
+      "label": "Wordmark / Lab Chalk on Slate Ink",
+      "fg": "#F8FAFC",
+      "bg": "#0F172A",
+      "usage": "Wordmark / body text",
+      "ratio": 17.06,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Wordmark on HL-G2 end (Indigo 950)",
+      "fg": "#F8FAFC",
+      "bg": "#1E1B4B",
+      "usage": "Wordmark on grad end",
+      "ratio": 15.28,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Wordmark on Orig #0B1020",
+      "fg": "#F8FAFC",
+      "bg": "#0B1020",
+      "usage": "Orig square/wide",
+      "ratio": 18.1,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Tagline #94A3B8 on #0F172A",
+      "fg": "#94A3B8",
+      "bg": "#0F172A",
+      "usage": "Tagline / UI caption",
+      "ratio": 6.96,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Tagline #94A3B8 on #0B1020",
+      "fg": "#94A3B8",
+      "bg": "#0B1020",
+      "usage": "Orig tagline",
+      "ratio": 7.38,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Emerald #10B981 on #0F172A",
+      "fg": "#10B981",
+      "bg": "#0F172A",
+      "usage": "Core node / accent",
+      "ratio": 7.04,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Emerald #10B981 on #1E1B4B",
+      "fg": "#10B981",
+      "bg": "#1E1B4B",
+      "usage": "Core node (grad end)",
+      "ratio": 6.3,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Emerald #10B981 on #0B1020",
+      "fg": "#10B981",
+      "bg": "#0B1020",
+      "usage": "Orig node / accent",
+      "ratio": 7.46,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Hizaki Indigo #6366F1 on #0F172A",
+      "fg": "#6366F1",
+      "bg": "#0F172A",
+      "usage": "H-Node primary fill",
+      "ratio": 4.0,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Deep Indigo #4F46E5 on #0F172A",
+      "fg": "#4F46E5",
+      "bg": "#0F172A",
+      "usage": "Grad start / UI button",
+      "ratio": 2.84,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "FAIL",
+      "ui_1411": "FAIL"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Deep Indigo #4F46E5 on #0B1020",
+      "fg": "#4F46E5",
+      "bg": "#0B1020",
+      "usage": "Orig pillar / border",
+      "ratio": 3.01,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Dark",
+      "label": "Soft Indigo #818CF8 on #0F172A",
+      "fg": "#818CF8",
+      "bg": "#0F172A",
+      "usage": "HL-CH grad light end",
+      "ratio": 5.98,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Light",
+      "label": "Slate Ink #0F172A on #F8FAFC",
+      "fg": "#0F172A",
+      "bg": "#F8FAFC",
+      "usage": "Wordmark / body text",
+      "ratio": 17.06,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Light",
+      "label": "Slate Muted #475569 on #F8FAFC",
+      "fg": "#475569",
+      "bg": "#F8FAFC",
+      "usage": "Tagline (recommended)",
+      "ratio": 7.24,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Light",
+      "label": "Slate Muted #64748B on #F8FAFC",
+      "fg": "#64748B",
+      "bg": "#F8FAFC",
+      "usage": "Secondary UI caption",
+      "ratio": 4.55,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Light",
+      "label": "Deep Indigo #4F46E5 on #F8FAFC",
+      "fg": "#4F46E5",
+      "bg": "#F8FAFC",
+      "usage": "Primary mark / links",
+      "ratio": 6.01,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Light",
+      "label": "Hizaki Indigo #6366F1 on #F8FAFC",
+      "fg": "#6366F1",
+      "bg": "#F8FAFC",
+      "usage": "Mark mid / UI icon",
+      "ratio": 4.27,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "HL Light",
+      "label": "Soft Indigo #818CF8 on #F8FAFC",
+      "fg": "#818CF8",
+      "bg": "#F8FAFC",
+      "usage": "Grad light end (risk!)",
+      "ratio": 2.85,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "FAIL",
+      "ui_1411": "FAIL"
+    },
+    {
+      "group": "HL Light",
+      "label": "Emerald #10B981 on #F8FAFC",
+      "fg": "#10B981",
+      "bg": "#F8FAFC",
+      "usage": "Node / accent (FAILS UI)",
+      "ratio": 2.42,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "FAIL",
+      "ui_1411": "FAIL"
+    },
+    {
+      "group": "HL Light",
+      "label": "Emerald Dark #047857 on #F8FAFC",
+      "fg": "#047857",
+      "bg": "#F8FAFC",
+      "usage": "Accessible alt green",
+      "ratio": 5.24,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Crisp Chalk #F4F4F5 on #09090B",
+      "fg": "#F4F4F5",
+      "bg": "#09090B",
+      "usage": "Wordmark / J,H pillars",
+      "ratio": 18.1,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Crisp Chalk #F4F4F5 on #18181B",
+      "fg": "#F4F4F5",
+      "bg": "#18181B",
+      "usage": "Wordmark / JH-G2 top",
+      "ratio": 16.12,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Zinc Tagline #A1A1AA on #0D0E12",
+      "fg": "#A1A1AA",
+      "bg": "#0D0E12",
+      "usage": "Tagline / descriptor",
+      "ratio": 7.53,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Pulse Rose #FB7185 on #09090B",
+      "fg": "#FB7185",
+      "bg": "#09090B",
+      "usage": "Dark wedge / node",
+      "ratio": 7.39,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Pulse Rose #FB7185 on #18181B",
+      "fg": "#FB7185",
+      "bg": "#18181B",
+      "usage": "Node on JH-G2 top",
+      "ratio": 6.58,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Signal Crimson #F43F5E on #09090B",
+      "fg": "#F43F5E",
+      "bg": "#09090B",
+      "usage": "Crossbar grad start",
+      "ratio": 5.42,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Orig Rose #E11D48 on #0D0E12",
+      "fg": "#E11D48",
+      "bg": "#0D0E12",
+      "usage": "Orig J-pillar / border",
+      "ratio": 4.11,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Dark",
+      "label": "Orig Deep Rose #9F1239 on #0D0E12",
+      "fg": "#9F1239",
+      "bg": "#0D0E12",
+      "usage": "Orig H-pillar (FAILS UI)",
+      "ratio": 2.41,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "FAIL",
+      "ui_1411": "FAIL"
+    },
+    {
+      "group": "JH Light",
+      "label": "Charcoal #18181B on #F4F4F5",
+      "fg": "#18181B",
+      "bg": "#F4F4F5",
+      "usage": "Wordmark / pillars",
+      "ratio": 16.12,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Light",
+      "label": "Zinc Muted #52525B on #F4F4F5",
+      "fg": "#52525B",
+      "bg": "#F4F4F5",
+      "usage": "Tagline (light alt)",
+      "ratio": 7.03,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Light",
+      "label": "Signal Crimson #F43F5E on #F4F4F5",
+      "fg": "#F43F5E",
+      "bg": "#F4F4F5",
+      "usage": "Light wedge / bar",
+      "ratio": 3.34,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Light",
+      "label": "Pulse Rose #FB7185 on #F4F4F5",
+      "fg": "#FB7185",
+      "bg": "#F4F4F5",
+      "usage": "Grad end (FAILS UI)",
+      "ratio": 2.45,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "FAIL",
+      "ui_1411": "FAIL"
+    },
+    {
+      "group": "JH Light",
+      "label": "Orig Rose #E11D48 on #F4F4F5",
+      "fg": "#E11D48",
+      "bg": "#F4F4F5",
+      "usage": "Alt crimson (AA Lg/UI)",
+      "ratio": 4.27,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "JH Light",
+      "label": "Orig Deep Rose #9F1239 on #F4F4F5",
+      "fg": "#9F1239",
+      "bg": "#F4F4F5",
+      "usage": "Accessible crimson text",
+      "ratio": 7.29,
+      "aa_normal": "PASS",
+      "aaa_normal": "PASS",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "Internal",
+      "label": "HL Emerald #10B981 vs Indigo #6366F1",
+      "fg": "#10B981",
+      "bg": "#6366F1",
+      "usage": "Node vs H-pillar (adj)",
+      "ratio": 1.76,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "FAIL",
+      "ui_1411": "FAIL"
+    },
+    {
+      "group": "Internal",
+      "label": "JH Pulse Rose #FB7185 vs Chalk #F4F4F5",
+      "fg": "#FB7185",
+      "bg": "#F4F4F5",
+      "usage": "Node vs pillar (dark)",
+      "ratio": 2.45,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "FAIL",
+      "ui_1411": "FAIL"
+    },
+    {
+      "group": "Internal",
+      "label": "JH Signal #F43F5E vs Charcoal #18181B",
+      "fg": "#F43F5E",
+      "bg": "#18181B",
+      "usage": "Node vs pillar (light)",
+      "ratio": 4.83,
+      "aa_normal": "PASS",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    },
+    {
+      "group": "Internal",
+      "label": "Orig Slash #F8FAFC vs J #E11D48",
+      "fg": "#F8FAFC",
+      "bg": "#E11D48",
+      "usage": "Slash vs J-pillar",
+      "ratio": 4.49,
+      "aa_normal": "FAIL",
+      "aaa_normal": "FAIL",
+      "aa_large": "PASS",
+      "ui_1411": "PASS"
+    }
+  ],
+  "notes": {
+    "jh_orig_diag_light_node_vs_pillar_rgb_dist": 44.73,
+    "jh_orig_diag_dark_node_vs_pillar_rgb_dist": 107.02,
+    "pixel_count_method": "Exact transformed node polygon mask (1024px supersampled, BOX coverage > 5%) intersected with Euclidean RGB distance <= 40/65/90 from target accent hex; prevents pillar/border color bleed."
+  }
+}

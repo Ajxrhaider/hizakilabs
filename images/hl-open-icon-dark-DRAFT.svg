@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT — NOT APPROVED | Hizaki Labs — Open-Channel H-Node (2026-12-26) (dark) | Provenance: Verbatim from Hizaki_Draft_SVGs.zip (2026-12-26) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="Hizaki Labs — Open-Channel H-Node (2026-12-26) DRAFT">
+  <title>Hizaki Labs — Open-Channel H-Node (2026-12-26) (dark) — DRAFT NOT APPROVED</title>
+  <defs>
+    <linearGradient id="bg_g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="100"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient>
+    <linearGradient id="hl_ch" gradientUnits="userSpaceOnUse" x1="13" y1="16" x2="87" y2="84"><stop offset="0%" stop-color="#4F46E5"/><stop offset="58%" stop-color="#6366F1"/><stop offset="100%" stop-color="#818CF8"/></linearGradient>
+    <linearGradient id="hl_ch_lt" gradientUnits="userSpaceOnUse" x1="13" y1="16" x2="87" y2="84"><stop offset="0%" stop-color="#4338CA"/><stop offset="60%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#6366F1"/></linearGradient>
+  </defs>
+  <rect id="tile" x="0" y="0" width="100" height="100" rx="18" fill="url(#bg_g)"/>
+    <polygon id="hl-left-and-bar" points="13,26 23,16 31,16 31,41 51,41 51,59 31,59 31,84 23,84 13,74" fill="url(#hl_ch)"/>
+    <polygon id="hl-pillar-right" points="69,38 87,38 87,74 77,84 69,84" fill="url(#hl_ch)"/>
+    <polygon id="hl-core-node" points="71,16 82,16 87,21 87,32 76,32 71,27" fill="#10B981"/>
+</svg>

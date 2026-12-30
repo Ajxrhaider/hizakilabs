@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT — NOT APPROVED | Hizaki Labs — Connected L-Foot (Orig) (dark) | Provenance: Verbatim from original workspace SVGs (input_file_3/4/5/11–15) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="Hizaki Labs — Connected L-Foot (Orig) DRAFT">
+  <title>Hizaki Labs — Connected L-Foot (Orig) (dark) — DRAFT NOT APPROVED</title>
+  <polygon id="tile" fill="#0B1020" points="20.3,3.1 91.4,3.1 96.9,8.6 96.9,79.7 79.7,96.9 8.6,96.9 3.1,91.4 3.1,20.3"/>
+  <polygon id="tile-border" fill="none" stroke="#4F46E5" stroke-width="1.95" points="20.5,4.1 90.8,4.1 95.9,9.2 95.9,79.5 79.5,95.9 9.2,95.9 4.1,90.8 4.1,20.5"/>
+  <g transform="translate(11,11) scale(0.78)">
+    <polygon id="hl-pillar-left" points="23,16 31,16 31,84 13,84 13,26" fill="#4F46E5"/>
+    <polygon id="hl-crossbar" points="31,41 51,41 51,59 31,59" fill="#6366F1"/>
+    <polygon id="hl-pillar-right-L" points="49,16 67,16 67,66 87,66 87,74 77,84 49,84" fill="#6366F1"/>
+    <polygon id="hl-core-node" points="71,16 82,16 87,21 87,32 76,32 71,27" fill="#10B981"/>
+  </g>
+</svg>

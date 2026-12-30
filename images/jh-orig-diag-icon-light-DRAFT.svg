@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT — NOT APPROVED | John Hizaki — Orig Diagonal + Stepped J (light) | Provenance: Verbatim from original workspace SVGs (input_file_1/2/8/10) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="John Hizaki — Orig Diagonal + Stepped J DRAFT">
+  <title>John Hizaki — Orig Diagonal + Stepped J (light) — DRAFT NOT APPROVED</title>
+  <polygon id="tile" fill="#F4F4F5" points="8.6,3.1 79.7,3.1 96.9,20.3 96.9,91.4 91.4,96.9 20.3,96.9 3.1,79.7 3.1,8.6"/>
+  <g transform="translate(11,11) scale(0.78)">
+    <polygon id="jh-pillar-J" points="31,16 49,16 49,84 23,84 13,74 13,66 31,66" fill="#E11D48"/>
+    <polygon id="jh-pulse-slash" points="49,47 69,33 69,51 49,65" fill="#18181B"/>
+    <polygon id="jh-pillar-H" points="69,16 77,16 87,26 87,84 69,84" fill="#9F1239"/>
+    <polygon id="jh-signal-node" points="13,16 28,24 13,32" fill="#F43F5E"/>
+  </g>
+</svg>

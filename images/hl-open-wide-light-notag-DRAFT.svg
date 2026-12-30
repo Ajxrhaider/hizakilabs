@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT — NOT APPROVED | LIVE TEXT: Canva font import/editability UNTESTED | Hizaki Labs — Open-Channel H-Node (2026-12-26) (light, tagline=False) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 460" width="1500" height="460" role="img" aria-label="Hizaki Labs lockup DRAFT">
+  <title>Hizaki Labs — Open-Channel H-Node (2026-12-26) Wide (light, tagline=False) — DRAFT NOT APPROVED</title>
+<defs>
+    <linearGradient id="hl_ch" gradientUnits="userSpaceOnUse" x1="13" y1="16" x2="87" y2="84"><stop offset="0%" stop-color="#4F46E5"/><stop offset="58%" stop-color="#6366F1"/><stop offset="100%" stop-color="#818CF8"/></linearGradient>
+    <linearGradient id="hl_ch_lt" gradientUnits="userSpaceOnUse" x1="13" y1="16" x2="87" y2="84"><stop offset="0%" stop-color="#4338CA"/><stop offset="60%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#6366F1"/></linearGradient>
+  </defs>
+  <rect id="bg-plate" x="0" y="0" width="1500" height="460" fill="#F8FAFC"/>
+  <g id="logo-mark" transform="translate(110,90) scale(2.8)">
+
+  
+  
+  <rect id="tile" x="0" y="0" width="100" height="100" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+    <polygon id="hl-left-and-bar" points="13,26 23,16 31,16 31,41 51,41 51,59 31,59 31,84 23,84 13,74" fill="url(#hl_ch_lt)"/>
+    <polygon id="hl-pillar-right" points="69,38 87,38 87,74 77,84 69,84" fill="url(#hl_ch_lt)"/>
+    <polygon id="hl-core-node" points="71,16 82,16 87,21 87,32 76,32 71,27" fill="#10B981"/>
+  </g>
+  <rect x="444" y="118" width="4" height="196" fill="#CBD5E1"/>
+  <rect x="444" y="324" width="4" height="18" fill="#047857"/>
+  <text x="502" y="268" fill="#0F172A" font-family="Space Grotesk, Noto Sans Display, sans-serif" font-size="108" font-weight="700" letter-spacing="-1">Hizaki Labs</text>
+  <rect x="505" y="296" width="110" height="5" fill="#6366F1"/>
+  <rect x="625" y="296" width="22" height="5" fill="#047857"/>
+</svg>
