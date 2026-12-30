@@ -2,8 +2,8 @@
 import React from 'react';
 export function FaviconLinks() {
   return React.createElement(React.Fragment, null,
-    React.createElement('link', {rel:'icon', href:'/favicon.ico?v=2', type:'image/x-icon'}),
-    React.createElement('link', {rel:'icon', href:'/images/favicon-32.png?v=2', type:'image/png', sizes:'32x32'}),
-    React.createElement('link', {rel:'apple-touch-icon', href:'/images/apple-touch-icon.png?v=2', sizes:'180x180'}),
-    React.createElement('link', {rel:'manifest', href:'/site.webmanifest'}));
+    React.createElement('link', {rel:'icon', href:'/favicon-hizaki-rebrand.ico', type:'image/x-icon'}),
+    React.createElement('link', {rel:'icon', href:'/images/hizaki-rebrand-favicon-32.png', type:'image/png', sizes:'32x32'}),
+    React.createElement('link', {rel:'apple-touch-icon', href:'/images/hizaki-rebrand-apple-touch-icon.png', sizes:'180x180'}),
+    React.createElement('link', {rel:'manifest', href:'/site.webmanifest?v=hl-rebrand-3'}));
 }

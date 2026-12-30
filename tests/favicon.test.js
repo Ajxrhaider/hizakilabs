@@ -26,9 +26,9 @@ test('all published pages declare the shared favicon and touch icon', async () =
     assert.ok(files.length >= 25);
     for (const path of files) {
       const document = new JSDOM(await readFile(path, 'utf8')).window.document;
-      assert.ok(document.querySelector('head link[rel="icon"][href="/favicon.ico?v=2"]'), path);
-      assert.ok(document.querySelector('head link[rel="icon"][sizes="32x32"][href="/images/favicon-32.png?v=2"]'), path);
-      assert.ok(document.querySelector('head link[rel="apple-touch-icon"][sizes="180x180"][href="/images/apple-touch-icon.png?v=2"]'), path);
+      assert.ok(document.querySelector('head link[rel="icon"][href="/favicon-hizaki-rebrand.ico"]'), path);
+      assert.ok(document.querySelector('head link[rel="icon"][sizes="32x32"][href="/images/hizaki-rebrand-favicon-32.png"]'), path);
+      assert.ok(document.querySelector('head link[rel="apple-touch-icon"][sizes="180x180"][href="/images/hizaki-rebrand-apple-touch-icon.png"]'), path);
     }
   } finally {
     await rm(dir, {recursive: true, force: true});
@@ -37,7 +37,7 @@ test('all published pages declare the shared favicon and touch icon', async () =
 
 test('PNG and manifest icon sizes match their declarations', async () => {
   const manifest = JSON.parse(await readFile('site.webmanifest', 'utf8'));
-  const checks = [['images/favicon-32.png', 32], ['images/apple-touch-icon.png', 180], ...manifest.icons.map(icon => [icon.src.slice(1), Number(icon.sizes.split('x')[0])])];
+  const checks = [['images/hizaki-rebrand-favicon-32.png', 32], ['images/hizaki-rebrand-apple-touch-icon.png', 180], ...manifest.icons.map(icon => [icon.src.slice(1), Number(icon.sizes.split('x')[0])])];
   for (const [path, size] of checks) {
     const png = await readFile(path);
     assert.equal(png.subarray(0,8).toString('hex'), '89504e470d0a1a0a', path);
@@ -51,7 +51,7 @@ test('Node server serves the icon assets for clean and legacy pages', async () =
   await new Promise(resolve => server.once('listening', resolve));
   try {
     const origin = `http://127.0.0.1:${server.address().port}`;
-    for (const [path, type] of [['/favicon.ico?v=2','image/'],['/images/favicon-32.png?v=2','image/png'],['/images/apple-touch-icon.png?v=2','image/png'],['/images/icon-192.png','image/png'],['/images/icon-512.png','image/png']]) {
+    for (const [path, type] of [['/favicon-hizaki-rebrand.ico','image/'],['/images/hizaki-rebrand-favicon-32.png','image/png'],['/images/hizaki-rebrand-apple-touch-icon.png','image/png'],['/images/hizaki-rebrand-icon-192.png','image/png'],['/images/hizaki-rebrand-icon-512.png','image/png']]) {
       const response = await fetch(origin + path);
       assert.equal(response.status, 200, path);
       assert.ok(response.headers.get('content-type').startsWith(type), path);

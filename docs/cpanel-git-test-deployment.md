@@ -19,3 +19,20 @@ The same `.cpanel.yml` dispatches according to the checkout's exact physical pat
 To create the production checkout in cPanel Git Version Control, clone the public HTTPS repository to the exact physical path above, using a distinct display name such as `Hizaki Labs Production`. Verify the path and checked-out `main` before doing anything else. After confirming the production backup and cutover status, **Update from Remote** if needed and select **Deploy HEAD Commit** on the production checkout only when ready to publish. That action updates the live site immediately. Verify the deployment output and production site, including HTTPS, routes, assets and a contact message. Never assume a successful Git pull means a deployment succeeded. A new checkout or unexpected path must not be used until the dispatcher is reviewed and updated in Git.
 
 Production requires Node and rsync in cPanel's noninteractive deployment PATH. It packages checked-in generated files and uses the existing Formspree form, robots policy and sitemap. The production build runs no npm install and does not execute the Firestore service. The transfer is not atomic and intentionally uses no `--delete`: old files may remain reachable. Preserve `.htaccess`, `.well-known`, `php.ini`, cgi-bin and unrelated host files; verify a recent backup before every live deployment. If any step fails, check the deployment log and don't manually copy the entire repository. For rollback, restore a verified backup or deploy a reviewed revert merged to `main`. Do not store backups in public web directories. This setup does not change DNS, certificate configuration or Vercel.
+
+## Rebrand verification and cached artwork
+
+The replacement artwork uses new URLs, including `/images/hizaki-rebrand-wide.png`, `/images/hizaki-rebrand-icon-512.png`, `/images/hizaki-rebrand-favicon-32.png`, and `/favicon-hizaki-rebrand.ico`. These names avoid reusing browser or CDN cache entries from the old artwork. The build also includes replacement content under several older URLs for compatibility; this does not remove unrelated old files already present on the host.
+
+After the reviewed change is merged, update and deploy the **separate production checkout** as described above. Confirm the deployment succeeded and that the new files exist in the actual production document root; a merge or test deployment alone does not publish them. Then purge affected HTML, CSS, manifest and image URLs from the CDN/cache, and check the homepage, legal pages, studio, worlds and capabilities in a private browser window on desktop and mobile. Close and reopen old tabs to refresh favicons. If the old artwork remains, inspect the response URL and origin/document-root configuration before changing files. Back up first, and remove or block only individually identified obsolete public image files after checking for other uses; never run a blanket delete on the document root. Hosting caches and files outside the curated package are not cleared by this deployment.
+
+On a computer with network access, the following checks can help identify a stale or missing replacement file (a matching digest verifies the downloaded bytes, not that every visitor or cache sees them):
+
+```sh
+curl -fsSL https://www.hizakilabs.com/images/hizaki-rebrand-wide.png -o /tmp/hizaki-rebrand-wide.png
+sha256sum /tmp/hizaki-rebrand-wide.png
+# Expected: 78e403a90593c209a7d911c25db1bdca1b3aabde9fed8bda0d187c77520d9517
+curl -fsSL https://www.hizakilabs.com/images/hizaki-rebrand-icon-512.png -o /tmp/hizaki-rebrand-icon-512.png
+sha256sum /tmp/hizaki-rebrand-icon-512.png
+# Expected: db4cc74c95671f8e5f31627c49bf9b22e5a99e8d76fe9c1afea1adefc5196385
+```
