@@ -42,7 +42,7 @@ test('retired artwork is not served by the optional Node server', () => withServ
   for (const file of ['/images/icon.webp', '/images/John%20Hizaki.webp', '/images/bg.png', '/images/Hizaki%20Labs%20wide.png', '/outnow/images/icon.png', '/images/AJXRHAIDER.jpg']) {
     assert.equal((await fetch(base + file)).status, 404, file);
   }
-  for (const file of ['/images/icon-512.png', '/images/john-hizaki-rebrand.png', '/images/Hizaki%20Labs%20wide%202.png']) {
+  for (const file of ['/images/hizaki-rebrand-icon-512.png', '/images/john-hizaki-rebrand.png', '/images/hizaki-rebrand-wide.png']) {
     assert.equal((await fetch(base + file)).status, 200, file);
   }
 }));

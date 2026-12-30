@@ -7,11 +7,11 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = ['home', 'all-projects', 'privacy-policy', 'terms-of-service', 'legal-notice', 'cook', 'track', 'wait', 'worlds', 'studio', 'capabilities', 'links', 'labs-links', 'john-hizaki'];
 // Explicit allowlist: add assets here deliberately, rather than exposing the repository.
 export const publicFiles = Object.freeze([
-  'index.html', 'style.css', 'script.js', 'favicon.ico', 'site.webmanifest',
+  'index.html', 'style.css', 'script.js', 'favicon.ico', 'favicon-hizaki-rebrand.ico', 'site.webmanifest',
   ...pages.flatMap(page => [`${page}.html`, `${page}/index.html`]),
   ...['tailwind', 'studio', 'site-react', 'editorial', 'expansion', 'legal', 'music', 'link-hubs', 'cinematic'].map(name => `styles/${name}.css`),
   'js/site-app.js', 'js/studio-app.js', 'js/experience.js',
-  ...['icon-512.png', 'icon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'john-hizaki-rebrand.png', 'Hizaki Labs wide 2.png', 'UNdervolt - Overclock.webp'].map(name => `images/${name}`),
+  ...['icon-512.png', 'icon-192.png', 'favicon-32.png', 'apple-touch-icon.png', 'hizaki-rebrand-icon-512.png', 'hizaki-rebrand-icon-192.png', 'hizaki-rebrand-favicon-32.png', 'hizaki-rebrand-apple-touch-icon.png', 'hizaki-rebrand-wide.png', 'john-hizaki-rebrand.png', 'Hizaki Labs wide 2.png', 'UNdervolt - Overclock.webp'].map(name => `images/${name}`),
   ...['outnow', 'outofpucket', 'uv-oc', 'out now'].flatMap(name => [
     `${name}/index.html`, `${name}/images/${name === 'outofpucket' ? 'outofpucket.png' : 'UNdervolt - Overclock.png'}`
   ])

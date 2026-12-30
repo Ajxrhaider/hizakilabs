@@ -19,7 +19,7 @@ try {
     // Exercise offline-resilient first-party UI without sending traffic to third parties.
     await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
     await page.goto(origin, { waitUntil: 'load' });
-    assert.equal(await page.locator('head link[rel=icon][sizes="32x32"]').getAttribute('href'), '/images/favicon-32.png?v=2');
+    assert.equal(await page.locator('head link[rel=icon][sizes="32x32"]').getAttribute('href'), '/images/hizaki-rebrand-favicon-32.png');
     await page.locator('#project-grid .work-card').first().waitFor();
     // Verify quick navigation works by keyboard and touch without replacing existing links.
     await page.locator('.explore-launch').click();
@@ -66,7 +66,7 @@ try {
     assert.equal(await page.locator('#project-toggle').getAttribute('aria-expanded'), 'true');
     await page.locator('#project-toggle').click();
     assert.equal(await page.locator('#project-grid .work-card').count(), 6);
-    assert.equal(await page.locator('#about img').getAttribute('src'), 'images/icon-512.png');
+    assert.equal(await page.locator('#about img').getAttribute('src'), 'images/hizaki-rebrand-icon-512.png');
     // Hub text links must not inherit the fixed circular icon dimensions.
     const hubLinks = page.locator('.social-hubs a');
     assert.equal(await hubLinks.count(), 3);
@@ -159,7 +159,7 @@ try {
     // The sitewide visual system must load on every page family without clipping.
     for (const path of ['home/', 'cook/', 'track/', 'wait/', 'privacy-policy/', 'terms-of-service/', 'legal-notice/', 'links/', 'labs-links/', 'john-hizaki/', 'outnow/', 'outofpucket/', 'uv-oc/']) {
       await page.goto(`${origin}/${path}`, {waitUntil:'load'});
-      assert.equal(await page.locator('link[href="/styles/cinematic.css?v=5"]').count(), 1, `${path}: shared style missing`);
+      assert.equal(await page.locator('link[href="/styles/cinematic.css?v=hl-rebrand-6"]').count(), 1, `${path}: shared style missing`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path}: horizontal overflow at ${viewport.width}px`);
       assert.equal(await page.locator('main h1').count(), 1, `${path}: missing page heading`);
     }
@@ -192,7 +192,7 @@ try {
       await page.goto(`${origin}/${legal}`, { waitUntil: 'load' });
       assert.equal(await page.locator('header nav a[href="/#portfolio"]').isVisible(), true);
       assert.equal(await page.locator('#currentYear').textContent(), String(new Date().getFullYear()));
-      assert.equal(await page.locator('head link[rel=icon][sizes="32x32"]').getAttribute('href'), '/images/favicon-32.png?v=2');
+      assert.equal(await page.locator('head link[rel=icon][sizes="32x32"]').getAttribute('href'), '/images/hizaki-rebrand-favicon-32.png');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${legal} overflows at ${viewport.width}px`);
       assert.deepEqual(errors, []);
     }
