@@ -28,7 +28,7 @@ test('three link hubs provide navigation and original destinations in static HTM
 test('both curated builds include clean hub routes and assets',async()=>{
   for (const build of [buildTestSite,buildProductionSite]) {
     const dir=await mkdtemp(join(tmpdir(),'hub-build-'));
-    try { await build(dir); for(const file of ['links/index.html','labs-links/index.html','john-hizaki/index.html','styles/link-hubs.css','images/John Hizaki.webp']) assert.ok((await readFile(join(dir,file))).length,file); }
+    try { await build(dir); for(const file of ['links/index.html','labs-links/index.html','john-hizaki/index.html','styles/link-hubs.css','images/john-hizaki-rebrand.png']) assert.ok((await readFile(join(dir,file))).length,file); }
     finally { await rm(dir,{recursive:true,force:true}); }
   }
 });
