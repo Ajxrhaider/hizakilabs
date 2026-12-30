@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import http from 'node:http';
 import { createApp } from '../server.js';
+import { publicFiles } from '../scripts/build-test-site.js';
 
 async function withServer(store, run) {
   const server = createApp({ store }).listen(0, '127.0.0.1');
@@ -19,8 +20,22 @@ test('serves website but not repository and private files', () => withServer(nul
   for (const file of ['/worlds.html', '/studio.html', '/capabilities.html', '/js/studio-app.js', '/js/site-app.js', '/outnow/index.html', '/outofpucket/index.html', '/uv-oc/index.html', '/outnow/', '/outofpucket/', '/uv-oc/']) assert.equal((await fetch(base + file)).status, 200);
   // The legacy music alias is part of the curated static package too.
   for (const file of ['/out%20now/', '/out%20now/index.html', '/out%20now/images/UNdervolt%20-%20Overclock.png']) assert.equal((await fetch(base + file)).status, 200, file);
+  for (const route of ['/outnow', '/outofpucket', '/uv-oc', '/out%20now']) {
+    const result = await fetch(base + route + '?source=test', {redirect:'manual'});
+    assert.equal(result.status, 308);
+    assert.equal(result.headers.get('location'), `${route}/?source=test`);
+  }
   assert.equal((await fetch(base + '/studio/pages.js')).status, 404);
   for (const file of ['/server.js', '/serviceAccountKey.json', '/.env', '/memory-live/2026-12-18-hizakilabs-memory.md', '/package.json']) assert.equal((await fetch(base + file)).status, 404);
+}));
+
+test('the Node server exposes the curated production files, not neighboring drafts', () => withServer(null, async base => {
+  for (const file of [...publicFiles, 'robots.txt', 'sitemap.xml']) {
+    assert.equal((await fetch(`${base}/${file.split('/').map(encodeURIComponent).join('/')}`, {method:'HEAD'})).status, 200, file);
+  }
+  for (const file of ['/images/manifest.csv', '/images/README.txt', '/images/Hizaki_Brand_Proofs_DRAFT_All_Sheets.pdf', '/images/JH_Icon_Black_1024x1024_73.png', '/js/projects.js', '/styles/components.css']) {
+    assert.equal((await fetch(base + file)).status, 404, file);
+  }
 }));
 
 test('retired artwork is not served by the optional Node server', () => withServer(null, async base => {
@@ -78,7 +93,7 @@ test('accepts normal multiline messages', () => withServer(async () => {}, async
 }));
 
 test('static pages allow GET and HEAD but not write methods', () => withServer(null, async base => {
-  for (const path of ['/', '/privacy-policy.html', '/styles/components.css']) {
+  for (const path of ['/', '/privacy-policy.html', '/styles/studio.css']) {
     assert.equal((await fetch(base + path, { method: 'HEAD' })).status, 200);
     const denied = await fetch(base + path, { method: 'POST' });
     assert.equal(denied.status, 405);
