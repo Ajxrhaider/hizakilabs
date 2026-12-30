@@ -20,6 +20,8 @@ test('navigation searches, resets and closes without changing page content', asy
   search.value='worlds'; search.dispatchEvent(new window.Event('input'));
   assert.equal(window.document.querySelectorAll('.explore-list li:not([hidden])').length,1);
   assert.match(window.document.querySelector('.explore-count').textContent,/1 page/);
+  search.value='  EXPERIENCE  worlds '; search.dispatchEvent(new window.Event('input'));
+  assert.equal(window.document.querySelectorAll('.explore-list li:not([hidden])').length,1, 'multiple words match in either order');
   search.value='unmatched phrase'; search.dispatchEvent(new window.Event('input'));
   assert.equal(window.document.querySelector('.explore-empty').hidden,false);
   window.document.querySelector('.explore-close').click();

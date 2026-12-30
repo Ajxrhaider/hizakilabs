@@ -54,3 +54,7 @@ The legal pages keep their navigation available at narrow widths and without Jav
 An opt-in GitHub Actions workflow can publish a curated static copy to the separate AfeesHost test subdomain. It is disabled until SSH and safety settings are configured; see [test deployment setup](docs/afeeshost-test-deployment.md).
 
 For manual cPanel Git deployments to the separate staging site, see [cPanel Git test deployment](docs/cpanel-git-test-deployment.md).
+
+## Vercel deployment
+
+`vercel.json` builds `build/vercel` using the same curated allowlist as the other static deployments. Production retains the Formspree form; preview and other environments use the test package with the form disabled, a noindex homepage and a disallowing robots.txt. These crawl directives are not access controls. These are static sites and do not run the optional Node API. A successful build does not delete historical Vercel deployments or files on a separate host; review public URLs and hosting access separately.

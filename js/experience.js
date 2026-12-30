@@ -11,13 +11,14 @@
   const empty = shell.querySelector('.explore-empty');
   let restoreFocus = true;
   const update = () => {
-    const query = input.value.trim().toLocaleLowerCase();
+    // Match all search words in any order, just like the project directory.
+    const terms = input.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let visible = 0;
-    items.forEach(item => { item.hidden = !item.textContent.toLocaleLowerCase().includes(query); if (!item.hidden) visible++; });
+    items.forEach(item => { const text = item.textContent.toLocaleLowerCase(); item.hidden = !terms.every(term => text.includes(term)); if (!item.hidden) visible++; });
     count.textContent = `${visible} ${visible === 1 ? 'page' : 'pages'} found`;
     empty.hidden = visible !== 0;
   };
-  const open = () => { if (dialog.open || document.querySelector('[role="dialog"][aria-modal="true"][aria-hidden="false"]')) return; input.value = ''; update(); dialog.showModal(); input.focus(); };
+  const open = () => { if (dialog.open || document.querySelector('dialog[open], [role="dialog"][aria-modal="true"][aria-hidden="false"]')) return; input.value = ''; update(); dialog.showModal(); input.focus(); };
   launch.addEventListener('click', open);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {

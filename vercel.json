@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node scripts/build-vercel-site.js",
+  "outputDirectory": "build/vercel",
+  "framework": null
+}
