@@ -7,7 +7,7 @@ test('3D modeling is presented as a future venture on the homepage and future pa
   const futureCard = home.match(/<h3[^>]*>Future Ventures<\/h3>([\s\S]*?)<\/article>/);
   assert.ok(futureCard);
   assert.match(futureCard[1], /3D Modeling/);
-  assert.match(futureCard[1], /plan to explore/);
+  assert.match(futureCard[1], /we plan to explore/);
   for (const file of ['../wait.html', '../wait/index.html']) {
     const page = await readFile(new URL(file, import.meta.url), 'utf8');
     assert.match(page, /Future Ventures/);

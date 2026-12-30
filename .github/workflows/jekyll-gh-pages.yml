@@ -1,5 +1,5 @@
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
-name: Deploy Jekyll with GitHub Pages dependencies preinstalled
+# Publish only the curated public site, not the repository checkout.
+name: Deploy GitHub Pages
 
 on:
   # Runs on pushes targeting the default branch
@@ -27,16 +27,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Build the curated public site
+        run: |
+          npm run build:catalog && npm run build:css && npm run build:studio && npm run build:site && npm run build:urls
+          npm run build:production-site
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
+      - name: Upload curated artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          source: ./
-          destination: ./_site
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+          path: build/afeeshost-production
 
   # Deployment job
   deploy:

@@ -19,10 +19,11 @@ export const repositoryNames = ['Brick-Breaker', 'emoji-alchemist', 'the-gatekee
 
 /** Search and alphabetical filters group by the displayed project name. */
 export function filterProjects(items, query, range) {
-  const term = query.trim().toLowerCase();
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return items.filter(item => {
     const initial = item.title[0].toLowerCase();
     const inRange = range === 'all' || (range === 'a-m' && initial >= 'a' && initial <= 'm') || (range === 'n-z' && initial >= 'n' && initial <= 'z');
-    return inRange && `${item.title} ${item.slug} ${item.url} ${item.description || ''}`.toLowerCase().includes(term);
+    const haystack = `${item.title} ${item.slug} ${item.url} ${item.description || ''}`.toLowerCase();
+    return inRange && terms.every(term => haystack.includes(term));
   });
 }
