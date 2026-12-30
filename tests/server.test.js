@@ -23,6 +23,15 @@ test('serves website but not repository and private files', () => withServer(nul
   for (const file of ['/server.js', '/serviceAccountKey.json', '/.env', '/memory-live/2026-12-18-hizakilabs-memory.md', '/package.json']) assert.equal((await fetch(base + file)).status, 404);
 }));
 
+test('retired artwork is not served by the optional Node server', () => withServer(null, async base => {
+  for (const file of ['/images/icon.webp', '/images/John%20Hizaki.webp', '/images/bg.png', '/images/Hizaki%20Labs%20wide.png', '/outnow/images/icon.png', '/images/AJXRHAIDER.jpg']) {
+    assert.equal((await fetch(base + file)).status, 404, file);
+  }
+  for (const file of ['/images/icon-512.png', '/images/john-hizaki-rebrand.png', '/images/Hizaki%20Labs%20wide%202.png']) {
+    assert.equal((await fetch(base + file)).status, 200, file);
+  }
+}));
+
 test('rejects invalid submissions and never claims unsaved messages were delivered', () => withServer(null, async base => {
   assert.equal((await post(base, { ...valid, name: '  ' })).status, 400);
   assert.equal((await post(base, { ...valid, message: {} })).status, 400);
@@ -149,5 +158,6 @@ test('encoded traversal cannot escape the public asset allowlist', () => withSer
     '/images/%2E%2E%2f.env', '/images/%5c..%5cserver.js', '/images/%zz']) {
     assert.equal(await rawRequest(path), 404, path);
   }
-  assert.equal(await rawRequest('/images/icon%2Epng'), 200);
+  assert.equal(await rawRequest('/images/icon%2Epng'), 404);
+  assert.equal(await rawRequest('/images/icon-512%2Epng'), 200);
 }));
