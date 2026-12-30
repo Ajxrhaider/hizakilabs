@@ -26,6 +26,10 @@ test('navigation searches, resets and closes without changing page content', asy
   assert.equal(dialog.open,false);
   launch.click(); assert.equal(search.value,'');
   assert.equal(window.document.querySelectorAll('.explore-list li:not([hidden])').length,11);
+  const contact = dialog.querySelector('a[href="/#contact"]');
+  contact.addEventListener('click', event => event.preventDefault(), { once:true });
+  contact.click();
+  assert.equal(dialog.open, false, 'navigation closes the dialog');
   dom.window.close();
 });
 
