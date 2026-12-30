@@ -57,6 +57,8 @@ test('rejects unsupported content types and limits repeated contact submissions'
 
 test('rejects embedded control characters without storing the submission', () => withServer(async () => { throw new Error('must not store'); }, async base => {
   assert.equal((await post(base, { ...valid, subject: 'Hello\u0000world' })).status, 400);
+  assert.equal((await post(base, { ...valid, name: '\tTest User' })).status, 400);
+  assert.equal((await post(base, { ...valid, email: 'TEST@example.com\n' })).status, 400);
   assert.equal((await post(base, { ...valid, message: 'Valid text\u0001bad character' })).status, 400);
 }));
 

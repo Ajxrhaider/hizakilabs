@@ -20,6 +20,9 @@ test('search and alphabetical filters combine correctly', () => {
   assert.deepEqual(filterProjects(projects, 'resumeaudit', 'n-z').map(item => item.slug), ['resumeaudit']);
   assert.equal(filterProjects(projects, 'resumeaudit', 'a-m').length, 0);
   assert.deepEqual(filterProjects(projects, 'brick breaker', 'a-m').map(item => item.slug), ['bb']);
+  assert.deepEqual(filterProjects(projects, '  GAME   github  ', 'n-z').map(item => item.slug), ['trauma']);
+  assert.equal(filterProjects(projects, 'game nonexistent', 'all').length, 0);
+  assert.equal(filterProjects(projects, '   ', 'all').length, 32);
   assert.equal(filterProjects(projects, 'not-a-project', 'all').length, 0);
 });
 
