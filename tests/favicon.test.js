@@ -1,30 +1,37 @@
 /** Every HTML document should declare the same working, correctly sized site icons. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { buildProductionSite } from '../scripts/build-test-site.js';
 import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { createApp } from '../server.js';
 
-// Enumerate checked-in HTML as well as generated clean routes, excluding dependencies.
-async function htmlFiles(directory = '.') {
+// Inspect the deployed allowlist, not drafts or unrelated files in the checkout.
+async function htmlFiles(directory) {
   const result = [];
   for (const entry of await readdir(directory, {withFileTypes:true})) {
-    if (entry.name.startsWith('.') || ['node_modules', 'UNdervolt - Overclock'].includes(entry.name)) continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory()) result.push(...await htmlFiles(path));
     else if (/\.html$/i.test(entry.name)) result.push(path);
   }
   return result;
 }
-test('all pages declare the shared favicon and touch icon', async () => {
-  const files = await htmlFiles();
-  assert.ok(files.length >= 25);
-  for (const path of files) {
-    const document = new JSDOM(await readFile(path, 'utf8')).window.document;
-    assert.ok(document.querySelector('head link[rel="icon"][href="/favicon.ico?v=2"]'), path);
-    assert.ok(document.querySelector('head link[rel="icon"][sizes="32x32"][href="/images/favicon-32.png?v=2"]'), path);
-    assert.ok(document.querySelector('head link[rel="apple-touch-icon"][sizes="180x180"][href="/images/apple-touch-icon.png?v=2"]'), path);
+test('all published pages declare the shared favicon and touch icon', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'favicon-public-'));
+  try {
+    await buildProductionSite(dir);
+    const files = await htmlFiles(dir);
+    assert.ok(files.length >= 25);
+    for (const path of files) {
+      const document = new JSDOM(await readFile(path, 'utf8')).window.document;
+      assert.ok(document.querySelector('head link[rel="icon"][href="/favicon.ico?v=2"]'), path);
+      assert.ok(document.querySelector('head link[rel="icon"][sizes="32x32"][href="/images/favicon-32.png?v=2"]'), path);
+      assert.ok(document.querySelector('head link[rel="apple-touch-icon"][sizes="180x180"][href="/images/apple-touch-icon.png?v=2"]'), path);
+    }
+  } finally {
+    await rm(dir, {recursive: true, force: true});
   }
 });
 
